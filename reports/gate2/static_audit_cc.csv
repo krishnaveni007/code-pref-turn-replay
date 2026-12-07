@@ -1,0 +1,269 @@
+run_key,point_id,user_id,agent,in_eval_set,gate0_class,status,reason,categories,handlers,degraded,n_recorded_calls_in_turn,n_recorded_ok_in_turn,eval_exclusion
+swechat::80e7c62f-3bb6-4f7f-a0d4-d116e1fb098c::t56#16582,swechat::80e7c62f-3bb6-4f7f-a0d4-d116e1fb098c::t56,glet,Claude Code,True,clean,ok,,,,,0,0,
+swechat::1da2f5a8-169a-4579-80eb-38a7b3778f27::t17#19683,swechat::1da2f5a8-169a-4579-80eb-38a7b3778f27::t17,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,mcp,MCP stub,,3,3,unreachable_repo
+swechat::95bce42d-c96d-40c9-96ea-10ff02915e4d::t24#4280,swechat::95bce42d-c96d-40c9-96ea-10ff02915e4d::t24,beep@local.domain,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside;pkg_install;web,-;preinstalled deps;replay_web stub,abs_outside;pkg_install,1,1,sanitize_flag;degraded_replay: pkg_install+abs_outside
+swechat::780b36c7-6fc9-4e28-926b-863fc4e892b1::t7#19442,swechat::780b36c7-6fc9-4e28-926b-863fc4e892b1::t7,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost;mcp,MCP stub;in container,,1,1,unreachable_repo
+swechat::3a79d8d2-b1d1-45f5-b8a5-15f2b9efc536::t14#19448,swechat::3a79d8d2-b1d1-45f5-b8a5-15f2b9efc536::t14,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::1da2f5a8-169a-4579-80eb-38a7b3778f27::t68#19698,swechat::1da2f5a8-169a-4579-80eb-38a7b3778f27::t68,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::1d2830d9-e604-4d80-b403-7fb72a690e45::t5#9672,swechat::1d2830d9-e604-4d80-b403-7fb72a690e45::t5,thieso2,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::67a82bd8-ffb4-48bc-b5d9-2d6162c177a2::t1#19450,swechat::67a82bd8-ffb4-48bc-b5d9-2d6162c177a2::t1,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,mcp,MCP stub,,6,5,unreachable_repo;sanitize_missing
+swechat::a8ef61bd-3cc4-4391-bfce-f382819de4f8::t7#19735,swechat::a8ef61bd-3cc4-4391-bfce-f382819de4f8::t7,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::15b16c92-5ad8-41e9-9bfd-8ac1a73ef3e8::t19#4002,swechat::15b16c92-5ad8-41e9-9bfd-8ac1a73ef3e8::t19,beep@local.domain,Claude Code,False,blocked,excluded,needs docker,docker,docker,,0,0,replay_blocked
+swechat::0c039098-943b-443b-af03-80955bb239dc::t0#9467,swechat::0c039098-943b-443b-af03-80955bb239dc::t0,thieso2,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,
+swechat::b17e92c7-c6fb-4fb0-b810-16f2430de34f::t4#19437,swechat::b17e92c7-c6fb-4fb0-b810-16f2430de34f::t4,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,mcp,MCP stub,,6,6,unreachable_repo;sanitize_missing
+swechat::a8ef61bd-3cc4-4391-bfce-f382819de4f8::t16#19738,swechat::a8ef61bd-3cc4-4391-bfce-f382819de4f8::t16,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,claude_home,-,claude_home,0,0,unreachable_repo;degraded_replay: claude_home
+swechat::32565375-634e-45a7-a97d-607723a12d3a::t9#17050,swechat::32565375-634e-45a7-a97d-607723a12d3a::t9,dspurkayastha,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079,swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,0,0,degraded_replay: abs_outside
+swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4#17081,swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::df7a8f23-dab2-4372-9e0f-84a456bd684e::t1#17085,swechat::df7a8f23-dab2-4372-9e0f-84a456bd684e::t1,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,0,0,degraded_replay: pkg_install
+swechat::4ea742a7-0847-401e-876b-8d5998d3b37a::t0#16962,swechat::4ea742a7-0847-401e-876b-8d5998d3b37a::t0,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,0,0,degraded_replay: pkg_install
+swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2#16964,swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9#17046,swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2#17088,swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t13#17093,swechat::fbc84136-5dff-4792-8109-f4164b03d385::t13,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,claude_home,-,claude_home,0,0,degraded_replay: claude_home
+swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5#16954,swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::c94aadce-8cfc-4150-a67a-4b3174a99f28::t0#3968,swechat::c94aadce-8cfc-4150-a67a-4b3174a99f28::t0,beep@local.domain,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7#17309,swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7,dspurkayastha,Claude Code,True,fixable_stub,ok_with_stubs,,mcp,MCP stub,,2,2,
+swechat::e3db35c1-ff99-4027-a3e3-5c0a819f5c63::t0#19281,swechat::e3db35c1-ff99-4027-a3e3-5c0a819f5c63::t0,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,abs_outside;env_cred;localhost;user_skill,-;broker (canned gh auth);in container;skills from SWE-chat,abs_outside;user_skill_unchecked,16,15,unreachable_repo;sanitize_missing;degraded_replay: abs_outside
+swechat::ef9ea983-bde8-4cfb-9f5f-17b1a25e9340::t2#17062,swechat::ef9ea983-bde8-4cfb-9f5f-17b1a25e9340::t2,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,0,0,degraded_replay: pkg_install
+swechat::e3db35c1-ff99-4027-a3e3-5c0a819f5c63::t7#19284,swechat::e3db35c1-ff99-4027-a3e3-5c0a819f5c63::t7,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::78ddb885-f7f1-4966-a83a-14bb1d99a4e5::t0#19285,swechat::78ddb885-f7f1-4966-a83a-14bb1d99a4e5::t0,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,user_skill,skills from SWE-chat,user_skill_unchecked,0,0,unreachable_repo;sanitize_missing
+swechat::7a91f614-acc1-46fc-bf27-566989cecbe5::t7#17305,swechat::7a91f614-acc1-46fc-bf27-566989cecbe5::t7,dspurkayastha,Claude Code,False,blocked,excluded,needs docker,docker,docker,,0,0,replay_blocked
+swechat::448e4c9d-d6f1-4c0b-bdc1-1b6939f9c03a::t0#17095,swechat::448e4c9d-d6f1-4c0b-bdc1-1b6939f9c03a::t0,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,3,3,degraded_replay: pkg_install
+swechat::d3975037-c608-4b6f-adcc-093edb028e9a::t17#17060,swechat::d3975037-c608-4b6f-adcc-093edb028e9a::t17,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,web,replay_web stub,,2,2,sanitize_flag
+swechat::6c51ae8c-c1a0-4f6a-bbb2-70bb7b6c5e03::t3#9507,swechat::6c51ae8c-c1a0-4f6a-bbb2-70bb7b6c5e03::t3,thieso2,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::17d109c2-1190-49e3-a12c-4f0fcbaa0a28::t11#17213,swechat::17d109c2-1190-49e3-a12c-4f0fcbaa0a28::t11,dspurkayastha,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,5,5,sanitize_flag
+swechat::f72561d8-59ac-4a77-a6f7-2c4d2b7223cb::t6#17216,swechat::f72561d8-59ac-4a77-a6f7-2c4d2b7223cb::t6,dspurkayastha,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6#17181,swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::85f7ba53-d2b0-4ce5-873f-8c545a0eac2e::t18#17185,swechat::85f7ba53-d2b0-4ce5-873f-8c545a0eac2e::t18,dspurkayastha,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::4abc1ce6-5d8d-47a0-865f-701346364230::t14#9172,swechat::4abc1ce6-5d8d-47a0-865f-701346364230::t14,NyanNyanGringo,Claude Code,True,clean,ok,,,,,0,0,
+swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5#17187,swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t11#17684,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t11,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,mcp,MCP stub,,8,6,sanitize_flag
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38#17685,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38,dspurkayastha,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109#17693,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109,dspurkayastha,Claude Code,True,clean,ok,,,,,0,0,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111#17694,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111,dspurkayastha,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,
+swechat::73807d6a-21e8-4d12-9b78-d2030bc66b40::t1#2192,swechat::73807d6a-21e8-4d12-9b78-d2030bc66b40::t1,tad@tadkershner.com,Claude Code,True,clean,ok,,,,,0,0,
+swechat::a763cd36-e648-4020-91c4-dd0af1dd9fc8::t0#19268,swechat::a763cd36-e648-4020-91c4-dd0af1dd9fc8::t0,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,mcp;user_skill,MCP stub;skills from SWE-chat,user_skill_unchecked,3,3,unreachable_repo;sanitize_missing
+swechat::6e7c3c9f-f2a4-482a-9085-6220f97d8215::t3#9583,swechat::6e7c3c9f-f2a4-482a-9085-6220f97d8215::t3,thieso2,Claude Code,True,fixable_stub,ok_with_stubs,,web,replay_web stub,,3,3,
+swechat::c8f6f890-117f-46b7-8ef4-14d96701558e::t0#17170,swechat::c8f6f890-117f-46b7-8ef4-14d96701558e::t0,dspurkayastha,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::b66fd679-dbac-42f2-bc96-96cff385ee7c::t19#17178,swechat::b66fd679-dbac-42f2-bc96-96cff385ee7c::t19,dspurkayastha,Claude Code,False,fixable_stub,ok_with_stubs,,web,replay_web stub,,7,7,sanitize_flag
+swechat::bcc50e24-5d49-4809-85f6-56d655c03fbd::t2#2193,swechat::bcc50e24-5d49-4809-85f6-56d655c03fbd::t2,tad@tadkershner.com,Claude Code,True,clean,ok,,,,,0,0,
+swechat::36e44627-54b1-4fdc-ab18-8e260780a03f::t1#16983,swechat::36e44627-54b1-4fdc-ab18-8e260780a03f::t1,dige04,Claude Code,False,fixable_stub,ok_with_stubs,,claude_home;user_skill,-;skills from SWE-chat,claude_home,0,0,degraded_replay: claude_home
+swechat::3f6b9afc-0ce8-4e0b-bbb6-2cbcf377a830::t1#578,swechat::3f6b9afc-0ce8-4e0b-bbb6-2cbcf377a830::t1,blittle,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t2#16991,swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t2,dige04,Claude Code,True,clean,ok,,,,,0,0,
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t12#16999,swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t12,dige04,Claude Code,True,clean,ok,,,,,0,0,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t16#11135,swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t16,dwenzel,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,0,0,sanitize_flag;degraded_replay: abs_outside
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t18#11136,swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t18,dwenzel,Claude Code,True,clean,ok,,,,,0,0,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t28#11139,swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t28,dwenzel,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,0,0,sanitize_flag;degraded_replay: abs_outside
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t30#11140,swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t30,dwenzel,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::33788091-2723-48be-bc87-15f09c562284::t3#1626,swechat::33788091-2723-48be-bc87-15f09c562284::t3,tslateman,Claude Code,True,clean,ok,,,,,0,0,
+swechat::b2a8d762-0d2e-48ed-b603-82dcee24a682::t17#1752,swechat::b2a8d762-0d2e-48ed-b603-82dcee24a682::t17,tslateman,Claude Code,True,clean,ok,,,,,0,0,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t67#11153,swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t67,dwenzel,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,0,0,sanitize_flag;degraded_replay: abs_outside
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t70#11154,swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t70,dwenzel,Claude Code,True,clean,ok,,,,,0,0,
+swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2#11295,swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2,melagiri,Claude Code,True,clean,ok,,,,,0,0,
+swechat::c083c343-8223-4f88-b919-178a327346d0::t12#11159,swechat::c083c343-8223-4f88-b919-178a327346d0::t12,dwenzel,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,0,0,degraded_replay: abs_outside
+swechat::8a05cca1-5ba6-4426-8e13-8021431e8765::t0#11122,swechat::8a05cca1-5ba6-4426-8e13-8021431e8765::t0,melagiri,Claude Code,True,clean,ok,,,,,0,0,
+swechat::28cb2a20-eed2-485a-933b-df88f71f2fb9::t5#11121,swechat::28cb2a20-eed2-485a-933b-df88f71f2fb9::t5,melagiri,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,4,4,
+swechat::2f9faf61-9306-49a6-80c2-09bbe1f978a0::t18#11107,swechat::2f9faf61-9306-49a6-80c2-09bbe1f978a0::t18,melagiri,Claude Code,True,clean,ok,,,,,0,0,
+swechat::b6e8a4a3-078d-42a6-bedb-6dbbe65c0c51::t8#11113,swechat::b6e8a4a3-078d-42a6-bedb-6dbbe65c0c51::t8,melagiri,Claude Code,True,clean,ok,,,,,0,0,
+swechat::357aedb9-0ffd-4eff-aabe-17e93b20ff65::t0#11260,swechat::357aedb9-0ffd-4eff-aabe-17e93b20ff65::t0,tarasyarema,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::5714e445-d925-4585-ae5e-8a7759392238::t6#10030,swechat::5714e445-d925-4585-ae5e-8a7759392238::t6,thieso2,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec;web,broker;replay_web stub,,25,18,
+swechat::96b1cb90-1605-4bd5-9208-89d4e6257acc::t1#2149,swechat::96b1cb90-1605-4bd5-9208-89d4e6257acc::t1,tslateman,Claude Code,False,fixable_stub,ok_with_stubs,,mcp,MCP stub,,1,1,sanitize_flag
+swechat::96b1cb90-1605-4bd5-9208-89d4e6257acc::t2#2150,swechat::96b1cb90-1605-4bd5-9208-89d4e6257acc::t2,tslateman,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::a8ebae0a-d2a0-45e0-8651-dc2fa20fb7b7::t3#1551,swechat::a8ebae0a-d2a0-45e0-8651-dc2fa20fb7b7::t3,tslateman,Claude Code,True,clean,ok,,,,,0,0,
+swechat::390eb1d0-b91d-44e5-b82e-61612bb7f322::t1#11252,swechat::390eb1d0-b91d-44e5-b82e-61612bb7f322::t1,melagiri,Claude Code,True,clean,ok,,,,,0,0,
+swechat::8ce492ed-6038-485d-8bbb-9e1f28742a34::t0#11253,swechat::8ce492ed-6038-485d-8bbb-9e1f28742a34::t0,melagiri,Claude Code,True,clean,ok,,,,,0,0,
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t2#2156,swechat::a3544b18-5338-4f4b-884f-109507d9d751::t2,tslateman,Claude Code,True,clean,ok,,,,,0,0,
+swechat::b7ad546f-e111-4fa0-a5fe-c6969fdc4c3e::t7#14229,swechat::b7ad546f-e111-4fa0-a5fe-c6969fdc4c3e::t7,Nagi-ovo,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t20#2158,swechat::a3544b18-5338-4f4b-884f-109507d9d751::t20,tslateman,Claude Code,True,clean,ok,,,,,0,0,
+swechat::0286f8cb-497d-4c89-9fc2-48925dd3f28f::t0#9614,swechat::0286f8cb-497d-4c89-9fc2-48925dd3f28f::t0,thieso2,Claude Code,True,clean,ok,,,,,0,0,
+swechat::d7b34d50-9ab1-4f42-b2c4-f2f870b4dcd6::t1#19270,swechat::d7b34d50-9ab1-4f42-b2c4-f2f870b4dcd6::t1,facontidavide,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,6,5,
+swechat::c9d0dc55-295e-4d37-95bb-9b9052f224ab::t2#1499,swechat::c9d0dc55-295e-4d37-95bb-9b9052f224ab::t2,tslateman,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::2a3fa1c6-198f-4cf9-a1f8-0ec605fbba9f::t2#9173,swechat::2a3fa1c6-198f-4cf9-a1f8-0ec605fbba9f::t2,NyanNyanGringo,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::f4cbccc2-65e9-41e2-9671-af041d9602b5::t5#19469,swechat::f4cbccc2-65e9-41e2-9671-af041d9602b5::t5,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,claude_home,-,claude_home,0,0,unreachable_repo;sanitize_missing;degraded_replay: claude_home
+swechat::2fe9795d-e760-465b-a19a-ba0898e8dad0::t0#11984,swechat::2fe9795d-e760-465b-a19a-ba0898e8dad0::t0,melagiri,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install;user_skill,preinstalled deps;skills from SWE-chat,pkg_install;user_skill_unchecked,0,0,sanitize_flag;degraded_replay: pkg_install
+swechat::18cc9e04-26bd-439a-b196-9059a0d09173::t2#19465,swechat::18cc9e04-26bd-439a-b196-9059a0d09173::t2,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,user_skill,skills from SWE-chat,user_skill_unchecked,0,0,unreachable_repo;sanitize_missing
+swechat::18cc9e04-26bd-439a-b196-9059a0d09173::t3#19466,swechat::18cc9e04-26bd-439a-b196-9059a0d09173::t3,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,claude_home,-,claude_home,0,0,unreachable_repo;degraded_replay: claude_home
+swechat::e63beabd-a2c4-4d5e-9bc8-728a9ac12aa3::t2#9175,swechat::e63beabd-a2c4-4d5e-9bc8-728a9ac12aa3::t2,NyanNyanGringo,Claude Code,True,fixable_stub,ok_with_stubs,,env_cred,broker (canned gh auth),,0,0,
+swechat::aaf3a51d-ec01-44db-bbd8-7096024dde05::t5#19475,swechat::aaf3a51d-ec01-44db-bbd8-7096024dde05::t5,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::aaf3a51d-ec01-44db-bbd8-7096024dde05::t16#19477,swechat::aaf3a51d-ec01-44db-bbd8-7096024dde05::t16,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t7#19259,swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t7,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t13#19261,swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t13,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t15#19262,swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t15,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::5848bbff-3fbc-464a-8829-c77633ee3a83::t2#11543,swechat::5848bbff-3fbc-464a-8829-c77633ee3a83::t2,tarasyarema,Claude Code,False,blocked,excluded,needs docker,docker,docker,,3,3,sanitize_flag;replay_blocked
+swechat::5848bbff-3fbc-464a-8829-c77633ee3a83::t16#11547,swechat::5848bbff-3fbc-464a-8829-c77633ee3a83::t16,tarasyarema,Claude Code,False,blocked,excluded,needs docker,docker,docker,,4,3,replay_blocked
+swechat::04e5d37d-2d49-412b-98d8-80c58f8d6362::t2#11550,swechat::04e5d37d-2d49-412b-98d8-80c58f8d6362::t2,tarasyarema,Claude Code,False,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_unchecked,0,0,sanitize_flag
+swechat::26c5f8f0-aab7-4efa-a9cb-eb17c30e5382::t1#13680,swechat::26c5f8f0-aab7-4efa-a9cb-eb17c30e5382::t1,Nagi-ovo,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,4,4,sanitize_flag
+swechat::b8f611c8-0a81-4ac2-958a-f4a92dfb1bea::t2#9615,swechat::b8f611c8-0a81-4ac2-958a-f4a92dfb1bea::t2,thieso2,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,10,10,
+swechat::93b66342-a8a3-4e87-b0be-4c0dcf07fa6a::t43#19821,swechat::93b66342-a8a3-4e87-b0be-4c0dcf07fa6a::t43,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,claude_home;web,-;replay_web stub,claude_home,9,7,unreachable_repo;sanitize_missing;degraded_replay: claude_home
+swechat::67443cc4-36e9-4171-b160-42fdc15bb3f6::t0#19805,swechat::67443cc4-36e9-4171-b160-42fdc15bb3f6::t0,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,web,replay_web stub,,3,3,unreachable_repo;sanitize_missing
+swechat::541bcfd8-dd65-4055-89de-d76e5d6c8957::t1#13666,swechat::541bcfd8-dd65-4055-89de-d76e5d6c8957::t1,Nagi-ovo,Claude Code,False,blocked,excluded,needs browser,browser,browser,,62,57,sanitize_flag;replay_blocked
+swechat::ff7fafb4-976f-444f-b8ab-af642150fb5c::t0#4133,swechat::ff7fafb4-976f-444f-b8ab-af642150fb5c::t0,alishakawaguchi,Claude Code,False,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_unchecked,10,10,sanitize_flag
+swechat::0e827bda-d662-451e-95d0-882cbec81a9e::t7#19860,swechat::0e827bda-d662-451e-95d0-882cbec81a9e::t7,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::46b6f0ad-8975-4306-94a6-56bf49f213dd::t0#4188,swechat::46b6f0ad-8975-4306-94a6-56bf49f213dd::t0,alishakawaguchi,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,,0,0,
+swechat::67443cc4-36e9-4171-b160-42fdc15bb3f6::t9#19807,swechat::67443cc4-36e9-4171-b160-42fdc15bb3f6::t9,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,web,replay_web stub,,9,9,unreachable_repo;sanitize_missing
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t1#19836,swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t1,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,abs_outside;env_cred;localhost;web,-;broker (canned gh auth);in container;replay_web stub,abs_outside,10,10,unreachable_repo;sanitize_missing;degraded_replay: abs_outside
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t3#19838,swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t3,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,abs_outside;env_cred;localhost;web,-;broker (canned gh auth);in container;replay_web stub,abs_outside,1,1,unreachable_repo;sanitize_missing;degraded_replay: abs_outside
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t11#19843,swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t11,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost,in container,,0,0,unreachable_repo;sanitize_missing
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t12#19844,swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t12,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t12#19845,swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t12,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::eeb2c393-bb8c-423b-805d-db2fc9202a40::t14#2618,swechat::eeb2c393-bb8c-423b-805d-db2fc9202a40::t14,joobisb,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t56#19849,swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t56,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::2df918cc-6005-460f-87c8-deecfc331194::t16#19834,swechat::2df918cc-6005-460f-87c8-deecfc331194::t16,Naruto296Mike,Claude Code,False,fixable_git,excluded,repo not reachable,git_remote,git proxy,,1,1,unreachable_repo
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t1#19863,swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t1,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost;pkg_install;user_skill;web,in container;preinstalled deps;replay_web stub;skills from SWE-chat,pkg_install;user_skill_unchecked,12,12,unreachable_repo;sanitize_missing;degraded_replay: pkg_install
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t42#19881,swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t42,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,user_skill;web,replay_web stub;skills from SWE-chat,user_skill_unchecked,1,1,unreachable_repo;sanitize_missing
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t42#19882,swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t42,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,user_skill;web,replay_web stub;skills from SWE-chat,user_skill_unchecked,1,1,unreachable_repo
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t44#19883,swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t44,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t46#19884,swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t46,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost;pkg_install;user_skill,in container;preinstalled deps;skills from SWE-chat,pkg_install;user_skill_unchecked,0,0,unreachable_repo;sanitize_missing;degraded_replay: pkg_install
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t49#19886,swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t49,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::08a19fd1-5772-47a3-b6e3-e923261fbc7d::t6#9708,swechat::08a19fd1-5772-47a3-b6e3-e923261fbc7d::t6,thieso2,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside;remote_exec;web,-;broker;replay_web stub,abs_outside,1,1,degraded_replay: abs_outside
+swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t4#19606,swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t4,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost;user_skill;web,in container;replay_web stub;skills from SWE-chat,user_skill_unchecked,2,2,unreachable_repo;sanitize_missing
+swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t7#19608,swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t7,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t8#19609,swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t8,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost;pkg_install;user_skill;web,in container;preinstalled deps;replay_web stub;skills from SWE-chat,pkg_install;user_skill_unchecked,2,2,unreachable_repo;sanitize_missing;degraded_replay: pkg_install
+swechat::148ec074-4c3e-41e0-8d36-bc60a4b62dea::t0#8535,swechat::148ec074-4c3e-41e0-8d36-bc60a4b62dea::t0,jeevanpillay,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::148ec074-4c3e-41e0-8d36-bc60a4b62dea::t0#8536,swechat::148ec074-4c3e-41e0-8d36-bc60a4b62dea::t0,jeevanpillay,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::1545ae5d-aefc-4ed4-94ab-d174b8a91c00::t0#8622,swechat::1545ae5d-aefc-4ed4-94ab-d174b8a91c00::t0,jeevanpillay,Claude Code,False,fixable_git,excluded,repo not reachable,git_remote,git proxy,,1,1,unreachable_repo;sanitize_missing
+swechat::29faf33f-3da9-4f0d-adcd-2ba441778aec::t0#9286,swechat::29faf33f-3da9-4f0d-adcd-2ba441778aec::t0,miguelg719,Claude Code,True,clean,ok,,,,,0,0,
+swechat::8f436457-84da-4b77-bdd8-6e59a74e564c::t0#8494,swechat::8f436457-84da-4b77-bdd8-6e59a74e564c::t0,jeevanpillay,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t13#9628,swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t13,miguelg719,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,1,1,degraded_replay: pkg_install
+swechat::4e694877-7f93-4ac2-880a-69a98deeb097::t0#8617,swechat::4e694877-7f93-4ac2-880a-69a98deeb097::t0,jeevanpillay,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::7fd9a358-7947-4be4-ad5d-d426437500c1::t7#19904,swechat::7fd9a358-7947-4be4-ad5d-d426437500c1::t7,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,user_skill;web,replay_web stub;skills from SWE-chat,user_skill_unchecked,1,1,unreachable_repo
+swechat::6a706fa3-4ed9-4098-bdb4-3aa3a2bf639d::t10#4116,swechat::6a706fa3-4ed9-4098-bdb4-3aa3a2bf639d::t10,alishakawaguchi,Claude Code,False,clean,excluded,"manual: Gate 1 2026-12-02: the user's retries just before the replay message state the removed preference, and they are in the agent's visible context",,,,0,0,"manual: Gate 1 2026-12-02: the user's retries just before the replay message state the removed preference, and they are in the agent's visible context"
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t61#9645,swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t61,miguelg719,Claude Code,True,clean,ok,,,,,0,0,
+swechat::b11e39c2-46ca-4fea-9d13-1dd89789733a::t3#8540,swechat::b11e39c2-46ca-4fea-9d13-1dd89789733a::t3,jeevanpillay,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::6d9e8769-1cfd-4968-a717-be59fb1f5c9e::t3#4122,swechat::6d9e8769-1cfd-4968-a717-be59fb1f5c9e::t3,alishakawaguchi,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::f2f7a660-83bf-490d-8b1d-3d400dc7df72::t22#19753,swechat::f2f7a660-83bf-490d-8b1d-3d400dc7df72::t22,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,localhost;web,in container;replay_web stub,,5,5,unreachable_repo;sanitize_missing
+swechat::f2f7a660-83bf-490d-8b1d-3d400dc7df72::t24#19755,swechat::f2f7a660-83bf-490d-8b1d-3d400dc7df72::t24,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo;sanitize_missing
+swechat::0098a369-6e99-4fdc-ae23-434df1cf6eb6::t7#19765,swechat::0098a369-6e99-4fdc-ae23-434df1cf6eb6::t7,Naruto296Mike,Claude Code,False,clean,excluded,repo not reachable,,,,0,0,unreachable_repo
+swechat::32d69744-ab8b-4e81-aa23-14f4e348b4e9::t6#9714,swechat::32d69744-ab8b-4e81-aa23-14f4e348b4e9::t6,thieso2,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,22,21,sanitize_flag
+swechat::fa76f0f8-f05f-4742-8f9f-801c9e2fdc12::t0#9727,swechat::fa76f0f8-f05f-4742-8f9f-801c9e2fdc12::t0,thieso2,Claude Code,False,blocked,excluded,needs browser+docker,browser;docker,browser;docker,,39,36,replay_blocked
+swechat::7d4015b9-b044-48e5-86c3-3e3443af8564::t201#9974,swechat::7d4015b9-b044-48e5-86c3-3e3443af8564::t201,MohammedMqat,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::3faa6e41-1022-409f-b13d-ff910507edf7::t2#19762,swechat::3faa6e41-1022-409f-b13d-ff910507edf7::t2,Naruto296Mike,Claude Code,False,fixable_stub,excluded,repo not reachable,web,replay_web stub,,2,2,unreachable_repo
+swechat::3f4c3b3b-5efa-42b7-9968-36bf1203b46f::t2#3512,swechat::3f4c3b3b-5efa-42b7-9968-36bf1203b46f::t2,jaythegeek,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,,0,0,
+swechat::12c0983c-bf52-4a45-9fb9-7f90b87265d5::t12#17513,swechat::12c0983c-bf52-4a45-9fb9-7f90b87265d5::t12,lassejohannis,Claude Code,False,fixable_stub,ok_with_stubs,,localhost;mcp,MCP stub;in container,,11,10,sanitize_flag
+swechat::60294954-bc73-44f3-a951-6633f66d8e32::t54#18190,swechat::60294954-bc73-44f3-a951-6633f66d8e32::t54,lassejohannis,Claude Code,True,clean,ok,,,,,0,0,
+swechat::80c229e1-96b9-47fc-931c-b16353eb6c10::t24#4224,swechat::80c229e1-96b9-47fc-931c-b16353eb6c10::t24,alishakawaguchi,Claude Code,True,clean,ok,,,,,0,0,
+swechat::86905118-b46c-4aad-bb66-a0f7baf8670c::t38#9872,swechat::86905118-b46c-4aad-bb66-a0f7baf8670c::t38,MohammedMqat,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t5#5337,swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t5,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t7#5338,swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t7,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t7#4337,swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t7,alishakawaguchi,Claude Code,True,clean,ok,,,,,0,0,
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t29#4340,swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t29,alishakawaguchi,Claude Code,True,clean,ok,,,,,0,0,
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t2#4341,swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t2,alishakawaguchi,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_no_body,6,6,
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t7#4344,swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t7,alishakawaguchi,Claude Code,True,clean,ok,,,,,0,0,
+swechat::65a164e2-133e-4224-a1ff-5e3bdd322d12::t3#5323,swechat::65a164e2-133e-4224-a1ff-5e3bdd322d12::t3,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::ef1c89a4-1068-47aa-89f0-d39c11780572::t19#5327,swechat::ef1c89a4-1068-47aa-89f0-d39c11780572::t19,computermode,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,sanitize_flag
+swechat::6c1fa3bb-f782-43e2-b596-2887dd1035cd::t0#5347,swechat::6c1fa3bb-f782-43e2-b596-2887dd1035cd::t0,computermode,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,3,3,sanitize_flag
+swechat::6c1fa3bb-f782-43e2-b596-2887dd1035cd::t2#5348,swechat::6c1fa3bb-f782-43e2-b596-2887dd1035cd::t2,computermode,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::f65e0736-a369-493d-bf75-f7ed3440bead::t19#4483,swechat::f65e0736-a369-493d-bf75-f7ed3440bead::t19,alishakawaguchi,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::e797994f-9915-4551-9b97-73a56771e5d9::t6#11177,swechat::e797994f-9915-4551-9b97-73a56771e5d9::t6,fogodev,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,,2,2,
+swechat::74801e40-7de0-4b18-aade-8734354c7908::t20#10978,swechat::74801e40-7de0-4b18-aade-8734354c7908::t20,le-dawg,Claude Code,True,clean,ok,,,,,0,0,
+swechat::c1afe54f-0983-4579-91b3-27bd3bf95b73::t5#11186,swechat::c1afe54f-0983-4579-91b3-27bd3bf95b73::t5,fogodev,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,20,20,sanitize_flag
+swechat::801b7a83-2db1-40db-b723-180c7b32ce5d::t10#7212,swechat::801b7a83-2db1-40db-b723-180c7b32ce5d::t10,tennto,Claude Code,True,clean,ok,,,,,0,0,
+swechat::eafa7516-abea-4d1a-9342-081c946eff23::t0#4324,swechat::eafa7516-abea-4d1a-9342-081c946eff23::t0,alishakawaguchi,Claude Code,False,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_unchecked,0,0,sanitize_flag
+swechat::b939c529-fda9-4daf-8309-cf7be7c57583::t7#11187,swechat::b939c529-fda9-4daf-8309-cf7be7c57583::t7,fogodev,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,4,4,
+swechat::ce3d272d-f794-4e6c-a0c4-10c833f67588::t0#5572,swechat::ce3d272d-f794-4e6c-a0c4-10c833f67588::t0,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t5#11424,swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t5,fogodev,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,
+swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t7#11425,swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t7,fogodev,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t4#10886,swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t4,le-dawg,Claude Code,True,clean,ok,,,,,0,0,
+swechat::3ab4ecb6-36b6-41a5-8fe8-4cd4349c65b2::t2#7205,swechat::3ab4ecb6-36b6-41a5-8fe8-4cd4349c65b2::t2,tennto,Claude Code,True,clean,ok,,,,,0,0,
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t0#12357,swechat::64205539-9332-465f-821b-2ca5b59734dc::t0,prayashm,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t3#12360,swechat::64205539-9332-465f-821b-2ca5b59734dc::t3,prayashm,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,0,
+swechat::f264b2e3-75c8-43e1-b686-78c73100d3cc::t5#4328,swechat::f264b2e3-75c8-43e1-b686-78c73100d3cc::t5,alishakawaguchi,Claude Code,False,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_unchecked,0,0,sanitize_flag
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t14#12364,swechat::64205539-9332-465f-821b-2ca5b59734dc::t14,prayashm,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install;user_skill,preinstalled deps;skills from SWE-chat,pkg_install,1,0,degraded_replay: pkg_install
+swechat::89cedbda-8ba0-4d4e-9f15-da4eb5a4c06f::t0#5366,swechat::89cedbda-8ba0-4d4e-9f15-da4eb5a4c06f::t0,computermode,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::b1c319c4-0179-4356-bb2a-bc6f49a55f7d::t9#5379,swechat::b1c319c4-0179-4356-bb2a-bc6f49a55f7d::t9,computermode,Claude Code,False,fixable_stub,ok_with_stubs,,claude_home,-,claude_home,0,0,degraded_replay: claude_home
+swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t13#5403,swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t13,computermode,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,
+swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t17#5407,swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t17,computermode,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,sanitize_flag
+swechat::db09a087-d121-4b18-a0c8-cb41aa1ade86::t3#5385,swechat::db09a087-d121-4b18-a0c8-cb41aa1ade86::t3,computermode,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,3,3,
+swechat::eaa96109-502f-4be2-9357-cf4fde90deef::t2#5408,swechat::eaa96109-502f-4be2-9357-cf4fde90deef::t2,computermode,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_no_body,1,1,
+swechat::c8807604-0459-403a-be78-a518044c92be::t73#4304,swechat::c8807604-0459-403a-be78-a518044c92be::t73,GaneshPimpale,Claude Code,True,clean,ok,,,,,0,0,
+swechat::bedfc466-2682-40f4-b92b-9f07eaafcc9f::t4#5409,swechat::bedfc466-2682-40f4-b92b-9f07eaafcc9f::t4,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t61#10906,swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t61,le-dawg,Claude Code,True,clean,ok,,,,,0,0,
+swechat::5670e720-c110-4599-b9ce-d73de9103393::t7#5410,swechat::5670e720-c110-4599-b9ce-d73de9103393::t7,computermode,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,,5,5,
+swechat::5670e720-c110-4599-b9ce-d73de9103393::t10#5411,swechat::5670e720-c110-4599-b9ce-d73de9103393::t10,computermode,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,2,2,sanitize_flag
+swechat::acab79dc-c1d8-4fc5-81be-025c967f12b3::t12#7220,swechat::acab79dc-c1d8-4fc5-81be-025c967f12b3::t12,tennto,Claude Code,True,clean,ok,,,,,0,0,
+swechat::a891fc9c-9a5b-4cbb-8341-7bb4230da520::t0#4330,swechat::a891fc9c-9a5b-4cbb-8341-7bb4230da520::t0,alishakawaguchi,Claude Code,True,clean,ok,,,,,0,0,
+swechat::5236b5dc-79d4-497a-bab9-14b631632253::t0#17188,swechat::5236b5dc-79d4-497a-bab9-14b631632253::t0,guiperry,Claude Code,False,fixable_stub,ok_with_stubs,,mcp,MCP stub,,6,6,sanitize_flag
+swechat::8b62dd38-ef22-4765-9488-6b9226e5ab49::t21#15315,swechat::8b62dd38-ef22-4765-9488-6b9226e5ab49::t21,ArvorCo,Claude Code,True,clean,ok,,,,,0,0,
+swechat::36e1b1eb-a38a-438c-8bb1-96da9aad127c::t0#5637,swechat::36e1b1eb-a38a-438c-8bb1-96da9aad127c::t0,computermode,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::7debe302-44de-4d81-b506-4b8f938a7522::t3#2630,swechat::7debe302-44de-4d81-b506-4b8f938a7522::t3,sid19arya,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::65bd6f32-b465-4fea-807f-040f6d9ac558::t0#5645,swechat::65bd6f32-b465-4fea-807f-040f6d9ac558::t0,computermode,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,,1,1,
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t1#5498,swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t1,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t17#5503,swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t17,computermode,Claude Code,True,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,,2,2,
+swechat::8027fc39-6b44-40d4-9040-981887f4786c::t7#5394,swechat::8027fc39-6b44-40d4-9040-981887f4786c::t7,computermode,Claude Code,False,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_unchecked,2,2,sanitize_flag
+swechat::9cdf9786-bbd1-4133-bb7e-25f962bf9cb2::t9#11615,swechat::9cdf9786-bbd1-4133-bb7e-25f962bf9cb2::t9,JustinBeaudry,Claude Code,False,fixable_stub,excluded,repo not reachable,user_skill,skills from SWE-chat,user_skill_unchecked,0,0,unreachable_repo;sanitize_missing
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t9#4856,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t9,suhaanthayyil,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside;claude_home,-,abs_outside;claude_home,0,0,degraded_replay: abs_outside+claude_home
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t38#4867,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t38,suhaanthayyil,Claude Code,False,fixable_stub,ok_with_stubs,,web,replay_web stub,,2,2,sanitize_flag
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t47#4870,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t47,suhaanthayyil,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t49#4872,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t49,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::a7c8f6a2-7a40-4558-aba8-a31927cc21d3::t7#5633,swechat::a7c8f6a2-7a40-4558-aba8-a31927cc21d3::t7,computermode,Claude Code,True,clean,ok,,,,,0,0,
+swechat::4f2e9ec5-f3a7-44b8-b252-056a95de9cbe::t11#5558,swechat::4f2e9ec5-f3a7-44b8-b252-056a95de9cbe::t11,computermode,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,sanitize_flag
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t122#4893,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t122,suhaanthayyil,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,sanitize_flag
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t134#4895,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t134,suhaanthayyil,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,
+swechat::57eca55c-1cee-4620-87e0-592d44e64619::t0#5560,swechat::57eca55c-1cee-4620-87e0-592d44e64619::t0,computermode,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,4,4,
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t17#15606,swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t17,ArvorCo,Claude Code,True,clean,ok,,,,,0,0,
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t26#15608,swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t26,ArvorCo,Claude Code,True,clean,ok,,,,,0,0,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t153#4900,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t153,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::3d617744-b60b-49f4-84a1-1d8b71630c05::t5#317,swechat::3d617744-b60b-49f4-84a1-1d8b71630c05::t5,invisicat,Claude Code,True,clean,ok,,,,,0,0,
+swechat::fa685640-0e5e-4f4f-8288-8274f42ffe70::t1#9303,swechat::fa685640-0e5e-4f4f-8288-8274f42ffe70::t1,itsmaleen,Claude Code,False,fixable_stub,ok_with_stubs,,user_skill,skills from SWE-chat,user_skill_unchecked,5,5,sanitize_flag
+swechat::5ec1d776-1b25-407d-9216-84d308cb0ad1::t9#326,swechat::5ec1d776-1b25-407d-9216-84d308cb0ad1::t9,invisicat,Claude Code,True,clean,ok,,,,,0,0,
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t28#7989,swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t28,khairm,Claude Code,True,fixable_stub,ok_with_stubs,,web,replay_web stub,,2,2,
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t61#7990,swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t61,khairm,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t111#7993,swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t111,khairm,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,0,0,degraded_replay: pkg_install
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t115#7994,swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t115,khairm,Claude Code,True,clean,ok,,,,,0,0,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t183#4912,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t183,suhaanthayyil,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,1,1,sanitize_flag
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t233#4933,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t233,suhaanthayyil,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t238#4936,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t238,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::905bacbc-36b9-4f9b-9873-1366bc98b0a8::t6#7104,swechat::905bacbc-36b9-4f9b-9873-1366bc98b0a8::t6,khairm,Claude Code,True,clean,ok,,,,,0,0,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t244#4939,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t244,suhaanthayyil,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t21#4749,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t21,suhaanthayyil,Claude Code,False,fixable_stub,ok_with_stubs,,localhost;remote_exec;web,broker;in container;replay_web stub,,0,0,sanitize_flag
+swechat::31220796-c12c-421a-a517-dfdbfd9db770::t4#19480,swechat::31220796-c12c-421a-a517-dfdbfd9db770::t4,ebridges,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install,preinstalled deps,pkg_install,16,15,sanitize_flag;degraded_replay: pkg_install
+swechat::bb805800-1a58-43ba-ae59-213d709e8ec2::t3#9024,swechat::bb805800-1a58-43ba-ae59-213d709e8ec2::t3,bertrandvidal,Claude Code,True,clean,ok,,,,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t81#4761,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t81,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t83#4762,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t83,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t90#4763,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t90,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t110#4766,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t110,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t133#4774,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t133,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t162#4780,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t162,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t179#4787,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t179,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,4,4,
+swechat::f39bf527-60e7-4b76-9c05-bbba0b265264::t10#11662,swechat::f39bf527-60e7-4b76-9c05-bbba0b265264::t10,bgauduch,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,0,0,
+swechat::b64ec1e0-575c-4273-ad7d-1dfd709c46c1::t0#15225,swechat::b64ec1e0-575c-4273-ad7d-1dfd709c46c1::t0,ashtom,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,12,12,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t234#4797,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t234,suhaanthayyil,Claude Code,False,fixable_stub,ok_with_stubs,,claude_home;remote_exec,-;broker,claude_home,0,0,degraded_replay: claude_home
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t236#4798,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t236,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t238#4799,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t238,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,2,2,
+swechat::30065850-2472-4b23-9844-946b8f0192bf::t0#7974,swechat::30065850-2472-4b23-9844-946b8f0192bf::t0,khairm,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t255#4804,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t255,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t262#4809,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t262,suhaanthayyil,Claude Code,False,blocked,excluded,needs docker,docker,docker,,3,3,replay_blocked
+swechat::30065850-2472-4b23-9844-946b8f0192bf::t6#7977,swechat::30065850-2472-4b23-9844-946b8f0192bf::t6,khairm,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install;user_skill,preinstalled deps;skills from SWE-chat,pkg_install;user_skill_unchecked,0,0,sanitize_flag;degraded_replay: pkg_install
+swechat::0f1f2018-9cf9-4d20-8ebe-7143e431fbe4::t36#4437,swechat::0f1f2018-9cf9-4d20-8ebe-7143e431fbe4::t36,alishakawaguchi,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,0,0,degraded_replay: abs_outside
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t309#4825,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t309,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,2,2,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t313#4827,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t313,suhaanthayyil,Claude Code,True,clean,ok,,,,,0,0,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t323#4832,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t323,suhaanthayyil,Claude Code,True,fixable_stub,ok_with_stubs,,remote_exec,broker,,1,1,
+swechat::f0fe1aad-8ea2-4b96-bd6c-0743b14025f0::t5#15574,swechat::f0fe1aad-8ea2-4b96-bd6c-0743b14025f0::t5,ashtom,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,10,10,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t365#4840,swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t365,suhaanthayyil,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,3,3,sanitize_flag
+swechat::6c774419-2fd5-436e-95ca-e30ee7ad67e1::t0#15161,swechat::6c774419-2fd5-436e-95ca-e30ee7ad67e1::t0,ashtom,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install;web,preinstalled deps;replay_web stub,pkg_install,8,8,sanitize_flag;degraded_replay: pkg_install
+swechat::bf146447-1670-4e76-a44c-26f380cfb88c::t7#9562,swechat::bf146447-1670-4e76-a44c-26f380cfb88c::t7,itsmaleen,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,2,2,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t288#4952,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t288,suhaanthayyil,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside,-,abs_outside,2,2,degraded_replay: abs_outside
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t292#4954,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t292,suhaanthayyil,Claude Code,False,fixable_stub,ok_with_stubs,,abs_outside;localhost;pkg_install,-;in container;preinstalled deps,abs_outside;pkg_install,2,2,degraded_replay: pkg_install+abs_outside
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t297#4957,swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t297,suhaanthayyil,Claude Code,False,blocked,excluded,needs docker,docker,docker,,0,0,replay_blocked
+swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t18#1206,swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t18,hxrshx,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::b47f0a34-e926-4bb4-bf0c-842dd56c71e0::t8#7285,swechat::b47f0a34-e926-4bb4-bf0c-842dd56c71e0::t8,khairm,Claude Code,True,clean,ok,,,,,0,0,
+swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t25#1207,swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t25,hxrshx,Claude Code,True,clean,ok,,,,,0,0,
+swechat::e1963796-abea-4113-8ab7-5c3f547ef184::t10#3804,swechat::e1963796-abea-4113-8ab7-5c3f547ef184::t10,0-uddeshya-0,Claude Code,True,clean,ok,,,,,0,0,
+swechat::d50e44b4-93a7-4a75-8ce8-2f52bde07903::t141#11919,swechat::d50e44b4-93a7-4a75-8ce8-2f52bde07903::t141,ShivanshVij,Claude Code,False,fixable_stub,ok_with_stubs,,web,replay_web stub,,1,1,sanitize_flag
+swechat::396be207-1dac-4eee-baa5-b58988187754::t1#7261,swechat::396be207-1dac-4eee-baa5-b58988187754::t1,khairm,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::396be207-1dac-4eee-baa5-b58988187754::t14#7263,swechat::396be207-1dac-4eee-baa5-b58988187754::t14,khairm,Claude Code,True,clean,ok,,,,,0,0,
+swechat::5fc1018a-6e02-430c-8419-8f2100730cb5::t1#11937,swechat::5fc1018a-6e02-430c-8419-8f2100730cb5::t1,ShivanshVij,Claude Code,False,fixable_stub,ok_with_stubs,,pkg_install;remote_exec;web,broker;preinstalled deps;replay_web stub,pkg_install,22,21,degraded_replay: pkg_install
+swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t27#12228,swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t27,bgauduch,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t39#12234,swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t39,bgauduch,Claude Code,True,clean,ok,,,,,0,0,
+swechat::4406a8f5-e3b8-42e4-a5a2-eef2da85c0c4::t6#11946,swechat::4406a8f5-e3b8-42e4-a5a2-eef2da85c0c4::t6,ShivanshVij,Claude Code,True,fixable_stub,ok_with_stubs,,localhost;mcp;remote_exec,MCP stub;broker;in container,,2,2,
+swechat::396be207-1dac-4eee-baa5-b58988187754::t47#7266,swechat::396be207-1dac-4eee-baa5-b58988187754::t47,khairm,Claude Code,True,clean,ok,,,,,0,0,
+swechat::396be207-1dac-4eee-baa5-b58988187754::t54#7267,swechat::396be207-1dac-4eee-baa5-b58988187754::t54,khairm,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t0#15404,swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t0,ashtom,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,8,8,sanitize_flag
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t1#15405,swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t1,ashtom,Claude Code,True,clean,ok,,,,,0,0,
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t2#15406,swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t2,ashtom,Claude Code,True,clean,ok,,,,,0,0,
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t9#15408,swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t9,ashtom,Claude Code,True,fixable_git,ok_with_stubs,,git_remote,git proxy,,6,6,
+swechat::17c6a835-0a5c-450c-9164-edbc67144cfb::t0#7268,swechat::17c6a835-0a5c-450c-9164-edbc67144cfb::t0,khairm,Claude Code,False,fixable_git,ok_with_stubs,,git_remote,git proxy,,0,0,sanitize_flag
+swechat::17c6a835-0a5c-450c-9164-edbc67144cfb::t132#7269,swechat::17c6a835-0a5c-450c-9164-edbc67144cfb::t132,khairm,Claude Code,False,clean,ok,,,,,0,0,sanitize_flag
+swechat::85ada63d-e041-4d90-9061-3cab1fc128a4::t14#7471,swechat::85ada63d-e041-4d90-9061-3cab1fc128a4::t14,khairm,Claude Code,True,clean,ok,,,,,0,0,
+swechat::397423ed-b1d5-4717-8442-95f85b4d4f49::t7#3567,swechat::397423ed-b1d5-4717-8442-95f85b4d4f49::t7,nodo,Claude Code,True,clean,ok,,,,,0,0,

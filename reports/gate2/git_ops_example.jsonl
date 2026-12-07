@@ -1,0 +1,4 @@
+{"t": 1796177827.97, "op": "git-receive-pack", "repo": "dspurkayastha/Apollo.git", "served": true, "cwd": "/app"}
+{"t": 1796177828.0, "op": "git-upload-pack", "repo": "dspurkayastha/Apollo.git", "served": true, "cwd": "/app"}
+{"t": 1796177828.02, "op": "git-receive-pack", "repo": "dspurkayastha/Apollo.git", "served": true, "cwd": "/app"}
+{"t": 1796177828.05, "op": "git-upload-pack", "repo": "dspurkayastha/Apollo.git", "served": true, "cwd": "/app"}

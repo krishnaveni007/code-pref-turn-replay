@@ -1,0 +1,49 @@
+"""Paths. Machine-specific locations come from the environment (or `.env` at the repo root)."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+REPORTS = REPO / "reports"
+CACHE = REPO / "cache"  # gitignored: participant text
+
+
+def _dotenv() -> dict[str, str]:
+    f = REPO / ".env"
+    out: dict[str, str] = {}
+    if f.exists():
+        for line in f.read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if "=" in line:
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
+
+
+def _path(var: str, default: Path) -> Path:
+    return Path(os.environ.get(var) or _dotenv().get(var) or default).expanduser()
+
+
+def pool_dir() -> Path:
+    """Reconstruction pool: eval_points.jsonl, transcripts/, tools/, prefs/."""
+    return _path("TRE_POOL", Path.home() / "Downloads" / "pref_eval_v5")
+
+
+def swechat_dir() -> Path:
+    """Local SWE-chat v2 snapshot (parquet tables)."""
+    return _path("TRE_SWECHAT", Path.home() / "Desktop/code-preference-user-simulator/swe-chat/swechat_hf_202b071f")
+
+
+def memory_stores_dir() -> Path:
+    """Claude Code memory stores from SWE-chat (observations.jsonl; HF EunsuKim/swe-chat-memory-stores)."""
+    return _path("TRE_MEMORY_STORES", REPO.parent / "code-preference-user-simulator" / "swechat_memory_stores")
+
+
+def dotenv(key: str) -> str | None:
+    return os.environ.get(key) or _dotenv().get(key)
+
+
+HISTORY_TURNS = CACHE / "history_turns.parquet"  # built by scripts/extract_history_turns.py
+SANITIZED = CACHE / "sanitized"  # built by phase0/sanitize_unprompted.py

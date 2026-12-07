@@ -1,0 +1,12 @@
+slug,status,reason,skills,hooks_removed,head_advanced,run_key,reconstruction_status
+dspurkayastha__a91f7962__t4__s17081,built,,0,[],False,swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4#17081,B_verified_after_correction
+dspurkayastha__90e0a1d7__t2__s16964,built,,0,[],False,swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2#16964,A_verified
+dspurkayastha__08479860__t9__s17046,built,,0,[],False,swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9#17046,A_verified
+dspurkayastha__fbc84136__t2__s17088,built,,0,[],False,swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2#17088,C_partially_verified
+dspurkayastha__3beb83b0__t5__s16954,built,,0,['settings.json'],False,swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5#16954,C_partially_verified
+dspurkayastha__97863513__t7__s17309,built,,0,[],False,swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7#17309,A_verified
+dspurkayastha__7db51985__t6__s17181,built,,0,['settings.json'],True,swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6#17181,A_verified
+dspurkayastha__d97ae08b__t5__s17187,built,,0,['settings.json'],True,swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5#17187,A_verified
+dspurkayastha__bf398ed3__t38__s17685,built,,0,['settings.json'],True,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38#17685,C_partially_verified
+dspurkayastha__bf398ed3__t109__s17693,built,,0,['settings.json'],True,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109#17693,A_verified
+dspurkayastha__bf398ed3__t111__s17694,built,,0,['settings.json'],True,swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111#17694,A_verified

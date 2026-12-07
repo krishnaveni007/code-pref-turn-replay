@@ -1,0 +1,4 @@
+cc_native: installed MEMORY.md vs the store's latest observation before the cutoff (melagiri, 2 points)
+
+swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2#11295: cutoff 2026-03-02T12:37:07.159000+00:00 | note MEMORY.md: store row S01 2026-02-28T16:56:47.028000+00:00 via=read 5151 chars | installed 4570 chars | identical to the store text (prefixes stripped): True | later observations excluded: 7
+swechat::8a05cca1-5ba6-4426-8e13-8021431e8765::t0#11122: cutoff 2026-03-03T07:03:23.645000+00:00 | note MEMORY.md: store row S03 2026-03-02T13:03:04.477000+00:00 via=read 5702 chars | installed 5079 chars | identical to the store text (prefixes stripped): True | later observations excluded: 6

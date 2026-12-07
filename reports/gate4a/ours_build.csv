@@ -1,0 +1,12 @@
+run_key,dir,cache,n_notes,n_records,aux_cost_usd,leak
+swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4#17081,cache/memory/ours/3dbae2503f126af0,hit,11,47,0.5079,0
+swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2#16964,cache/memory/ours/aefdf26ba80b2ff5,hit,12,52,0.6223,0
+swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9#17046,cache/memory/ours/168c42c25ad569b0,hit,15,60,0.7367,0
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2#17088,cache/memory/ours/c3244f9c1c187e30,hit,15,62,0.7587,0
+swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5#16954,cache/memory/ours/995874c4892fffcc,hit,16,65,0.8138,0
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7#17309,cache/memory/ours/8d5b283304023840,hit,16,69,0.9232,0
+swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6#17181,cache/memory/ours/e6b3a742196c2eca,hit,26,119,2.4956,0
+swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5#17187,cache/memory/ours/f2cefe74ce2b1431,hit,26,132,2.6264,0
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38#17685,cache/memory/ours/3ad4f27c4d078044,hit,27,140,2.7717,0
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109#17693,cache/memory/ours/8bcb435a2d1d2d10,hit,30,154,2.9898,0
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111#17694,cache/memory/ours/01605897a5b8f4ea,hit,30,156,2.9986,0

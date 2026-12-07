@@ -1,0 +1,330 @@
+point_id,user_id,agent,trigger,repo_id,anchor,cutoff_ts,store_has_repo,store_users_in_repo,n_notes_repo,has_memory_repo,has_memory_index_repo,n_notes_repo_user,has_memory_repo_user,gain_notes_if_later_reads,would_gain_memory_if_later_reads,n_notes_at_pkg_time,last_obs_before_t,notes_repo
+swechat::80e7c62f-3bb6-4f7f-a0d4-d116e1fb098c::t56,glet,Claude Code,correction,glet/entireio-cli,unique,2026-02-11 05:17:43.891000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::1da2f5a8-169a-4579-80eb-38a7b3778f27::t17,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-02-11 05:49:47.901000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::95bce42d-c96d-40c9-96ea-10ff02915e4d::t24,beep@local.domain,Claude Code,unprompted,Beep206/CyberVPN,unique,2026-02-11 17:52:55.525000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::780b36c7-6fc9-4e28-926b-863fc4e892b1::t7,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-02-11 23:40:24.497000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::3a79d8d2-b1d1-45f5-b8a5-15f2b9efc536::t14,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-02-12 04:16:56.190000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::1da2f5a8-169a-4579-80eb-38a7b3778f27::t68,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-12 15:57:12.699000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::1d2830d9-e604-4d80-b403-7fb72a690e45::t5,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-02-12 20:50:39.377000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::67a82bd8-ffb4-48bc-b5d9-2d6162c177a2::t1,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-13 16:12:22.097000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a8ef61bd-3cc4-4391-bfce-f382819de4f8::t7,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-13 16:14:15.427000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::15b16c92-5ad8-41e9-9bfd-8ac1a73ef3e8::t19,beep@local.domain,Claude Code,correction,Beep206/CyberVPN,unique,2026-02-13 16:29:00.270000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::0c039098-943b-443b-af03-80955bb239dc::t0,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-02-13 19:50:29.782000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b17e92c7-c6fb-4fb0-b810-16f2430de34f::t4,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-14 04:37:43.437000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a8ef61bd-3cc4-4391-bfce-f382819de4f8::t16,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-02-14 05:21:21.338000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::32565375-634e-45a7-a97d-607723a12d3a::t9,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-14 18:22:32.539000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-14 20:34:15.798000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-15 02:41:28.804000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::df7a8f23-dab2-4372-9e0f-84a456bd684e::t1,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-15 03:06:55.631000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::4ea742a7-0847-401e-876b-8d5998d3b37a::t0,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-15 05:18:34.064000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-15 08:00:31.504000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-15 08:11:10.654000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t13,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-15 08:41:36.947000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-15 09:12:26.337000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::c94aadce-8cfc-4150-a67a-4b3174a99f28::t0,beep@local.domain,Claude Code,unprompted,Beep206/CyberVPN,unique,2026-02-15 14:40:42.508000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-15 15:18:57.410000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::e3db35c1-ff99-4027-a3e3-5c0a819f5c63::t0,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-15 16:56:45.928000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ef9ea983-bde8-4cfb-9f5f-17b1a25e9340::t2,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-15 17:04:56.303000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::e3db35c1-ff99-4027-a3e3-5c0a819f5c63::t7,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-16 03:17:46.981000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::78ddb885-f7f1-4966-a83a-14bb1d99a4e5::t0,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-02-16 03:29:46.172000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7a91f614-acc1-46fc-bf27-566989cecbe5::t7,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-16 14:41:59.730000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::448e4c9d-d6f1-4c0b-bdc1-1b6939f9c03a::t0,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-17 03:23:38.531000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::d3975037-c608-4b6f-adcc-093edb028e9a::t17,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-17 11:37:10.751000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::6c51ae8c-c1a0-4f6a-bbb2-70bb7b6c5e03::t3,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-02-17 15:40:19.987000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::17d109c2-1190-49e3-a12c-4f0fcbaa0a28::t11,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-17 18:37:57.014000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::f72561d8-59ac-4a77-a6f7-2c4d2b7223cb::t6,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,multi,2026-02-18 02:45:19.978000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-18 15:24:57.751000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::85f7ba53-d2b0-4ce5-873f-8c545a0eac2e::t18,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-18 17:53:11.536000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::4abc1ce6-5d8d-47a0-865f-701346364230::t14,NyanNyanGringo,Claude Code,correction,NyanNyanGringo/open-mind-kit,unique,2026-02-18 21:16:31.977000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-19 01:25:59.246000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t11,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-19 07:50:52.832000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-19 19:16:39.241000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-20 13:16:05.342000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111,dspurkayastha,Claude Code,correction,dspurkayastha/Apollo,unique,2026-02-20 14:13:34.043000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::73807d6a-21e8-4d12-9b78-d2030bc66b40::t1,tad@tadkershner.com,Claude Code,correction,tkersh/echobase,unique,2026-02-20 23:52:49.240000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a763cd36-e648-4020-91c4-dd0af1dd9fc8::t0,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,multi,2026-02-21 05:58:49.112000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::6e7c3c9f-f2a4-482a-9085-6220f97d8215::t3,thieso2,Claude Code,correction,thieso2/Sandcastle,unique,2026-02-21 15:54:12.136000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::c8f6f890-117f-46b7-8ef4-14d96701558e::t0,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-22 06:08:39.615000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b66fd679-dbac-42f2-bc96-96cff385ee7c::t19,dspurkayastha,Claude Code,unprompted,dspurkayastha/Apollo,unique,2026-02-22 13:18:59.106000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bcc50e24-5d49-4809-85f6-56d655c03fbd::t2,tad@tadkershner.com,Claude Code,correction,tkersh/echobase,unique,2026-02-23 22:19:41.900000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::36e44627-54b1-4fdc-ab18-8e260780a03f::t1,dige04,Claude Code,unprompted,dige04/CVsubject-USTH,unique,2026-02-25 18:02:14.688000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::3f6b9afc-0ce8-4e0b-bbb6-2cbcf377a830::t1,blittle,Claude Code,unprompted,blittle/pressy,unique,2026-02-25 20:08:18.519000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t2,dige04,Claude Code,unprompted,dige04/CVsubject-USTH,unique,2026-02-26 07:39:44.811000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t12,dige04,Claude Code,unprompted,dige04/CVsubject-USTH,unique,2026-02-26 09:23:20.729000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t16,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-02-28 10:12:16.268000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t18,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-02-28 10:23:35.442000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t28,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-02-28 10:59:53.596000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t30,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-02-28 11:11:45.071000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::33788091-2723-48be-bc87-15f09c562284::t3,tslateman,Claude Code,unprompted,tslateman/shipyard,unique,2026-02-28 21:21:38.799000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b2a8d762-0d2e-48ed-b603-82dcee24a682::t17,tslateman,Claude Code,unprompted,tslateman/shipyard,unique,2026-02-28 21:35:22.330000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t67,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-03-01 17:18:48.763000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t70,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-03-01 18:35:15.734000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2,melagiri,Claude Code,correction,melagiri/code-insights,unique,2026-03-02 12:37:07.159000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-02-28 16:56:47.028000+00:00,MEMORY.md
+swechat::c083c343-8223-4f88-b919-178a327346d0::t12,dwenzel,Claude Code,unprompted,CPS-IT/quality-tools,unique,2026-03-02 15:13:14.927000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::8a05cca1-5ba6-4426-8e13-8021431e8765::t0,melagiri,Claude Code,correction,melagiri/code-insights,unique,2026-03-03 07:03:23.645000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-02 13:03:04.477000+00:00,MEMORY.md
+swechat::28cb2a20-eed2-485a-933b-df88f71f2fb9::t5,melagiri,Claude Code,unprompted,melagiri/code-insights,unique,2026-03-03 09:02:52.796000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-02 13:03:04.477000+00:00,MEMORY.md
+swechat::2f9faf61-9306-49a6-80c2-09bbe1f978a0::t18,melagiri,Claude Code,correction,melagiri/code-insights,unique,2026-03-04 01:56:19.572000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-02 13:03:04.477000+00:00,MEMORY.md
+swechat::b6e8a4a3-078d-42a6-bedb-6dbbe65c0c51::t8,melagiri,Claude Code,unprompted,melagiri/code-insights,unique,2026-03-04 10:01:11.455000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-04 03:25:40.007000+00:00,MEMORY.md
+swechat::357aedb9-0ffd-4eff-aabe-17e93b20ff65::t0,tarasyarema,Claude Code,unprompted,desplega-ai/agent-swarm,unique,2026-03-06 18:33:29.002000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5714e445-d925-4585-ae5e-8a7759392238::t6,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-03-06 21:03:39.257000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_33c1ef6dcffejADgxp8843cqwQ::t33,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_33c1ef6dcffejADgxp8843cqwQ::t39,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_336ebe11bffePlPIwBobiYzDoC::t0,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_336ebe11bffePlPIwBobiYzDoC::t6,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_336ebe11bffePlPIwBobiYzDoC::t18,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::96b1cb90-1605-4bd5-9208-89d4e6257acc::t1,tslateman,Claude Code,unprompted,tslateman/reck,unique,2026-03-08 00:14:48.217000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::96b1cb90-1605-4bd5-9208-89d4e6257acc::t2,tslateman,Claude Code,unprompted,tslateman/reck,unique,2026-03-08 00:23:09.279000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a8ebae0a-d2a0-45e0-8651-dc2fa20fb7b7::t3,tslateman,Claude Code,correction,tslateman/reck,unique,2026-03-08 00:29:33.914000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_3353a8139ffeLXvY9MIuOitgt6::t14,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_3353a8139ffeLXvY9MIuOitgt6::t15,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_3353a8139ffeLXvY9MIuOitgt6::t35,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::390eb1d0-b91d-44e5-b82e-61612bb7f322::t1,melagiri,Claude Code,correction,melagiri/code-insights,unique,2026-03-08 07:52:53.414000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-05 16:52:56.890000+00:00,MEMORY.md
+swechat::8ce492ed-6038-485d-8bbb-9e1f28742a34::t0,melagiri,Claude Code,unprompted,melagiri/code-insights,unique,2026-03-08 08:45:45.236000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-05 16:52:56.890000+00:00,MEMORY.md
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t2,tslateman,Claude Code,unprompted,tslateman/reck,unique,2026-03-08 22:20:30.056000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_331b97956ffeOFjrpl1iaJnkcc::t8,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::b7ad546f-e111-4fa0-a5fe-c6969fdc4c3e::t7,Nagi-ovo,Claude Code,unprompted,TheUHO/AI-voyager,unique,2026-03-09 00:00:48.481000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_32f86a047ffeSbgxROphokK4NP::t0,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_32f86a047ffeSbgxROphokK4NP::t23,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_32f86a047ffeSbgxROphokK4NP::t28,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t20,tslateman,Claude Code,unprompted,tslateman/reck,unique,2026-03-10 14:48:43.664000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::0286f8cb-497d-4c89-9fc2-48925dd3f28f::t0,thieso2,Claude Code,correction,thieso2/Sandcastle,unique,2026-03-10 18:13:23.641000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::d7b34d50-9ab1-4f42-b2c4-f2f870b4dcd6::t1,facontidavide,Claude Code,correction,PlotJuggler/plotjuggler_bridge,unique,2026-03-10 22:24:13.892000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::c9d0dc55-295e-4d37-95bb-9b9052f224ab::t2,tslateman,Claude Code,unprompted,tslateman/shipyard,unique,2026-03-11 14:03:18.534000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::2a3fa1c6-198f-4cf9-a1f8-0ec605fbba9f::t2,NyanNyanGringo,Claude Code,unprompted,NyanNyanGringo/luna-the-pet,unique,2026-03-11 21:55:23.077000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_3209ae199ffeHXONPjnnLsq25b::t3,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_3209ae199ffeHXONPjnnLsq25b::t19,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::f4cbccc2-65e9-41e2-9671-af041d9602b5::t5,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-12 15:43:45.968000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::2fe9795d-e760-465b-a19a-ba0898e8dad0::t0,melagiri,Claude Code,unprompted,melagiri/code-insights,unique,2026-03-12 18:20:56.769000+00:00,True,melagiri,1,True,True,1,True,1,False,1,2026-03-10 01:40:30.803000+00:00,MEMORY.md
+swechat::18cc9e04-26bd-439a-b196-9059a0d09173::t2,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,multi,2026-03-13 12:16:34.929000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::18cc9e04-26bd-439a-b196-9059a0d09173::t3,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-13 13:20:33.384000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_31a4b9127ffeWeR4XnP70FhbEV::t10,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::e63beabd-a2c4-4d5e-9bc8-728a9ac12aa3::t2,NyanNyanGringo,Claude Code,correction,NyanNyanGringo/luna-the-pet,unique,2026-03-16 12:32:04.523000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t6,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t27,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t33,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t42,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::aaf3a51d-ec01-44db-bbd8-7096024dde05::t5,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-19 17:50:30.009000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::aaf3a51d-ec01-44db-bbd8-7096024dde05::t16,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-19 19:01:31.987000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_2f84f8dc1ffeWdjA1lTVXOJuGQ::t14,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t7,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-20 14:24:05.987000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_2f84f8dc1ffeWdjA1lTVXOJuGQ::t30,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t13,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-20 18:17:47.657000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::6eb9f7a9-b9d3-42c7-b376-15d523bbb2c2::t15,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-20 18:17:47.657000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5848bbff-3fbc-464a-8829-c77633ee3a83::t2,tarasyarema,Claude Code,unprompted,desplega-ai/agent-swarm,unique,2026-03-20 23:48:27.385000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5848bbff-3fbc-464a-8829-c77633ee3a83::t16,tarasyarema,Claude Code,correction,desplega-ai/agent-swarm,unique,2026-03-21 14:00:45.048000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::04e5d37d-2d49-412b-98d8-80c58f8d6362::t2,tarasyarema,Claude Code,unprompted,desplega-ai/agent-swarm,unique,2026-03-21 14:39:20.753000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_2ed7d6f3dffeVXDzBr84bDXF42::t1,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_2ed7d6f3dffeVXDzBr84bDXF42::t37,dayhaysoos,OpenCode,correction,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_2e7798cf4ffe51qGR1tS3y3sM7::t1,dayhaysoos,OpenCode,unprompted,dayhaysoos/nimbus,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::26c5f8f0-aab7-4efa-a9cb-eb17c30e5382::t1,Nagi-ovo,Claude Code,unprompted,Nagi-ovo/gemini-voyager,unique,2026-03-23 08:39:14.409000+00:00,True,Nagi-ovo,0,False,False,0,False,1,True,0,,
+swechat::b8f611c8-0a81-4ac2-958a-f4a92dfb1bea::t2,thieso2,Claude Code,correction,thieso2/Sandcastle,unique,2026-03-24 13:16:48.594000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::93b66342-a8a3-4e87-b0be-4c0dcf07fa6a::t43,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-25 19:05:11.255000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::67443cc4-36e9-4171-b160-42fdc15bb3f6::t0,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-26 03:27:28.085000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::541bcfd8-dd65-4055-89de-d76e5d6c8957::t1,Nagi-ovo,Claude Code,unprompted,TheUHO/AI-voyager,unique,2026-03-26 11:04:38.579000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ff7fafb4-976f-444f-b8ab-af642150fb5c::t0,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-03-26 17:02:28.834000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::0e827bda-d662-451e-95d0-882cbec81a9e::t7,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-26 05:16:28.491000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::46b6f0ad-8975-4306-94a6-56bf49f213dd::t0,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-03-26 20:28:15.105000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::67443cc4-36e9-4171-b160-42fdc15bb3f6::t9,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-26 20:34:09.229000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t1,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-27 12:29:34.045000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t3,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-27 13:04:59.027000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t11,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-27 16:59:15.811000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t12,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-27 17:32:25.019000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t12,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-27 17:32:25.019000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::eeb2c393-bb8c-423b-805d-db2fc9202a40::t14,joobisb,Claude Code,unprompted,joobisb/agentstation,multi,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::7811d063-f780-4a33-bf06-f7fd845739f9::t56,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-28 03:12:44.240000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::2df918cc-6005-460f-87c8-deecfc331194::t16,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-03-30 19:57:04.075000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t1,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-03-30 23:24:27.240000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t42,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-01 02:42:50.995000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t42,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-04-01 02:42:50.995000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t44,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-01 09:43:17.278000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t46,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-01 13:01:59.197000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64da2bf-bc43-4e98-92b9-9ef978ee0301::t49,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-01 15:02:43.861000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::08a19fd1-5772-47a3-b6e3-e923261fbc7d::t6,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-04-02 09:19:09.824000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t4,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-03 21:51:43.844000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t7,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-04 04:19:17.715000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7263ffce-182a-4b17-bc58-347e76b784b5::t8,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-04 13:43:07.387000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::148ec074-4c3e-41e0-8d36-bc60a4b62dea::t0,jeevanpillay,Claude Code,unprompted,lightfastai/lightfast,multi,NaT,True,,0,False,False,0,False,0,False,0,,
+swechat::148ec074-4c3e-41e0-8d36-bc60a4b62dea::t0,jeevanpillay,Claude Code,correction,lightfastai/lightfast,multi,NaT,True,,0,False,False,0,False,0,False,0,,
+swechat::1545ae5d-aefc-4ed4-94ab-d174b8a91c00::t0,jeevanpillay,Claude Code,unprompted,lightfastai/lightfast,multi,NaT,True,,0,False,False,0,False,0,False,0,,
+swechat::29faf33f-3da9-4f0d-adcd-2ba441778aec::t0,miguelg719,Claude Code,unprompted,browserbase/stagehand,unique,2026-04-05 15:43:55.987000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::8f436457-84da-4b77-bdd8-6e59a74e564c::t0,jeevanpillay,Claude Code,correction,lightfastai/lightfast,multi,2026-04-06 01:52:56.531000+00:00,True,,0,False,False,0,False,2,True,0,,
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t13,miguelg719,Claude Code,correction,browserbase/stagehand,unique,2026-04-06 05:51:42.458000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::4e694877-7f93-4ac2-880a-69a98deeb097::t0,jeevanpillay,Claude Code,correction,lightfastai/lightfast,unique,2026-04-06 10:34:52.298000+00:00,True,,0,False,False,0,False,2,True,0,,
+swechat::7fd9a358-7947-4be4-ad5d-d426437500c1::t7,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-04-06 20:39:03.955000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::6a706fa3-4ed9-4098-bdb4-3aa3a2bf639d::t10,alishakawaguchi,Claude Code,unprompted,entireio/cli,multi,2026-04-08 01:27:12.449000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t61,miguelg719,Claude Code,correction,browserbase/stagehand,unique,2026-04-08 01:33:12.390000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b11e39c2-46ca-4fea-9d13-1dd89789733a::t3,jeevanpillay,Claude Code,correction,lightfastai/lightfast,unique,2026-04-08 02:12:06.103000+00:00,True,,0,False,False,0,False,2,True,0,,
+swechat::6d9e8769-1cfd-4968-a717-be59fb1f5c9e::t3,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-04-08 22:48:14.894000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::f2f7a660-83bf-490d-8b1d-3d400dc7df72::t22,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-11 06:04:37.239000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::f2f7a660-83bf-490d-8b1d-3d400dc7df72::t24,Naruto296Mike,Claude Code,unprompted,manderson240/cohezion,unique,2026-04-11 13:45:38.414000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::0098a369-6e99-4fdc-ae23-434df1cf6eb6::t7,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-04-13 05:03:55.553000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t1,dayhaysoos,Codex,unprompted,dayhaysoos/nimbus,unique,2026-04-16 01:53:19.243000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t6,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-16 02:40:51.195000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t18,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-16 05:26:47.209000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t28,dayhaysoos,Codex,unprompted,dayhaysoos/nimbus,unique,2026-04-16 16:16:51.122000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::32d69744-ab8b-4e81-aa23-14f4e348b4e9::t6,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-04-16 16:20:37.755000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t39,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-16 20:47:50.600000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t47,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-17 04:20:09.689000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::fa76f0f8-f05f-4742-8f9f-801c9e2fdc12::t0,thieso2,Claude Code,unprompted,thieso2/Sandcastle,unique,2026-04-17 17:23:17.890000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t65,dayhaysoos,Codex,unprompted,dayhaysoos/nimbus,unique,2026-04-17 20:02:47.742000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::7d4015b9-b044-48e5-86c3-3e3443af8564::t201,MohammedMqat,Claude Code,unprompted,MohammedMqat/mal-clone,unique,2026-04-17 20:19:20.032000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::3faa6e41-1022-409f-b13d-ff910507edf7::t2,Naruto296Mike,Claude Code,correction,manderson240/cohezion,unique,2026-04-19 02:44:23.691000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d9d31-4d17-7d71-bd79-7c0e1324b230::t25,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-19 02:21:19.760000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d9d31-4d17-7d71-bd79-7c0e1324b230::t30,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-19 16:19:59.663000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019d9d31-4d17-7d71-bd79-7c0e1324b230::t31,dayhaysoos,Codex,correction,dayhaysoos/nimbus,unique,2026-04-19 17:39:26.636000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019dc4c3-90b8-75e0-9e4a-0f51a6896161::t26,jaythegeek,Codex,unprompted,jeffs-brain/phone,unique,2026-04-25 17:16:59.849000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::3f4c3b3b-5efa-42b7-9968-36bf1203b46f::t2,jaythegeek,Claude Code,unprompted,jeffs-brain/phone,unique,2026-04-25 18:35:23.845000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::12c0983c-bf52-4a45-9fb9-7f90b87265d5::t12,lassejohannis,Claude Code,unprompted,lassejohannis/TechEurope,unique,2026-04-25 20:22:53.734000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::60294954-bc73-44f3-a951-6633f66d8e32::t54,lassejohannis,Claude Code,correction,lassejohannis/TechEurope,unique,2026-04-25 20:32:05.175000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019dc4c3-90b8-75e0-9e4a-0f51a6896161::t39,jaythegeek,Codex,unprompted,jeffs-brain/phone,unique,2026-04-25 20:59:42.487000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::80c229e1-96b9-47fc-931c-b16353eb6c10::t24,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-04-27 20:38:33.774000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::86905118-b46c-4aad-bb66-a0f7baf8670c::t38,MohammedMqat,Claude Code,unprompted,MohammedMqat/week-5-project-express,unique,2026-04-29 20:31:04.396000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019ddfaa-6517-7572-afef-b9498287bdfd::t5,computermode,Codex,unprompted,entireio/cli,unique,2026-04-30 19:06:24.976000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t5,computermode,Claude Code,correction,entireio/cli,unique,2026-05-04 17:03:14.058000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t7,computermode,Claude Code,correction,entireio/cli,unique,2026-05-04 17:07:55.059000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t7,alishakawaguchi,Claude Code,correction,entireio/cli,unique,2026-05-07 18:32:05.114000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t29,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-05-07 21:46:54.700000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::019e0472-5ed3-7252-8faf-591559e2057b::t9,computermode,Codex,unprompted,entireio/cli,unique,2026-05-08 00:06:45.173000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t2,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-05-08 20:17:13.450000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t7,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-05-08 21:31:06.595000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::65a164e2-133e-4224-a1ff-5e3bdd322d12::t3,computermode,Claude Code,unprompted,entireio/cli,unique,2026-05-08 23:44:40.782000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ef1c89a4-1068-47aa-89f0-d39c11780572::t19,computermode,Claude Code,unprompted,entireio/cli,unique,2026-05-11 23:07:07.980000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::6c1fa3bb-f782-43e2-b596-2887dd1035cd::t0,computermode,Claude Code,unprompted,entireio/cli,unique,2026-05-12 20:49:52.571000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::6c1fa3bb-f782-43e2-b596-2887dd1035cd::t2,computermode,Claude Code,unprompted,entireio/cli,unique,2026-05-12 20:57:22.065000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::019e288c-d67b-7c81-90f9-793c4d9acc03::t3,computermode,Codex,correction,entireio/cli,unique,2026-05-14 22:27:45.684000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::f65e0736-a369-493d-bf75-f7ed3440bead::t19,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-05-14 22:59:45.781000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::e797994f-9915-4551-9b97-73a56771e5d9::t6,fogodev,Claude Code,unprompted,fogodev/ars-ui,unique,2026-05-19 14:05:36.063000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::74801e40-7de0-4b18-aade-8734354c7908::t20,le-dawg,Claude Code,unprompted,le-dawg/AIRstack-Promptbar,multi,2026-05-19 14:12:16.157000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::c1afe54f-0983-4579-91b3-27bd3bf95b73::t5,fogodev,Claude Code,unprompted,fogodev/ars-ui,unique,2026-05-19 20:43:02.358000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::801b7a83-2db1-40db-b723-180c7b32ce5d::t10,tennto,Claude Code,unprompted,babamba2/superclaude-for-sap,unique,2026-05-20 14:46:59.464000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::eafa7516-abea-4d1a-9342-081c946eff23::t0,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-05-20 17:13:30.632000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::b939c529-fda9-4daf-8309-cf7be7c57583::t7,fogodev,Claude Code,correction,fogodev/ars-ui,unique,2026-05-20 18:51:00.092000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e4669-f077-7c51-98ac-4866b3621995::t6,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-21 01:03:52.147000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ce3d272d-f794-4e6c-a0c4-10c833f67588::t0,computermode,Claude Code,unprompted,entireio/cli,unique,2026-05-21 17:04:15.018000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t5,fogodev,Claude Code,correction,fogodev/ars-ui,unique,2026-05-21 18:12:17.702000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t7,fogodev,Claude Code,unprompted,fogodev/ars-ui,unique,2026-05-21 19:15:38.010000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e4d49-6c4a-7600-b3c6-d93d79a80092::t4,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-22 01:51:23.902000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t4,le-dawg,Claude Code,unprompted,solution8-com/AIRstack-Promptbar,unique,2026-05-22 10:01:29.493000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::3ab4ecb6-36b6-41a5-8fe8-4cd4349c65b2::t2,tennto,Claude Code,unprompted,babamba2/superclaude-for-sap,unique,2026-05-24 03:27:02.508000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e5a74-3fc0-77c0-b631-82e44d1ee65b::t5,fogodev,Codex,correction,fogodev/ars-ui,unique,2026-05-24 22:54:16.880000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e5a91-7270-7613-95ab-3371aee2f0f0::t3,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-24 22:59:37.271000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e5c92-a540-7010-a2f2-c5d941a4ae69::t2,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-25 00:47:47.182000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e5cc3-1303-7290-94e3-3e939c77d1e8::t3,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-25 03:03:38.426000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e5d87-db21-77f1-988f-4eeb0f07811c::t2,fogodev,Codex,correction,fogodev/ars-ui,unique,2026-05-25 15:22:19.815000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e61e6-d933-75e1-bda2-8f4289cbfed9::t1,fogodev,Codex,correction,fogodev/ars-ui,unique,2026-05-26 01:31:18.709000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e6068-c2d1-7bf3-8ab1-9fb53346afcd::t4,fogodev,Codex,correction,fogodev/ars-ui,unique,2026-05-26 01:43:26.497000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e6252-572e-7c62-a9ae-4b7341b06e3b::t3,fogodev,Codex,correction,fogodev/ars-ui,unique,2026-05-26 12:56:17.136000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e64eb-de21-7ff1-899b-c0285c68d125::t3,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-26 16:41:17.284000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t0,prayashm,Claude Code,unprompted,prayashm/agent-lab,unique,2026-05-26 20:19:30.853000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t3,prayashm,Claude Code,unprompted,prayashm/agent-lab,unique,2026-05-26 20:37:50.873000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e65c0-1ef0-7333-aba7-132bcdbeccbf::t5,fogodev,Codex,unprompted,fogodev/ars-ui,unique,2026-05-27 01:44:00.584000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e65c0-1ef0-7333-aba7-132bcdbeccbf::t8,fogodev,Codex,correction,fogodev/ars-ui,unique,2026-05-27 05:26:42.253000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::f264b2e3-75c8-43e1-b686-78c73100d3cc::t5,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-05-27 16:32:55.979000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t14,prayashm,Claude Code,unprompted,prayashm/agent-lab,unique,2026-05-27 18:08:18.266000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::89cedbda-8ba0-4d4e-9f15-da4eb5a4c06f::t0,computermode,Claude Code,unprompted,entireio/cli,unique,2026-05-27 20:53:19.479000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::019e6b53-8102-7b63-9f99-ada943d65c63::t1,computermode,Codex,correction,entireio/cli,unique,2026-05-27 22:11:12.982000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::b1c319c4-0179-4356-bb2a-bc6f49a55f7d::t9,computermode,Claude Code,correction,entireio/cli,unique,2026-05-29 17:35:24.159000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t13,computermode,Claude Code,unprompted,entireio/cli,unique,2026-06-01 20:26:40.438000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t17,computermode,Claude Code,unprompted,entireio/cli,unique,2026-06-01 21:09:47.170000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::db09a087-d121-4b18-a0c8-cb41aa1ade86::t3,computermode,Claude Code,correction,entireio/cli,unique,2026-06-01 23:32:22.180000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::eaa96109-502f-4be2-9357-cf4fde90deef::t2,computermode,Claude Code,correction,entireio/cli,unique,2026-06-02 21:10:30.071000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::c8807604-0459-403a-be78-a518044c92be::t73,GaneshPimpale,Claude Code,correction,zeodotdev/zeo,unique,2026-06-02 22:28:41.790000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bedfc466-2682-40f4-b92b-9f07eaafcc9f::t4,computermode,Claude Code,correction,entireio/cli,unique,2026-06-03 17:29:51.460000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t61,le-dawg,Claude Code,unprompted,solution8-com/AIRstack-Promptbar,unique,2026-06-03 19:34:40.587000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5670e720-c110-4599-b9ce-d73de9103393::t7,computermode,Claude Code,correction,entireio/cli,unique,2026-06-05 21:00:09.068000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::5670e720-c110-4599-b9ce-d73de9103393::t10,computermode,Claude Code,unprompted,entireio/cli,unique,2026-06-05 21:09:21.980000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::acab79dc-c1d8-4fc5-81be-025c967f12b3::t12,tennto,Claude Code,unprompted,babamba2/superclaude-for-sap,unique,2026-06-06 10:55:57.786000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::019e9f48-36ac-7472-a116-ee6adc220306::t0,ashtom,Codex,unprompted,entireio/entire-graph,unique,2026-06-06 23:32:53.349000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::a891fc9c-9a5b-4cbb-8341-7bb4230da520::t0,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-06-10 01:46:59.507000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::5236b5dc-79d4-497a-bab9-14b631632253::t0,guiperry,Claude Code,unprompted,guiperry/KNIRV_NETWORK,unique,2026-06-10 01:47:41.711000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::8b62dd38-ef22-4765-9488-6b9226e5ab49::t21,ArvorCo,Claude Code,correction,ArvorCo/PNAD,unique,2026-06-13 21:58:54.624000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::36e1b1eb-a38a-438c-8bb1-96da9aad127c::t0,computermode,Claude Code,unprompted,entireio/cli,unique,2026-06-25 22:39:33.665000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::7debe302-44de-4d81-b506-4b8f938a7522::t3,sid19arya,Claude Code,unprompted,sid19arya/musicbox,multi,2026-06-26 13:44:22.295000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::65bd6f32-b465-4fea-807f-040f6d9ac558::t0,computermode,Claude Code,correction,entireio/cli,unique,2026-06-26 17:03:58.398000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t1,computermode,Claude Code,correction,entireio/cli,unique,2026-06-30 22:13:22.606000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t17,computermode,Claude Code,correction,entireio/cli,unique,2026-07-01 18:44:15.591000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::8027fc39-6b44-40d4-9040-981887f4786c::t7,computermode,Claude Code,unprompted,entireio/cli,multi,2026-07-02 18:55:34.733000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::9cdf9786-bbd1-4133-bb7e-25f962bf9cb2::t9,JustinBeaudry,Claude Code,unprompted,JustinBeaudry/agent-sync,unique,2026-07-06 15:00:15.285000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t9,suhaanthayyil,Claude Code,correction,entireio/cli,unique,2026-07-09 14:50:25.774000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t38,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-07-10 00:27:44.330000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t47,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-07-10 13:35:25.266000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t49,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-07-10 14:14:12.413000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::a7c8f6a2-7a40-4558-aba8-a31927cc21d3::t7,computermode,Claude Code,unprompted,entireio/cli,unique,2026-07-10 20:27:30.325000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::4f2e9ec5-f3a7-44b8-b252-056a95de9cbe::t11,computermode,Claude Code,unprompted,entireio/cli,unique,2026-07-13 16:16:59.204000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t122,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-07-16 00:49:49.767000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t134,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-07-16 11:33:44.466000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::57eca55c-1cee-4620-87e0-592d44e64619::t0,computermode,Claude Code,unprompted,entireio/cli,unique,2026-07-16 18:57:29.868000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t17,ArvorCo,Claude Code,correction,ArvorCo/PNAD,unique,2026-07-17 06:18:32.446000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t26,ArvorCo,Claude Code,correction,ArvorCo/PNAD,unique,2026-07-17 06:57:05.299000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t153,suhaanthayyil,Claude Code,correction,entireio/cli,unique,2026-07-17 21:22:49.858000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::3d617744-b60b-49f4-84a1-1d8b71630c05::t5,invisicat,Claude Code,correction,photon-hq/spectrum-ts,unique,2026-07-18 05:39:14.154000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::fa685640-0e5e-4f4f-8288-8274f42ffe70::t1,itsmaleen,Claude Code,unprompted,itsmaleen/merry,unique,2026-07-18 18:22:13.143000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5ec1d776-1b25-407d-9216-84d308cb0ad1::t9,invisicat,Claude Code,correction,photon-hq/spectrum-ts,unique,2026-07-21 00:51:44.215000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_0681391bbffeFXC1q2dOl1xprk::t6,prjctimg,OpenCode,correction,prjctimg/learn-p5,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t28,khairm,Claude Code,correction,khairm/superset-windows-arm64,unique,2026-07-28 22:48:10.896000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t61,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-07-29 23:45:21.405000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t111,khairm,Claude Code,correction,khairm/superset-windows-arm64,unique,2026-07-30 11:51:27.047000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t115,khairm,Claude Code,correction,khairm/superset-windows-arm64,multi,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t183,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-07-31 17:07:40.982000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t233,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-08-03 20:27:51.659000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ses_033e82ec1ffe3sFKSsyEVsK7Up::t0,MandavkarPranjal,OpenCode,unprompted,MandavkarPranjal/prsui,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t238,suhaanthayyil,Claude Code,correction,entireio/cli,unique,2026-08-05 16:41:16.718000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::905bacbc-36b9-4f9b-9873-1366bc98b0a8::t6,khairm,Claude Code,correction,khairm/superset-windows-arm64,unique,2026-08-06 09:46:54.310000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t244,suhaanthayyil,Claude Code,unprompted,entireio/cli,multi,2026-08-05 20:32:53.277000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t21,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-08 04:01:48.792000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::31220796-c12c-421a-a517-dfdbfd9db770::t4,ebridges,Claude Code,unprompted,ebridges/wakil,multi,2026-08-08 09:56:09.890000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bb805800-1a58-43ba-ae59-213d709e8ec2::t3,bertrandvidal,Claude Code,correction,bertrandvidal/sound-map,unique,2026-08-09 15:43:58.314000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t81,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-10 19:47:44.948000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t83,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-10 19:56:56.057000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t90,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-10 23:36:48.507000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t110,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-11 14:18:06.862000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t133,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-11 16:47:32.110000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t162,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-11 20:53:32.904000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t179,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-12 08:39:08.982000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::f39bf527-60e7-4b76-9c05-bbba0b265264::t10,bgauduch,Claude Code,correction,bgauduch/demo-terraform-multi-env-aws,unique,2026-08-12 12:58:28.267000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b64ec1e0-575c-4273-ad7d-1dfd709c46c1::t0,ashtom,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-12 21:40:15.091000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t234,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-13 01:28:04.714000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t236,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-13 03:48:53.294000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t238,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-13 12:34:42.798000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::30065850-2472-4b23-9844-946b8f0192bf::t0,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,multi,2026-08-13 16:21:19.045000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t255,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-13 16:24:22.225000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t262,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-13 16:52:34.426000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::30065850-2472-4b23-9844-946b8f0192bf::t6,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,multi,2026-08-13 21:04:47.995000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::0f1f2018-9cf9-4d20-8ebe-7143e431fbe4::t36,alishakawaguchi,Claude Code,unprompted,entireio/cli,unique,2026-08-13 21:41:55.103000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t309,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-14 15:14:45.344000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t313,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-14 15:50:46.545000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t323,suhaanthayyil,Claude Code,correction,suhaanthayyil/entire-sem,unique,2026-08-14 17:58:59.152000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::f0fe1aad-8ea2-4b96-bd6c-0743b14025f0::t5,ashtom,Claude Code,unprompted,entireio/entire-graph,unique,2026-08-15 05:52:42.381000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t365,suhaanthayyil,Claude Code,unprompted,suhaanthayyil/entire-sem,unique,2026-08-15 17:27:31.686000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::6c774419-2fd5-436e-95ca-e30ee7ad67e1::t0,ashtom,Claude Code,unprompted,entireio/entire-graph,unique,2026-08-17 03:24:01.658000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::bf146447-1670-4e76-a44c-26f380cfb88c::t7,itsmaleen,Claude Code,unprompted,itsmaleen/merry,unique,2026-08-19 02:49:08.834000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t288,suhaanthayyil,Claude Code,correction,entireio/cli,multi,2026-08-19 16:14:40.920000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t292,suhaanthayyil,Claude Code,unprompted,entireio/cli,unique,2026-08-19 17:11:00.016000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t297,suhaanthayyil,Claude Code,correction,entireio/cli,unique,2026-08-19 18:23:36.238000+00:00,True,,3,True,True,0,False,0,False,3,2026-03-18 12:51:16.881000+00:00,MEMORY.md;carry-forward.md;feedback_gpg_signing.md
+swechat::01a01cc9-9bfa-7663-b5bf-a4cc8b1e2a29::t0,ashtom,Codex,unprompted,suhaanthayyil/entire-sem,unique,2026-08-20 01:30:28.521000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::01a0259a-31a2-78e0-9e26-29763d0c4fa3::t0,ashtom,Codex,unprompted,entireio/entire-sem,unique,2026-08-21 18:34:21.434000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::01a0259a-31a2-78e0-9e26-29763d0c4fa3::t12,ashtom,Codex,unprompted,entireio/entire-sem,unique,2026-08-22 20:33:16.698000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t18,hxrshx,Claude Code,unprompted,hxrshx/ehl-bayern-codewerk,unique,2026-08-22 20:44:32.385000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::b47f0a34-e926-4bb4-bf0c-842dd56c71e0::t8,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-08-22 21:57:10.707000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t25,hxrshx,Claude Code,correction,hxrshx/ehl-bayern-codewerk,unique,2026-08-22 22:02:42.719000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::e1963796-abea-4113-8ab7-5c3f547ef184::t10,0-uddeshya-0,Claude Code,correction,0-uddeshya-0/Recognition,unique,2026-08-23 06:07:44.280000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::d50e44b4-93a7-4a75-8ce8-2f52bde07903::t141,ShivanshVij,Claude Code,unprompted,nox-systems/cachet,unique,2026-08-24 07:17:47.321000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::396be207-1dac-4eee-baa5-b58988187754::t1,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-08-24 23:05:36.298000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::396be207-1dac-4eee-baa5-b58988187754::t14,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-08-24 23:56:11.009000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5fc1018a-6e02-430c-8419-8f2100730cb5::t1,ShivanshVij,Claude Code,unprompted,nox-systems/cachet,unique,2026-08-25 03:57:22.108000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t27,bgauduch,Claude Code,unprompted,bgauduch/demo-terraform-multi-env-aws,unique,2026-08-26 11:37:27.860000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t39,bgauduch,Claude Code,correction,bgauduch/demo-terraform-multi-env-aws,unique,2026-08-26 12:06:59.979000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::4406a8f5-e3b8-42e4-a5a2-eef2da85c0c4::t6,ShivanshVij,Claude Code,correction,nox-systems/cachet,unique,2026-08-26 18:29:43.101000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::396be207-1dac-4eee-baa5-b58988187754::t47,khairm,Claude Code,correction,khairm/superset-windows-arm64,unique,2026-08-26 21:32:36.505000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::396be207-1dac-4eee-baa5-b58988187754::t54,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-08-26 21:50:40.294000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::01a04073-e361-7803-8d74-b0c0ef70db82::t0,ashtom,Codex,unprompted,suhaanthayyil/entire-sem,unique,2026-08-26 23:42:14.970000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::ses_fbd2066b9ffeMG74Jaor9MIU6e::t7,prjctimg,OpenCode,correction,prjctimg/p5.nvim,unique,NaT,False,,0,False,False,0,False,0,False,0,,
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t0,ashtom,Claude Code,unprompted,entireio/entire-graph,unique,2026-08-28 19:24:30.541000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t1,ashtom,Claude Code,correction,entireio/entire-graph,unique,2026-08-28 19:59:06.247000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t2,ashtom,Claude Code,correction,entireio/entire-graph,unique,2026-08-28 20:09:30.750000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t9,ashtom,Claude Code,correction,entireio/entire-graph,unique,2026-08-29 00:35:47.832000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::17c6a835-0a5c-450c-9164-edbc67144cfb::t0,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-08-29 19:20:41.601000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::17c6a835-0a5c-450c-9164-edbc67144cfb::t132,khairm,Claude Code,unprompted,khairm/superset-windows-arm64,unique,2026-08-30 12:00:42.557000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::85ada63d-e041-4d90-9061-3cab1fc128a4::t14,khairm,Claude Code,correction,khairm/superset-windows-arm64,unique,2026-08-31 12:13:21.687000+00:00,False,,0,False,False,0,False,0,False,0,,
+swechat::397423ed-b1d5-4717-8442-95f85b4d4f49::t7,nodo,Claude Code,correction,entireio/git-sync,unique,2026-08-31 13:02:19.948000+00:00,False,,0,False,False,0,False,0,False,0,,

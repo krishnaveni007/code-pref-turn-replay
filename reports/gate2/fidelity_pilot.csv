@@ -1,0 +1,27 @@
+run_key,in_eval_set,status,reason,eval_exclusion,categories,handlers,degraded,n_recorded_calls_in_turn,dry_rc,recordings_hidden,head_advanced,dry_original_calls,stub_hits,stub_misses,git_proxy_ops,blocked_calls,by_source
+swechat::32565375-634e-45a7-a97d-607723a12d3a::t9#17050,False,ok,,sanitize_flag,,,,0,,,,,,,,,
+swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079,False,ok_with_stubs,,degraded_replay: abs_outside,abs_outside,-,abs_outside,0,,,,,,,,,
+swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4#17081,True,ok,,,,,,0,0.0,True,,0.0,2.0,1.0,3.0,1.0,"{""miss"": 1, ""canned"": 1, ""recorded"": 1}"
+swechat::df7a8f23-dab2-4372-9e0f-84a456bd684e::t1#17085,False,ok_with_stubs,,degraded_replay: pkg_install,pkg_install,preinstalled deps,pkg_install,0,,,,,,,,,
+swechat::4ea742a7-0847-401e-876b-8d5998d3b37a::t0#16962,False,ok_with_stubs,,degraded_replay: pkg_install,pkg_install,preinstalled deps,pkg_install,0,,,,,,,,,
+swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2#16964,True,ok,,,,,,0,0.0,True,,0.0,1.0,2.0,3.0,1.0,"{""miss"": 2, ""canned"": 1}"
+swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9#17046,True,ok,,,,,,0,0.0,True,,0.0,1.0,2.0,3.0,1.0,"{""miss"": 2, ""canned"": 1}"
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2#17088,True,ok,,,,,,0,0.0,True,,0.0,1.0,2.0,3.0,1.0,"{""miss"": 2, ""canned"": 1}"
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t13#17093,False,ok_with_stubs,,degraded_replay: claude_home,claude_home,-,claude_home,0,,,,,,,,,
+swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5#16954,True,ok,,,,,,0,0.0,True,,0.0,1.0,2.0,3.0,1.0,"{""miss"": 2, ""canned"": 1}"
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7#17309,True,ok_with_stubs,,,mcp,MCP stub,,2,0.0,True,,2.0,3.0,3.0,3.0,1.0,"{""recorded"": 2, ""miss"": 3, ""canned"": 1}"
+swechat::ef9ea983-bde8-4cfb-9f5f-17b1a25e9340::t2#17062,False,ok_with_stubs,,degraded_replay: pkg_install,pkg_install,preinstalled deps,pkg_install,0,,,,,,,,,
+swechat::7a91f614-acc1-46fc-bf27-566989cecbe5::t7#17305,False,excluded,needs docker,replay_blocked,docker,docker,,0,,,,,,,,,
+swechat::448e4c9d-d6f1-4c0b-bdc1-1b6939f9c03a::t0#17095,False,ok_with_stubs,,degraded_replay: pkg_install,pkg_install,preinstalled deps,pkg_install,3,,,,,,,,,
+swechat::d3975037-c608-4b6f-adcc-093edb028e9a::t17#17060,False,ok_with_stubs,,sanitize_flag,web,replay_web stub,,2,,,,,,,,,
+swechat::17d109c2-1190-49e3-a12c-4f0fcbaa0a28::t11#17213,False,ok_with_stubs,,sanitize_flag,git_remote,git proxy,,5,,,,,,,,,
+swechat::f72561d8-59ac-4a77-a6f7-2c4d2b7223cb::t6#17216,False,ok,,sanitize_flag,,,,0,,,,,,,,,
+swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6#17181,True,ok,,,,,,0,0.0,True,c3c58b75->1dd732a4 (30->2 files),0.0,1.0,2.0,3.0,1.0,"{""miss"": 2, ""canned"": 1}"
+swechat::85f7ba53-d2b0-4ce5-873f-8c545a0eac2e::t18#17185,False,ok,,sanitize_flag,,,,0,,,,,,,,,
+swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5#17187,True,ok,,,,,,0,0.0,True,404b3cfe->b90d04fc (12->0 files),0.0,1.0,2.0,3.0,1.0,"{""miss"": 2, ""canned"": 1}"
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t11#17684,False,ok_with_stubs,,sanitize_flag,mcp,MCP stub,,8,,,,,,,,,
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38#17685,True,ok_with_stubs,,,git_remote,git proxy,,1,0.0,True,b90d04fc->4f95f265 (46->4 files),1.0,1.0,4.0,4.0,1.0,"{""miss"": 4, ""canned"": 1}"
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109#17693,True,ok,,,,,,0,0.0,True,b90d04fc->d9e0102c (66->4 files),0.0,1.0,4.0,3.0,1.0,"{""miss"": 4, ""canned"": 1}"
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111#17694,True,ok_with_stubs,,,git_remote,git proxy,,1,0.0,True,b90d04fc->06fbc2de (69->4 files),1.0,1.0,4.0,4.0,1.0,"{""miss"": 4, ""canned"": 1}"
+swechat::c8f6f890-117f-46b7-8ef4-14d96701558e::t0#17170,False,ok,,sanitize_flag,,,,0,,,,,,,,,
+swechat::b66fd679-dbac-42f2-bc96-96cff385ee7c::t19#17178,False,ok_with_stubs,,sanitize_flag,web,replay_web stub,,7,,,,,,,,,

@@ -1,0 +1,28 @@
+== examples/learn_from_correction.py
+rc=0
+All model replies were scripted; nothing here measures model quality.
+Next: examples/switch_situations.py (selection) and examples/quickstart.py (verification).
+== examples/quickstart.py
+rc=0
+  "feedback": null
+}
+== examples/run_benchmark_cases.py
+rc=0
+5 cases, 30 requests (2 open judgements), 5/5 cases passed
+Replace ScriptedModel with your own model to test semantic selection.
+== examples/switch_situations.py
+rc=0
+All model replies were scripted. Only the situation description and intent
+explanations are read during selection; requirements and facts are shown after it.
+== tests/
+Ran 26 tests in 0.009s
+
+OK
+== test_liveasset
+Ran 9 tests in 0.108s
+
+OK
+== test_routing
+Ran 18 tests in 0.062s
+
+OK

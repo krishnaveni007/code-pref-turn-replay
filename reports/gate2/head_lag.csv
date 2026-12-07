@@ -1,0 +1,117 @@
+run_key,repo,user,cls,commits_ahead,changed_files_vs_pool_head,changed_files_vs_last_commit,advance_would_be_closer
+swechat::80e7c62f-3bb6-4f7f-a0d4-d116e1fb098c::t56#16582,glet/entireio-cli,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::0c039098-943b-443b-af03-80955bb239dc::t0#9467,thieso2/Sandcastle,,no commit before turn,,,,False
+swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4#17081,dspurkayastha/Apollo,,no commit before turn,,,,False
+swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2#16964,dspurkayastha/Apollo,,no commit before turn,,,,False
+swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9#17046,dspurkayastha/Apollo,,no commit before turn,,,,False
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2#17088,dspurkayastha/Apollo,,no commit before turn,,,,False
+swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5#16954,dspurkayastha/Apollo,,no commit before turn,,,,False
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7#17309,dspurkayastha/Apollo,dspurkayastha,lag,1.0,0.0,1.0,False
+swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6#17181,dspurkayastha/Apollo,dspurkayastha,lag,1.0,30.0,2.0,True
+swechat::4abc1ce6-5d8d-47a0-865f-701346364230::t14#9172,NyanNyanGringo/open-mind-kit,NyanNyanGringo,lag,5.0,11.0,3.0,True
+swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5#17187,dspurkayastha/Apollo,dspurkayastha,lag,1.0,12.0,0.0,True
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38#17685,dspurkayastha/Apollo,dspurkayastha,lag,10.0,46.0,4.0,True
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109#17693,dspurkayastha/Apollo,dspurkayastha,lag,19.0,66.0,4.0,True
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111#17694,dspurkayastha/Apollo,dspurkayastha,lag,20.0,69.0,4.0,True
+swechat::73807d6a-21e8-4d12-9b78-d2030bc66b40::t1#2192,tkersh/echobase,,no commit before turn,,,,False
+swechat::6e7c3c9f-f2a4-482a-9085-6220f97d8215::t3#9583,thieso2/Sandcastle,thieso2,lag,2.0,8.0,4.0,True
+swechat::bcc50e24-5d49-4809-85f6-56d655c03fbd::t2#2193,tkersh/echobase,,no commit before turn,,,,False
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t2#16991,dige04/CVsubject-USTH,,no commit before turn,,,,False
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t12#16999,dige04/CVsubject-USTH,,no commit before turn,,,,False
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t18#11136,CPS-IT/quality-tools,dwenzel,lag,3.0,18.0,12.0,True
+swechat::33788091-2723-48be-bc87-15f09c562284::t3#1626,tslateman/shipyard,,no commit before turn,,,,False
+swechat::b2a8d762-0d2e-48ed-b603-82dcee24a682::t17#1752,tslateman/shipyard,,no commit before turn,,,,False
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t70#11154,CPS-IT/quality-tools,dwenzel,lag,9.0,94.0,31.0,True
+swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2#11295,melagiri/code-insights,,no commit before turn,,,,False
+swechat::8a05cca1-5ba6-4426-8e13-8021431e8765::t0#11122,melagiri/code-insights,,no commit before turn,,,,False
+swechat::28cb2a20-eed2-485a-933b-df88f71f2fb9::t5#11121,melagiri/code-insights,,pool HEAD = last commit,,,,False
+swechat::2f9faf61-9306-49a6-80c2-09bbe1f978a0::t18#11107,melagiri/code-insights,melagiri,lag,6.0,3.0,6.0,False
+swechat::b6e8a4a3-078d-42a6-bedb-6dbbe65c0c51::t8#11113,melagiri/code-insights,,no commit before turn,,,,False
+swechat::5714e445-d925-4585-ae5e-8a7759392238::t6#10030,thieso2/Sandcastle,,no commit before turn,,,,False
+swechat::a8ebae0a-d2a0-45e0-8651-dc2fa20fb7b7::t3#1551,tslateman/reck,,no commit before turn,,,,False
+swechat::390eb1d0-b91d-44e5-b82e-61612bb7f322::t1#11252,melagiri/code-insights,,no commit before turn,,,,False
+swechat::8ce492ed-6038-485d-8bbb-9e1f28742a34::t0#11253,melagiri/code-insights,,no commit before turn,,,,False
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t2#2156,tslateman/reck,tslateman,lag,1.0,3.0,0.0,True
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t20#2158,tslateman/reck,tslateman,lag,7.0,789.0,787.0,True
+swechat::0286f8cb-497d-4c89-9fc2-48925dd3f28f::t0#9614,thieso2/Sandcastle,,no commit before turn,,,,False
+swechat::d7b34d50-9ab1-4f42-b2c4-f2f870b4dcd6::t1#19270,PlotJuggler/plotjuggler_bridge,,no commit before turn,,,,False
+swechat::e63beabd-a2c4-4d5e-9bc8-728a9ac12aa3::t2#9175,NyanNyanGringo/luna-the-pet,,no commit before turn,,,,False
+swechat::b8f611c8-0a81-4ac2-958a-f4a92dfb1bea::t2#9615,thieso2/Sandcastle,,no commit before turn,,,,False
+swechat::46b6f0ad-8975-4306-94a6-56bf49f213dd::t0#4188,entireio/cli,,no commit before turn,,,,False
+swechat::29faf33f-3da9-4f0d-adcd-2ba441778aec::t0#9286,browserbase/stagehand,,no commit before turn,,,,False
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t61#9645,browserbase/stagehand,,no commit before turn,,,,False
+swechat::3f4c3b3b-5efa-42b7-9968-36bf1203b46f::t2#3512,jeffs-brain/phone,,no commit before turn,,,,False
+swechat::60294954-bc73-44f3-a951-6633f66d8e32::t54#18190,lassejohannis/TechEurope,lassejohannis,lag,31.0,144.0,164.0,False
+swechat::80c229e1-96b9-47fc-931c-b16353eb6c10::t24#4224,entireio/cli,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t5#5337,entireio/cli,,no commit before turn,,,,False
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t7#5338,entireio/cli,,no commit before turn,,,,False
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t7#4337,entireio/cli,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t29#4340,entireio/cli,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t2#4341,entireio/cli,,no commit before turn,,,,False
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t7#4344,entireio/cli,alishakawaguchi,lag,1.0,2.0,0.0,True
+swechat::65a164e2-133e-4224-a1ff-5e3bdd322d12::t3#5323,entireio/cli,,no commit before turn,,,,False
+swechat::e797994f-9915-4551-9b97-73a56771e5d9::t6#11177,fogodev/ars-ui,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::74801e40-7de0-4b18-aade-8734354c7908::t20#10978,le-dawg/AIRstack-Promptbar,le-dawg,lag,1.0,2.0,1.0,True
+swechat::801b7a83-2db1-40db-b723-180c7b32ce5d::t10#7212,babamba2/superclaude-for-sap,,no commit before turn,,,,False
+swechat::b939c529-fda9-4daf-8309-cf7be7c57583::t7#11187,fogodev/ars-ui,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::ce3d272d-f794-4e6c-a0c4-10c833f67588::t0#5572,entireio/cli,,no commit before turn,,,,False
+swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t5#11424,fogodev/ars-ui,,no commit before turn,,,,False
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t4#10886,solution8-com/AIRstack-Promptbar,,no commit before turn,,,,False
+swechat::3ab4ecb6-36b6-41a5-8fe8-4cd4349c65b2::t2#7205,babamba2/superclaude-for-sap,,no commit before turn,,,,False
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t3#12360,prayashm/agent-lab,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t13#5403,entireio/cli,computermode,lag,6.0,11.0,4.0,True
+swechat::db09a087-d121-4b18-a0c8-cb41aa1ade86::t3#5385,entireio/cli,,no commit before turn,,,,False
+swechat::eaa96109-502f-4be2-9357-cf4fde90deef::t2#5408,entireio/cli,computermode,lag,2.0,3.0,0.0,True
+swechat::c8807604-0459-403a-be78-a518044c92be::t73#4304,zeodotdev/zeo,,no commit before turn,,,,False
+swechat::bedfc466-2682-40f4-b92b-9f07eaafcc9f::t4#5409,entireio/cli,computermode,lag,1.0,8.0,1.0,True
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t61#10906,solution8-com/AIRstack-Promptbar,,no commit before turn,,,,False
+swechat::5670e720-c110-4599-b9ce-d73de9103393::t7#5410,entireio/cli,computermode,lag,1.0,8.0,0.0,True
+swechat::acab79dc-c1d8-4fc5-81be-025c967f12b3::t12#7220,babamba2/superclaude-for-sap,,no commit before turn,,,,False
+swechat::a891fc9c-9a5b-4cbb-8341-7bb4230da520::t0#4330,entireio/cli,,no commit before turn,,,,False
+swechat::8b62dd38-ef22-4765-9488-6b9226e5ab49::t21#15315,ArvorCo/PNAD,,pool HEAD = last commit,,,,False
+swechat::65bd6f32-b465-4fea-807f-040f6d9ac558::t0#5645,entireio/cli,,no commit before turn,,,,False
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t1#5498,entireio/cli,,no commit before turn,,,,False
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t17#5503,entireio/cli,,no commit before turn,,,,False
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t49#4872,entireio/cli,,no commit before turn,,,,False
+swechat::a7c8f6a2-7a40-4558-aba8-a31927cc21d3::t7#5633,entireio/cli,computermode,lag,7.0,19.0,3.0,True
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t134#4895,entireio/cli,,pool HEAD is later (fine),,,,False
+swechat::57eca55c-1cee-4620-87e0-592d44e64619::t0#5560,entireio/cli,,no commit before turn,,,,False
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t17#15606,ArvorCo/PNAD,,no commit before turn,,,,False
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t26#15608,ArvorCo/PNAD,,no commit before turn,,,,False
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t153#4900,entireio/cli,,pool HEAD is later (fine),,,,False
+swechat::3d617744-b60b-49f4-84a1-1d8b71630c05::t5#317,photon-hq/spectrum-ts,,no commit before turn,,,,False
+swechat::5ec1d776-1b25-407d-9216-84d308cb0ad1::t9#326,photon-hq/spectrum-ts,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t28#7989,khairm/superset-windows-arm64,,no commit before turn,,,,False
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t115#7994,khairm/superset-windows-arm64,khairm,diverged,,72.0,509.0,False
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t238#4936,entireio/cli,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::905bacbc-36b9-4f9b-9873-1366bc98b0a8::t6#7104,khairm/superset-windows-arm64,,no commit before turn,,,,False
+swechat::bb805800-1a58-43ba-ae59-213d709e8ec2::t3#9024,bertrandvidal/sound-map,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t81#4761,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t83#4762,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t90#4763,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t110#4766,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t133#4774,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t162#4780,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t179#4787,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::f39bf527-60e7-4b76-9c05-bbba0b265264::t10#11662,bgauduch/demo-terraform-multi-env-aws,,no commit before turn,,,,False
+swechat::b64ec1e0-575c-4273-ad7d-1dfd709c46c1::t0#15225,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t236#4798,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t238#4799,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t255#4804,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t309#4825,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t313#4827,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t323#4832,suhaanthayyil/entire-sem,,no commit before turn,,,,False
+swechat::f0fe1aad-8ea2-4b96-bd6c-0743b14025f0::t5#15574,entireio/entire-graph,ashtom,lag,1.0,18.0,14.0,True
+swechat::bf146447-1670-4e76-a44c-26f380cfb88c::t7#9562,itsmaleen/merry,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::b47f0a34-e926-4bb4-bf0c-842dd56c71e0::t8#7285,khairm/superset-windows-arm64,khairm,lag,1.0,17.0,1.0,True
+swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t25#1207,hxrshx/ehl-bayern-codewerk,,pool HEAD is later (fine),,,,False
+swechat::e1963796-abea-4113-8ab7-5c3f547ef184::t10#3804,0-uddeshya-0/Recognition,0-uddeshya-0,lag,33.0,34.0,116.0,False
+swechat::396be207-1dac-4eee-baa5-b58988187754::t14#7263,khairm/superset-windows-arm64,,no commit before turn,,,,False
+swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t39#12234,bgauduch/demo-terraform-multi-env-aws,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::4406a8f5-e3b8-42e4-a5a2-eef2da85c0c4::t6#11946,nox-systems/cachet,,no commit before turn,,,,False
+swechat::396be207-1dac-4eee-baa5-b58988187754::t47#7266,khairm/superset-windows-arm64,,last commit not on GitHub (unpushed/rewritten),,,,False
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t1#15405,entireio/entire-graph,,no commit before turn,,,,False
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t2#15406,entireio/entire-graph,,no commit before turn,,,,False
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t9#15408,entireio/entire-graph,,pool HEAD is later (fine),,,,False
+swechat::85ada63d-e041-4d90-9061-3cab1fc128a4::t14#7471,khairm/superset-windows-arm64,,no commit before turn,,,,False
+swechat::397423ed-b1d5-4717-8442-95f85b4d4f49::t7#3567,entireio/git-sync,,pool HEAD = last commit,,,,False

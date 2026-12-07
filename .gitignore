@@ -4,3 +4,8 @@ __pycache__/
 jobs/
 ledger/*.sqlite
 cache/
+tasks/
+inspect/
+vendor/
+.DS_Store
+ledger/
