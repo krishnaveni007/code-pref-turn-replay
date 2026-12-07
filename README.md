@@ -23,7 +23,7 @@ Requirements: macOS or Linux, Docker (Docker Desktop is fine), [uv](https://docs
 
 ```bash
 git clone <this repo> turn_replay_eval && cd turn_replay_eval
-uv sync --extra mem0 --extra sheets        # pinned by uv.lock (harbor 0.27.0, mem0ai 2.2.1, gspread, ...)
+uv sync --extra mem0                       # pinned by uv.lock (harbor 0.27.0, mem0ai 2.2.1, ...)
 scripts/fetch_vendor.sh                    # TellOnce v1.8.0, TellOnce_exp, LiveAsset at pinned commits -> vendor/
 docker build -t turn-replay-eval:cc2.1.273 docker/    # base image: Claude Code 2.1.273
 cp .env.example .env                       # then fill in the paths and the token (never commit .env)
@@ -38,7 +38,6 @@ cp .env.example .env                       # then fill in the paths and the toke
 | `TRE_MEMORY_STORES` | Claude Code memory stores (`observations.jsonl`) for `cc_native` | HF `EunsuKim/swe-chat-memory-stores` |
 | `cache/sanitized/` | replay messages of unprompted points (preference sentence removed; model-made in Phase 0) | **copy from Krishnaveni** (private; same files on both sides) |
 | `CLAUDE_CODE_OAUTH_TOKEN` | agent / aux / judge auth (or `TRE_TOKEN_ENV_FILE` = a file holding it) | your own Claude account: `claude setup-token` |
-| `TRE_SHEET_CREDENTIALS`, `TRE_SHEET_SYNC` | shared Google Sheet ledger (service-account JSON key; `1` = sync after each trial) | see "Shared ledger" below |
 
 Then build the history caches (one pass over the SWE-chat tables and OpenCode transcripts):
 
@@ -46,7 +45,7 @@ Then build the history caches (one pass over the SWE-chat tables and OpenCode tr
 uv run python scripts/extract_history_turns.py
 uv run python scripts/extract_history_tools.py
 uv run tre-data counts                     # must print the v6 counts: 159 points, 34 users
-uv run pytest -q                           # 49 tests
+uv run pytest -q                           # 48 tests
 ```
 
 ## Running
@@ -71,18 +70,10 @@ uv run replay ledger merge ledger/ledger.sqlite /path/to/other/ledger.sqlite --o
 
 The merge reports duplicate (point, condition, attempt) cells.
 
-### Shared ledger (Google Sheet)
-
-Both runners append their rows to the tab **"turn-replay"** of the sheet "SWE-Together Evaluation Metrics Ledger". The
-tab is append-only: a re-judged trial adds a newer row and readers keep the latest row per (trial_id, metric). Rows hold
-ids, metrics, costs and run facts, never participant text. Setup: a Google Cloud service account with the Sheets API
-enabled, its JSON key at `TRE_SHEET_CREDENTIALS`, and the service account's e-mail given *Editor* access on the sheet.
-With `TRE_SHEET_SYNC=1` in `.env`, `replay run` syncs after every trial; otherwise run it by hand:
+Each runner keeps its own `ledger/ledger.sqlite`; at the end, merge the two and report on the merged file:
 
 ```bash
-uv run replay ledger sync                          # push my new / changed rows
-uv run replay ledger pull                          # both runners' rows -> ledger/shared.sqlite
-uv run replay report --ledger ledger/shared.sqlite # combined report
+uv run replay report --ledger ledger/merged.sqlite
 ```
 
 ## Cost (measured on the pilot)

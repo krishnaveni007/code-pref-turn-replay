@@ -7,8 +7,7 @@
   replay status [--shard 0/2]            per condition: points, ok / unjudged / error / na attempts
   replay report [--shard ...] [--out reports/eval]   mean ± 95% CI per condition, paired vs none, breakdowns, costs
   replay ledger update | view [--csv F] | merge A.sqlite B.sqlite --out M.sqlite
-  replay ledger sync | pull              shared Google Sheet tab (append-only): push my rows / fetch both runners'
-  replay report --ledger ledger/shared.sqlite                    combined report after `ledger pull`
+  replay report --ledger ledger/merged.sqlite                    combined report after `ledger merge`
   replay smoke                           2 points x none, 1 attempt (checks a fresh setup end to end)
 
 Every run: tasks are built if missing; memory is built per user in time order (incremental learners); the
@@ -136,12 +135,6 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
         except Exception as ex:  # noqa: BLE001 - the ledger shows it as unjudged; `replay judge` retries
             print(json.dumps({"job": job, "judge_error": repr(ex)[:300]}), flush=True)
     ledger.update([JOBS / job])
-    from tre import sheet
-    if sheet.enabled():  # shared Google Sheet ledger (append-only; off unless TRE_SHEET_SYNC=1)
-        try:
-            print(json.dumps({"sheet_sync": sheet.sync()}), flush=True)
-        except Exception as ex:  # noqa: BLE001 - the local ledger is canonical; `replay ledger sync` retries
-            print(json.dumps({"sheet_sync_error": repr(ex)[:300]}), flush=True)
     return job
 
 
@@ -277,14 +270,6 @@ def cmd_ledger(a) -> None:
         print(w.to_string(max_rows=40, max_cols=12))
     elif a.action == "merge":
         print(json.dumps(ledger.merge([Path(x) for x in a.inputs], Path(a.out)), indent=1))
-    elif a.action == "sync":
-        from tre import sheet
-        print(json.dumps(sheet.sync(), indent=1))
-    elif a.action == "pull":  # the shared tab -> ledger/shared.sqlite (both runners), e.g. for a combined report
-        from tre import sheet
-        out = Path(a.out if a.out != str(config.REPO / "ledger" / "merged.sqlite") else
-                   config.REPO / "ledger" / "shared.sqlite")
-        print(json.dumps(sheet.pull(out), indent=1))
 
 
 def cmd_smoke(a) -> None:
@@ -317,13 +302,13 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("jobs", nargs="*")
     p = sp.add_parser("status")
     sel(p, cond=False)
-    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/shared.sqlite)")
+    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/merged.sqlite)")
     p = sp.add_parser("report")
     sel(p, cond=False)
-    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/shared.sqlite)")
+    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/merged.sqlite)")
     p.add_argument("--out", default=str(config.REPORTS / "eval"))
     p = sp.add_parser("ledger")
-    p.add_argument("action", choices=["update", "view", "merge", "sync", "pull"])
+    p.add_argument("action", choices=["update", "view", "merge"])
     p.add_argument("inputs", nargs="*")
     p.add_argument("--out", default=str(config.REPO / "ledger" / "merged.sqlite"))
     p.add_argument("--csv")
