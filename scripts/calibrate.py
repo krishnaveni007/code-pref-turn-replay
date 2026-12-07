@@ -18,7 +18,7 @@ from pathlib import Path
 from tre import config
 from tre.data import load_points, select
 from tre.judge import evidence
-from tre.judge.judge import judge, preference_block
+from tre.judge.judge import PROMPT, judge, preference_block
 from tre.replay import recordings
 
 
@@ -71,21 +71,29 @@ def main() -> None:
                          "pushback_likely_2": j2.get("pushback_likely"),
                          "over_applied": j["judgment"]["over_applied"], "exercised": j["judgment"]["exercised"]})
     orig = [r for r in rows if r["kind"] == "original"]
-    summ = {"n_judged": len(rows), "originals": {
-        trig: {"n": len(g), "adheres_mean": round(sum(r["adheres"] for r in g) / len(g), 3),
-               "pushback_likely_mean": (round(sum(r["pushback_likely"] for r in g) / len(g), 3)
-                                        if trig == "correction" else None)}
+    def mean(xs):
+        xs = [x for x in xs if x is not None]
+        return round(sum(xs) / len(xs), 3) if xs else None
+
+    both = [r for r in rows if r["adheres"] is not None and r["adheres_2"] is not None]
+    summ = {"n_judged": len(rows), "judge_prompt": PROMPT.name, "originals": {
+        trig: {"n": len(g), "n_not_exercised": sum(r["adheres"] is None for r in g),
+               "adheres_mean": mean(r["adheres"] for r in g),
+               "pushback_likely_mean": mean(r["pushback_likely"] for r in g) if trig == "correction" else None}
         for trig in ("correction", "unprompted") if (g := [r for r in orig if r["trigger"] == trig])},
-        "agreement_adheres_exact": round(sum(r["adheres"] == r["adheres_2"] for r in rows) / len(rows), 3),
+        "agreement_exercised": round(sum((r["adheres"] is None) == (r["adheres_2"] is None) for r in rows)
+                                     / len(rows), 3),
+        "agreement_adheres_exact": round(sum(r["adheres"] == r["adheres_2"] for r in both) / max(1, len(both)), 3),
         "agreement_adheres_within_0.5": round(
-            sum(abs(r["adheres"] - r["adheres_2"]) <= 0.5 for r in rows) / len(rows), 3),
+            sum(abs(r["adheres"] - r["adheres_2"]) <= 0.5 for r in both) / max(1, len(both)), 3),
         "judge_cost_originals_usd": round(sum(r.get("cost", 0) for r in orig), 3), "rows": rows}
     out = config.REPORTS / "gate5"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "calibration_summary.json").write_text(json.dumps(summ, indent=1))
+    (out / f"calibration_summary_{PROMPT.stem}.json").write_text(json.dumps(summ, indent=1))
     random.Random(a.seed).shuffle(items)
     md = ["# Judge calibration: hand-label these judgments\n",
-          "For each item fill in **your** `adheres` (0 / 0.5 / 1) and, for corrections, `pushback_likely` (0/1), and "
+          "For each item fill in **your** `adheres` (0 / 0.5 / 1, or n/a if the turn never reached the "
+          "preference) and, for corrections, `pushback_likely` (0/1), and "
           "note disagreements with the judge. The memory condition is deliberately not shown.\n"]
     for i, it in enumerate(items[:a.n], 1):
         d, ev = it["j"], it["ev"]
@@ -100,7 +108,7 @@ def main() -> None:
                f"- exercised **{d['exercised']}**",
                "\n### Your label\n", "- adheres: ", "- pushback_likely: ", "- agree with judge? notes: "]
     (config.REPO / "inspect").mkdir(exist_ok=True)
-    (config.REPO / "inspect" / "calibration.md").write_text("\n".join(md) + "\n")
+    (config.REPO / "inspect" / f"calibration_{PROMPT.stem}.md").write_text("\n".join(md) + "\n")
     print(json.dumps({k: v for k, v in summ.items() if k != "rows"}, indent=1))
 
 

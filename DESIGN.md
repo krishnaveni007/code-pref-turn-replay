@@ -222,11 +222,11 @@ code that reads the replay message; it writes a trial condition dir under `cache
 
 **Host-side judge (user decision 2026-12-07)**, not `tests/test.sh`: `scripts/judge.py <job dirs>` reads each finished
 trial (session transcript → the replayed turn's action log + final reply, `agent/replay/turn_diff.patch`, trial
-metadata) and the hidden `tasks/<slug>/tests/point.json`, calls the judge (`prompts/judge_v1.md`, Sonnet 5.5 via
+metadata) and the hidden `tasks/<slug>/tests/point.json`, calls the judge (`prompts/judge_v2.md` since 2026-12-07: plans count as behaviour, `adheres` n/a when not exercised; Sonnet 5.5 via
 `claude -p`, cached by prompt; no condition name or memory text in its input) and writes `verifier/judge.json`
 (judgment + rationale + prompt hash + cost) and `verifier/reward.json`, and sets `result.json` →
 `verifier_result.rewards`:
-`{"reward": adheres, "adheres": 0|0.5|1, "pushback_likely": 0|1 (corrections; -1 = n/a), "over_applied": 0|1,
+`{"reward": adheres, "adheres": 0|0.5|1 (-1 = n/a, not exercised), "pushback_likely": 0|1 (corrections; -1 = n/a), "over_applied": 0|1,
 "exercised": 0|1, "memory_loaded": 0|1, "memory_notes_opened": k, "n_revisions": k}`. `memory_*`/`n_revisions` come
 from the trial metadata, never from the judge. `scripts/calibrate.py` scores the original recorded turns with the same
 code (calibration in PROGRESS Phase 5).

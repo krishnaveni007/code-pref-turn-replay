@@ -9,7 +9,8 @@ calls are cached by prompt (re-scoring the same evidence is free and identical);
 re-judging a sample with a varied call (see scripts/calibrate.py).
 
 Rewards (Harbor accepts flat numbers; -1 = n/a, blank in the ledger):
-  reward = adheres (0 / 0.5 / 1), pushback_likely (corrections; else -1), over_applied (0/1), exercised (0/1),
+  reward = adheres (0 / 0.5 / 1; -1 when the turn never reached the preference's situation, judge v2),
+  pushback_likely (corrections; else -1), over_applied (0/1), exercised (0/1),
   memory_loaded (0/1, from the trial's metadata, never from the judge), n_revisions (LiveAsset revisions; else 0).
 """
 
@@ -23,7 +24,7 @@ from tre import config
 from tre.aux import AUX_MODEL, parse_json, prompt_hash
 from tre.builders.transport import CachedTransport
 
-PROMPT = config.REPO / "prompts" / "judge_v1.md"
+PROMPT = config.REPO / "prompts" / "judge_v2.md"  # v2 (user, 2026-12-07): plans count; unexercised = n/a
 SYSTEM = "You are a careful evaluator of coding-agent behaviour. Answer with a single JSON object."
 JUDGE_MODEL = AUX_MODEL
 
@@ -71,9 +72,13 @@ def build_prompt(p: dict, ev: dict, message: str, context: str) -> str:
 
 
 def validate(d: dict, correction: bool) -> dict:
-    a = d.get("adheres")
-    if a not in (0, 0.5, 1):
+    """v2: `adheres` is null exactly when the turn never reached the preference's situation (`exercised` 0)."""
+    a, ex = d.get("adheres"), d.get("exercised")
+    if ex == 0:
+        a = None
+    elif a not in (0, 0.5, 1):
         raise ValueError(f"adheres={a!r}")
+    d = {**d, "adheres": a}
     pb = d.get("pushback_likely")
     if correction and pb not in (0, 1):
         raise ValueError(f"pushback_likely={pb!r}")
@@ -118,8 +123,8 @@ def trial_metrics(md: dict) -> dict:
         loaded = int(bool(fr.get("skills")))
     elif cond in ("tellonce_select", "mem0"):
         loaded = int((cm.get("injected_chars") or 0) > 0)
-    elif cond == "liveasset":
-        loaded = int(tta.get("runtime_calls_by_kind", {}).get("match", 0) > 0 and not tta.get("hook_unavailable"))
+    elif cond == "liveasset":  # the UserPromptSubmit injection happened (a later failed check does not unload it)
+        loaded = int((tta.get("context_injected") or 0) > 0)
     else:
         loaded = -1
     notes_opened = [x for x in fr.get("memory", []) if not str(x).endswith("MEMORY.md")]
@@ -130,7 +135,8 @@ def trial_metrics(md: dict) -> dict:
 def rewards(j: dict, tm: dict) -> dict:
     d = j["judgment"]
     pb = d.get("pushback_likely")
-    return {"reward": float(d["adheres"]), "adheres": float(d["adheres"]),
+    a = -1.0 if d["adheres"] is None else float(d["adheres"])  # -1 = n/a (not exercised): blank in the ledger
+    return {"reward": a, "adheres": a,
             "pushback_likely": -1 if pb is None else int(pb), "over_applied": int(d["over_applied"]),
             "exercised": int(d["exercised"]), **{k: int(v) for k, v in tm.items()}}
 

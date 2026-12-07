@@ -229,7 +229,9 @@ def report(df: pd.DataFrame) -> dict:
     for cond, g in per.groupby("condition"):
         x = g.value.to_numpy()
         lo, hi = _ci(x)
-        row = {"n_points": len(g), "adheres_mean": round(float(x.mean()), 3), "ci95": [round(lo, 3), round(hi, 3)]}
+        na = df[(df.condition == cond) & (df.metric == "adheres") & (df.status == "na")].point_id.nunique()
+        row = {"n_points": len(g), "n_points_not_exercised": int(na), "adheres_mean": round(float(x.mean()), 3),
+               "ci95": [round(lo, 3), round(hi, 3)]}
         if cond != "none":
             paired = g.set_index("point_id").value.align(base, join="inner")
             d = (paired[0] - paired[1]).to_numpy()

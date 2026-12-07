@@ -164,7 +164,14 @@ def _test_time_aux(meta: dict, logs: Path) -> dict:
             "runtime_input": sum(c.get("in", 0) for c in calls), "runtime_output": sum(c.get("out", 0) for c in calls),
             "runtime_cost_usd": round(run, 4), "cost_usd": round(pre + run, 4),
             "revisions_requested": sum((o.get("output") or {}).get("decision") == "block" for o in outs),
-            "hook_unavailable": sum("systemMessage" in (o.get("output") or {}) for o in outs)}
+            "hook_unavailable": sum("systemMessage" in (o.get("output") or {}) for o in outs),
+            "context_injected": _injected(outs)}
+
+
+def _injected(outs: list[dict]) -> int:
+    """UserPromptSubmit hook outputs that added context (the memory reached the model)."""
+    return sum(o.get("event") == "UserPromptSubmit" and bool(((o.get("output") or {}).get("hookSpecificOutput") or {})
+                                                             .get("additionalContext")) for o in outs)
 
 
 def _stream_cost(p: Path) -> float | None:

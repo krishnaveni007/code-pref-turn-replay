@@ -648,3 +648,37 @@ Claude Code agent** (Gate 0: actor = Sonnet 5.5 in Claude Code for every turn) f
 - **Shared ledger: no Google Sheet** (user, 2026-12-07: "easier to merge results later"; the sheet sync added in
   2fe9a66 was removed). Each runner keeps `ledger/ledger.sqlite`; `replay ledger merge` combines them and
   `replay report --ledger ledger/merged.sqlite` reports on the merged file.
+
+## Single-point check of every condition, and judge v2 (2026-12-07)
+
+User: run one turn on every condition before the full shard run (the full run was stopped; 1 finished `none` trial
+kept, 1 interrupted trial set aside in `jobs/eval_aborted/`). Point `90e0a1d7…::t2` (correction: "one edit at a
+time"; memories cached for ours/pskills/tellonce); `cc_native` on melagiri's covered point `076625d9…::t2` (shard 1:
+kept out of my ledger, in `jobs/eval_tests/`). Bugs found and fixed: ledger attempt numbering with existing rows
+(crashed the run after `ours`; `4f9a3c8`); LiveAsset `memory_loaded` counted a later failed check as "not loaded"
+(now = the UserPromptSubmit injection happened, `context_injected` in trial metadata).
+
+**Judge v2 (user decision 2026-12-07).** v1 scored a turn that never reached the preference's situation as 0.5
+("stopped before the point where it matters"), which mixed "didn't get there" with "half followed it" and favoured
+conditions that do less (pskills on this point: no edit, a bundled plan, 0.5). `prompts/judge_v2.md`: a plan, proposal
+or stated next step is behaviour (a bundled plan goes against "one at a time"); `adheres` is n/a (-1, blank in the
+ledger) exactly when `exercised` = 0, and the report gives `n_points_not_exercised` per condition. All trials
+re-judged (v1 judgments kept as `verifier/judge_v1.json`).
+
+| condition (90e0a1d7…::t2) | v1 adheres | v2 adheres | memory loaded | notes |
+|---|---|---|---|---|
+| none | 0 | 0 | – | |
+| ours | 0 | 0 | yes (3 notes opened) | |
+| ours_pool | 0 | 0 | yes (0 opened) | |
+| pskills_skill | 0.5 (not exercised) | **0** | yes (skill loaded) | bundled plan now counts |
+| tellonce_select | 0 | 0 | yes (3 rules) | |
+| mem0 | 0 | 0 | yes (5 of 653 memories) | learning $19.35 (230 exchanges) |
+| liveasset | 0 | 0 | yes | 1 revision; 2nd check returned no verdict (LiveAsset's own "not verified" path); runtime $1.03, learning ≈ $27 for this point |
+| cc_native (076625d9…::t2, test only) | 0.5 (not exercised) | 0.5 | yes | |
+
+Every condition still draws the correction on this point (pushback_likely 1 everywhere). One point is not evidence;
+the full run decides.
+
+v2 calibration (`reports/gate5/calibration_summary_judge_v2.json`; v1 kept as `…_judge_v1.json`; 15 items to
+hand-label in `inspect/calibration_judge_v2.md`): original turns unchanged (corrections 0.10, pushback 5/5;
+unprompted 0.83; 0/11 judged not exercised); re-run agreement exact **95%** (v1 84%), on `exercised` 100%.

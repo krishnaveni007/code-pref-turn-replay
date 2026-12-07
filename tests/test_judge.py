@@ -43,20 +43,27 @@ def test_prompt_has_no_condition_and_validate_rules():
     assert validate({"adheres": 1, "pushback_likely": 1, "over_applied": 0, "exercised": 1}, False)[
         "pushback_likely"] is None
     for bad in ({"adheres": 0.7, "pushback_likely": 0, "over_applied": 0, "exercised": 1},
-                {"adheres": 1, "pushback_likely": None, "over_applied": 0, "exercised": 1}):
+                {"adheres": 1, "pushback_likely": None, "over_applied": 0, "exercised": 1},
+                {"adheres": None, "pushback_likely": 1, "over_applied": 0, "exercised": 1}):
         with pytest.raises(ValueError):
             validate(bad, True)
+    # v2: a turn that never reached the preference's situation has no adheres score (n/a), whatever the judge wrote
+    assert validate({"adheres": 0.5, "pushback_likely": 1, "over_applied": 0, "exercised": 0}, True)["adheres"] is None
 
 
 def test_rewards_and_trial_metrics():
     rw = rewards({"judgment": {"adheres": 1, "pushback_likely": None, "over_applied": 0, "exercised": 1}},
                  {"memory_loaded": 1, "memory_notes_opened": 2, "n_revisions": 3})
     assert rw["reward"] == 1.0 and rw["pushback_likely"] == -1 and rw["n_revisions"] == 3
+    na = rewards({"judgment": {"adheres": None, "pushback_likely": 1, "over_applied": 0, "exercised": 0}},
+                 {"memory_loaded": 1, "memory_notes_opened": 0, "n_revisions": 0})
+    assert na["reward"] == -1 and na["adheres"] == -1  # n/a -> blank in the ledger
     assert all(isinstance(v, int | float) for v in rw.values())
     assert trial_metrics({"condition": "none"})["memory_loaded"] == 0
     assert trial_metrics({"condition": "pskills_skill", "files_read": {"skills": []}})["memory_loaded"] == 0
     tl = trial_metrics({"condition": "tellonce_select", "condition_meta": {"injected_chars": 10}})
     assert tl["memory_loaded"] == 1
     tm = trial_metrics({"condition": "liveasset", "test_time_aux": {
-        "runtime_calls_by_kind": {"match": 1}, "hook_unavailable": 0, "revisions_requested": 2}})
+        "context_injected": 1, "hook_unavailable": 1, "revisions_requested": 2}})  # a later failed check
     assert tm == {"memory_loaded": 1, "memory_notes_opened": 0, "n_revisions": 2}
+    assert trial_metrics({"condition": "liveasset", "test_time_aux": {"context_injected": 0}})["memory_loaded"] == 0
