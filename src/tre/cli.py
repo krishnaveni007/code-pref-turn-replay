@@ -78,8 +78,9 @@ def ensure_task(p) -> Path:
     return t
 
 
-def build(cond: str, pts: list) -> dict:
-    """Condition dirs per point, built per user in time order (incremental learners advance by cutoff)."""
+def build(cond: str, pts: list, workers: int = 1) -> dict:
+    """Condition dirs per point, built per user in time order (incremental learners advance by cutoff). Users are
+    independent, so `workers` > 1 builds several users at once (each user's points stay sequential)."""
     if cond == "none":
         return {p.point_id: None for p in pts}
     builders, prepare = _builders()
@@ -88,22 +89,37 @@ def build(cond: str, pts: list) -> dict:
     by_user = defaultdict(list)
     for p in pts:
         by_user[p.user_id].append(p)
-    for user, ps in by_user.items():
+
+    def one_user(user: str, ps: list) -> dict:
+        res = {}
         turns = load_turns([user])
         if cond == "ours":  # label every earlier message once per user (cached)
             from tre.builders.ours_label import label, messages
             label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
         for p in sorted(ps, key=lambda p: p.turn_time):
             if cond == "cc_native" and not p.cc_native_covered:
-                out[p.point_id] = "na"
+                res[p.point_id] = "na"
                 continue
             h = history_before(p, st, turns)
             d, meta = build_cached(builders[cond](), p, h)
             if cond in prepare:
                 d = prepare[cond](p, h, d)
-            out[p.point_id] = d
+            res[p.point_id] = d
             print(json.dumps({"build": cond, "point": p.run_key, "cache": meta.get("cache"), "dir": str(d)}),
                   flush=True)
+        return res
+
+    errors = {}
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        futs = {u: ex.submit(one_user, u, ps) for u, ps in by_user.items()}
+        for u, f in futs.items():
+            try:
+                out.update(f.result())
+            except Exception as e:  # noqa: BLE001 - one user's failure must not stop the others; reported
+                errors[u] = repr(e)[:300]
+                print(json.dumps({"build": cond, "user": u, "error": errors[u]}), flush=True)
+    for p in pts:  # points of a failed user: no condition dir, so no trial (shown by `replay status`)
+        out.setdefault(p.point_id, "failed")
     return out
 
 
@@ -142,9 +158,11 @@ def cmd_run(a) -> None:
     pts = points(a)
     conds = a.condition
     for cond in conds:
-        dirs = build(cond, pts)
+        dirs = build(cond, pts, a.build_workers)
         todo = []
         for p in pts:
+            if dirs[p.point_id] == "failed":
+                continue
             if dirs[p.point_id] == "na":
                 ledger.add_na(p.point_id, cond, "no memory store before the point", a.shard or "")
                 continue
@@ -162,7 +180,7 @@ def cmd_build(a) -> None:
     for p in pts:
         ensure_task(p)
     for cond in a.condition:
-        build(cond, pts)
+        build(cond, pts, a.build_workers)
 
 
 def cmd_judge(a) -> None:
@@ -276,6 +294,7 @@ def cmd_smoke(a) -> None:
     pts = [p for p in select(load_points()) if p.agent == "Claude Code"]
     pts = sorted(pts, key=lambda p: len(p.replay_message or ""))[:2]
     a.points, a.condition, a.attempts, a.shard, a.subset = [p.point_id for p in pts], ["none"], 1, None, None
+    a.build_workers = 1
     cmd_run(a)
     cmd_status(a)
 
@@ -297,7 +316,10 @@ def main(argv: list[str] | None = None) -> None:
         sel(p)
         p.add_argument("--attempts", type=int, default=1)
         p.add_argument("--concurrency", type=int, default=2)
-    sel(sp.add_parser("build"))
+        p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
+    p = sp.add_parser("build")
+    sel(p)
+    p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
     p = sp.add_parser("judge")
     p.add_argument("jobs", nargs="*")
     p = sp.add_parser("status")
