@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.venv/
+jobs/
+ledger/*.sqlite
+cache/
+tasks/
+inspect/
+vendor/
+.DS_Store
+ledger/

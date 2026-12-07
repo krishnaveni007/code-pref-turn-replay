@@ -1,0 +1,26 @@
+collecting ... collected 22 items
+
+tests/test_counts.py::test_pool_counts PASSED                            [  4%]
+tests/test_counts.py::test_exclusions PASSED                             [  9%]
+tests/test_counts.py::test_eval_set_versions_reproduce PASSED            [ 13%]
+tests/test_counts.py::test_eval_set_composition PASSED                   [ 18%]
+tests/test_counts.py::test_every_eval_point_has_a_replay_message PASSED  [ 22%]
+tests/test_history.py::test_real_histories_pass PASSED                   [ 27%]
+tests/test_history.py::test_same_session_turns_before_replay_are_included PASSED [ 31%]
+tests/test_history.py::test_own_statement_is_excluded_even_if_offered PASSED [ 36%]
+tests/test_history.py::test_leaky_history_fails[statement_at_cutoff] PASSED [ 40%]
+tests/test_history.py::test_leaky_history_fails[own_statement] PASSED    [ 45%]
+tests/test_history.py::test_leaky_history_fails[turn_after_cutoff] PASSED [ 50%]
+tests/test_history.py::test_leaky_history_fails[replay_text] PASSED      [ 54%]
+tests/test_history.py::test_leaky_history_fails[other_user] PASSED       [ 59%]
+tests/test_history.py::test_pending_retry_is_not_history PASSED          [ 63%]
+tests/test_schema.py::test_labels_are_canonical_and_valid PASSED         [ 68%]
+tests/test_schema.py::test_renames_live_in_one_place PASSED              [ 72%]
+tests/test_schema.py::test_models_are_frozen PASSED                      [ 77%]
+tests/test_schema.py::test_ranges PASSED                                 [ 81%]
+tests/test_shard.py::test_deterministic_and_order_independent PASSED     [ 86%]
+tests/test_shard.py::test_partition_and_users_whole PASSED               [ 90%]
+tests/test_shard.py::test_balanced_by_manner_and_history_level PASSED    [ 95%]
+tests/test_shard.py::test_bad_index PASSED                               [100%]
+
+============================== 22 passed in 2.19s ==============================

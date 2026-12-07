@@ -1,0 +1,14 @@
+{
+ "point_id": "swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38",
+ "rc": 0,
+ "hidden": true,
+ "stub_hits": 1,
+ "stub_misses": 4,
+ "stub_errors": 0,
+ "git_proxy_ops": 4,
+ "blocked_calls": 1,
+ "by_source": {
+  "miss": 4,
+  "canned": 1
+ }
+}

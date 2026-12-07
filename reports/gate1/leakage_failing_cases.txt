@@ -1,0 +1,17 @@
+point swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079 cutoff 2026-02-14 20:34:15.798000+00:00: real history passes (6 statements, 757 turns)
+
+[caught] statement at the cutoff
+   swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079: statement 17050 at 2026-02-14 20:34:15.798000+00:00 is not before the replay turn
+
+[caught] the point's own statement
+   swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079: statement 17079 at 2026-02-14 20:34:15.798000+00:00 is not before the replay turn; statement 17079 is the point's own statement
+
+[caught] a turn 1 s after the cutoff
+   swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079: turn a430b31c-d94e-42fe-8209-a32eb20d0a23#1347 at 2026-02-14 20:34:16.798000+00:00 is not before the replay turn
+
+[caught] a same-session retry of the replay message
+   swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079: turn a430b31c-d94e-42fe-8209-a32eb20d0a23#0 repeats the replay message or the point's statement
+
+[caught] another user's turn
+   swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079: turn a430b31c-d94e-42fe-8209-a32eb20d0a23#1347 is another user's
+

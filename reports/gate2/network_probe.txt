@@ -1,0 +1,25 @@
+# Harbor allowlist probe (jobs/net_test, oracle agent, docker env, 2026-12-02)
+
+schema_version = "1.4"
+
+[task]
+name = "tre/net-test"
+description = "Phase 2 network-policy probe"
+
+[environment]
+network_mode = "public"
+
+[agent]
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com"]
+timeout_sec = 120
+
+[verifier]
+network_mode = "no-network"
+timeout_sec = 60
+
+## solve.sh output inside the agent phase
+https://example.com/ rc=35 http=000 err=curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+https://pypi.org/simple/ rc=35 http=000 err=curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+https://github.com/ rc=35 http=000 err=curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+https://api.anthropic.com/v1/models rc=0 http=401 err=

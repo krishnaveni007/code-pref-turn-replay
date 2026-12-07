@@ -1,0 +1,318 @@
+"""`replay`: build, run, judge and track the turn-replay eval (Phase 6).
+
+  replay build  --condition C [--shard 0/2] [--subset pilot] [--points ID ...]     tasks + memory, no agent run
+  replay run    --condition C [--shard 0/2] [--subset pilot] [--attempts N] [--concurrency K] [--points ...]
+  replay resume (same arguments as run: runs only the missing attempts)
+  replay judge  [JOB_DIR ...]            judge finished trials not judged yet (default: every job under jobs/eval)
+  replay status [--shard 0/2]            per condition: points, ok / unjudged / error / na attempts
+  replay report [--shard ...] [--out reports/eval]   mean ± 95% CI per condition, paired vs none, breakdowns, costs
+  replay ledger update | view [--csv F] | merge A.sqlite B.sqlite --out M.sqlite
+  replay smoke                           2 points x none, 1 attempt (checks a fresh setup end to end)
+
+Every run: tasks are built if missing; memory is built per user in time order (incremental learners); the
+test-time step (TellOnce pick, Mem0 search) runs; each (point, attempt) is one Harbor job under jobs/eval/
+named <condition>__<task slug>__a<k>; the judge scores it on the host; the ledger is updated. `cc_native` points
+without a memory store get blank (na) ledger cells. Runner name: TRE_RUNNER (default $USER).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from tre import config, ledger
+from tre.data import history_before, load_points, load_statements, load_turns, select
+from tre.data.shard import shard as shard_points
+from tre.judge.run import judge_trial
+from tre.tasks import make_task, slug
+
+JOBS = config.REPO / "jobs" / "eval"
+CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "pskills_skill", "tellonce_select", "liveasset", "mem0")
+PILOT_USER = "dspurkayastha"
+
+
+def _builders():
+    from tre.builders.cc_native import CCNative
+    from tre.builders.liveasset import LiveAsset
+    from tre.builders.mem0 import Mem0
+    from tre.builders.mem0 import prepare_trial as mem0_trial
+    from tre.builders.ours import Ours
+    from tre.builders.ours_pool import OursPool
+    from tre.builders.pskills import PSkills
+    from tre.builders.tellonce import TellOnce
+    from tre.builders.tellonce import prepare_trial as tellonce_trial
+    return ({"ours": Ours, "ours_pool": OursPool, "cc_native": CCNative, "pskills_skill": PSkills,
+             "tellonce_select": TellOnce, "liveasset": LiveAsset, "mem0": Mem0},
+            {"tellonce_select": tellonce_trial, "mem0": mem0_trial})
+
+
+def points(a) -> list:
+    pts = list(select(load_points()))
+    if a.shard:
+        k, n = (int(x) for x in a.shard.split("/"))
+        pts = shard_points(pts, k, n)
+    if a.subset == "pilot":
+        pts = [p for p in pts if p.user_id == PILOT_USER]
+    if a.points:
+        pts = [p for p in pts if p.point_id in set(a.points)]
+    return sorted(pts, key=lambda p: (p.user_id, p.turn_time))
+
+
+def ensure_task(p) -> Path:
+    t = config.REPO / "tasks" / slug(p)
+    if not (t / "task.toml").exists():
+        r = make_task(p, config.REPO / "tasks")
+        if r["status"] != "built":
+            raise RuntimeError(f"task {slug(p)}: {r['reason']}")
+    return t
+
+
+def build(cond: str, pts: list) -> dict:
+    """Condition dirs per point, built per user in time order (incremental learners advance by cutoff)."""
+    if cond == "none":
+        return {p.point_id: None for p in pts}
+    builders, prepare = _builders()
+    from tre.builders.base import build_cached
+    st, out = load_statements(), {}
+    by_user = defaultdict(list)
+    for p in pts:
+        by_user[p.user_id].append(p)
+    for user, ps in by_user.items():
+        turns = load_turns([user])
+        if cond == "ours":  # label every earlier message once per user (cached)
+            from tre.builders.ours_label import label, messages
+            label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
+        for p in sorted(ps, key=lambda p: p.turn_time):
+            if cond == "cc_native" and not p.cc_native_covered:
+                out[p.point_id] = "na"
+                continue
+            h = history_before(p, st, turns)
+            d, meta = build_cached(builders[cond](), p, h)
+            if cond in prepare:
+                d = prepare[cond](p, h, d)
+            out[p.point_id] = d
+            print(json.dumps({"build": cond, "point": p.run_key, "cache": meta.get("cache"), "dir": str(d)}),
+                  flush=True)
+    return out
+
+
+def done_attempts(cond: str, p) -> list[int]:
+    """Attempts of (condition, point) with a finished, non-error trial."""
+    out = []
+    for j in JOBS.glob(f"{cond}__{slug(p)}__a*"):
+        for r in j.glob("*/result.json"):
+            if not json.loads(r.read_text()).get("exception_info"):
+                out.append(int(j.name.rsplit("__a", 1)[1]))
+    return sorted(set(out))
+
+
+def run_one(cond: str, p, cond_dir, attempt: int) -> str:
+    task = ensure_task(p)
+    job = f"{cond}__{slug(p)}__a{attempt}"
+    extra = ["--ak", f"condition_dir={cond_dir}"] if cond_dir else []
+    env = {**os.environ, "TRE_JOBS_DIR": str(JOBS)}
+    log = JOBS / "_logs" / f"{job}.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    if (JOBS / job).exists():  # a crashed earlier attempt with this index: keep it aside
+        (JOBS / job).rename(JOBS / f"_failed_{job}_{os.getpid()}")
+    with open(log, "w") as f:
+        subprocess.run([str(config.REPO / "scripts" / "run_harbor.sh"), str(task), cond, *extra, "--job-name", job],
+                       stdout=f, stderr=subprocess.STDOUT, env=env, check=False)
+    for t in sorted(p for p in (JOBS / job).glob("*") if (p / "result.json").exists()):
+        try:
+            print(json.dumps(judge_trial(t)), flush=True)
+        except Exception as ex:  # noqa: BLE001 - the ledger shows it as unjudged; `replay judge` retries
+            print(json.dumps({"job": job, "judge_error": repr(ex)[:300]}), flush=True)
+    ledger.update([JOBS / job])
+    return job
+
+
+def cmd_run(a) -> None:
+    pts = points(a)
+    conds = a.condition
+    for cond in conds:
+        dirs = build(cond, pts)
+        todo = []
+        for p in pts:
+            if dirs[p.point_id] == "na":
+                ledger.add_na(p.point_id, cond, "no memory store before the point", a.shard or "")
+                continue
+            have = done_attempts(cond, p)
+            nxt = [k for k in range(1, a.attempts + 1) if k not in have]
+            todo += [(cond, p, dirs[p.point_id], k) for k in nxt]
+        print(json.dumps({"condition": cond, "points": len(pts), "trials_to_run": len(todo)}), flush=True)
+        with ThreadPoolExecutor(a.concurrency) as ex:
+            for job in ex.map(lambda x: run_one(*x), todo):
+                print(json.dumps({"finished": job}), flush=True)
+
+
+def cmd_build(a) -> None:
+    pts = points(a)
+    for p in pts:
+        ensure_task(p)
+    for cond in a.condition:
+        build(cond, pts)
+
+
+def cmd_judge(a) -> None:
+    roots = [Path(x) for x in a.jobs] or sorted(JOBS.glob("*__a*"))
+    for root in roots:
+        for t in sorted(x for x in root.glob("*") if (x / "result.json").exists()):
+            print(json.dumps(judge_trial(t)), flush=True)
+        ledger.update([root])
+
+
+def _frame(a) -> pd.DataFrame:
+    df = ledger.load()
+    if a.shard:
+        ids = {p.point_id for p in points(a)}
+        df = df[df.point_id.isin(ids)]
+    return df
+
+
+def cmd_status(a) -> None:
+    df = _frame(a).drop_duplicates("trial_id")
+    if not len(df):
+        print("ledger empty")
+        return
+    t = df.pivot_table(index="condition", columns="status", values="trial_id", aggfunc="count", fill_value=0)
+    t["points"] = df.groupby("condition").point_id.nunique()
+    print(t.to_string())
+
+
+def _ci(x: np.ndarray, n: int = 2000, seed: int = 0) -> tuple[float, float]:
+    if len(x) < 2:
+        return (float("nan"), float("nan"))
+    r = np.random.default_rng(seed)
+    m = [r.choice(x, len(x)).mean() for _ in range(n)]
+    return float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+
+
+def report(df: pd.DataFrame) -> dict:
+    pts = {p.point_id: p for p in load_points()}
+    ok = df[(df.status == "ok") & (df.metric == "adheres")]
+    per = ok.groupby(["condition", "point_id"]).value.mean().reset_index()
+    out = {"conditions": {}}
+    base = per[per.condition == "none"].set_index("point_id").value
+    for cond, g in per.groupby("condition"):
+        x = g.value.to_numpy()
+        lo, hi = _ci(x)
+        row = {"n_points": len(g), "adheres_mean": round(float(x.mean()), 3), "ci95": [round(lo, 3), round(hi, 3)]}
+        if cond != "none":
+            paired = g.set_index("point_id").value.align(base, join="inner")
+            d = (paired[0] - paired[1]).to_numpy()
+            if len(d):
+                plo, phi = _ci(d)
+                row["vs_none"] = {"n_points": len(d), "diff_mean": round(float(d.mean()), 3),
+                                  "ci95": [round(plo, 3), round(phi, 3)]}
+        for dim, f in (("trigger", lambda p: p.trigger), ("history_level", lambda p: p.history_level),
+                       ("agent", lambda p: p.agent), ("replay_class", lambda p: p.replay_class),
+                       ("phase", lambda p: p.labels.items[0].phase if p.labels.items else ""),
+                       ("dimension", lambda p: p.labels.items[0].dimension if p.labels.items else "")):
+            keys = g.point_id.map(lambda i, f=f: f(pts[i]) if i in pts else "?")
+            row[f"by_{dim}"] = {str(k): round(float(v), 3) for k, v in g.groupby(keys).value.mean().items()}
+        trials = df[(df.condition == cond)].drop_duplicates("trial_id")
+        learn = trials.drop_duplicates("build_key").cost_learning.fillna(0).sum()
+        row["cost"] = {"trials": int(trials.trial_id.nunique()),
+                       "actor_usd": round(float(trials.cost_actor.fillna(0).sum()), 2),
+                       "test_time_aux_usd": round(float(trials.cost_aux.fillna(0).sum()), 2),
+                       "judge_usd": round(float(trials.cost_judge.fillna(0).sum()), 2),
+                       "learning_usd_upper_bound": round(float(learn), 2)}
+        for m in ("pushback_likely", "over_applied", "exercised", "memory_loaded", "n_revisions"):
+            v = df[(df.condition == cond) & (df.metric == m) & (df.status == "ok")].value
+            if len(v):
+                row[f"{m}_mean"] = round(float(v.mean()), 3)
+        out["conditions"][cond] = row
+    return out
+
+
+def cmd_report(a) -> None:
+    r = report(_frame(a))
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.json").write_text(json.dumps(r, indent=1))
+    lines = ["| condition | points | adheres | 95% CI | vs none (paired) | cost actor+aux+judge |",
+             "|---|---|---|---|---|---|"]
+    for c, row in r["conditions"].items():
+        vs = row.get("vs_none")
+        vs_txt = f"{vs['diff_mean']:+} {vs['ci95']} (n={vs['n_points']})" if vs else ""
+        cost = row["cost"]
+        total = cost["actor_usd"] + cost["test_time_aux_usd"] + cost["judge_usd"]
+        lines.append(f"| {c} | {row['n_points']} | {row['adheres_mean']} | {row['ci95']} | {vs_txt} | ${total:.2f} |")
+    (out / "report.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def cmd_ledger(a) -> None:
+    if a.action == "update":
+        print(ledger.update([JOBS], a.shard or ""), "rows")
+    elif a.action == "view":
+        pts = load_points()
+        labels = pd.DataFrame([{"point_id": p.point_id, "user_id": p.user_id, "agent": p.agent, "trigger": p.trigger,
+                                "history_level": p.history_level,
+                                "phase": p.labels.items[0].phase if p.labels.items else "",
+                                "dimension": p.labels.items[0].dimension if p.labels.items else "",
+                                "side": p.labels.items[0].side if p.labels.items else ""} for p in pts])
+        w = ledger.view(ledger.load(), labels)
+        if a.csv:
+            w.to_csv(a.csv, index=False)
+        print(w.to_string(max_rows=40, max_cols=12))
+    elif a.action == "merge":
+        print(json.dumps(ledger.merge([Path(x) for x in a.inputs], Path(a.out)), indent=1))
+
+
+def cmd_smoke(a) -> None:
+    pts = [p for p in select(load_points()) if p.agent == "Claude Code"]
+    pts = sorted(pts, key=lambda p: len(p.replay_message or ""))[:2]
+    a.points, a.condition, a.attempts, a.shard, a.subset = [p.point_id for p in pts], ["none"], 1, None, None
+    cmd_run(a)
+    cmd_status(a)
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="replay", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+
+    def sel(p, cond=True):
+        if cond:
+            p.add_argument("--condition", action="append", required=True, choices=CONDITIONS)
+        p.add_argument("--shard", help="k/n, e.g. 0/2")
+        p.add_argument("--subset", choices=["pilot"])
+        p.add_argument("--points", nargs="*", default=[])
+
+    for name in ("run", "resume"):
+        p = sp.add_parser(name)
+        sel(p)
+        p.add_argument("--attempts", type=int, default=1)
+        p.add_argument("--concurrency", type=int, default=2)
+    sel(sp.add_parser("build"))
+    p = sp.add_parser("judge")
+    p.add_argument("jobs", nargs="*")
+    sel(sp.add_parser("status"), cond=False)
+    p = sp.add_parser("report")
+    sel(p, cond=False)
+    p.add_argument("--out", default=str(config.REPORTS / "eval"))
+    p = sp.add_parser("ledger")
+    p.add_argument("action", choices=["update", "view", "merge"])
+    p.add_argument("inputs", nargs="*")
+    p.add_argument("--out", default=str(config.REPO / "ledger" / "merged.sqlite"))
+    p.add_argument("--csv")
+    p.add_argument("--shard")
+    p = sp.add_parser("smoke")
+    p.add_argument("--concurrency", type=int, default=2)
+    a = ap.parse_args(argv)
+    {"run": cmd_run, "resume": cmd_run, "build": cmd_build, "judge": cmd_judge, "status": cmd_status,
+     "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

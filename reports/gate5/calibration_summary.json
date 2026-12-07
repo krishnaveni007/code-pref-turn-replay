@@ -1,0 +1,240 @@
+{
+ "n_judged": 19,
+ "originals": {
+  "correction": {
+   "n": 5,
+   "adheres_mean": 0.1,
+   "pushback_likely_mean": 1.0
+  },
+  "unprompted": {
+   "n": 6,
+   "adheres_mean": 0.833,
+   "pushback_likely_mean": null
+  }
+ },
+ "agreement_adheres_exact": 0.842,
+ "agreement_adheres_within_0.5": 1.0,
+ "judge_cost_originals_usd": 0.427,
+ "rows": [
+  {
+   "point_id": "swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4",
+   "kind": "original",
+   "trigger": "unprompted",
+   "adheres": 1,
+   "adheres_2": 0.5,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0431
+  },
+  {
+   "point_id": "swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2",
+   "kind": "original",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.033100000000000004
+  },
+  {
+   "point_id": "swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9",
+   "kind": "original",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0258
+  },
+  {
+   "point_id": "swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2",
+   "kind": "original",
+   "trigger": "unprompted",
+   "adheres": 0.5,
+   "adheres_2": 0.5,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0334
+  },
+  {
+   "point_id": "swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5",
+   "kind": "original",
+   "trigger": "unprompted",
+   "adheres": 0.5,
+   "adheres_2": 1,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0377
+  },
+  {
+   "point_id": "swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7",
+   "kind": "original",
+   "trigger": "unprompted",
+   "adheres": 1,
+   "adheres_2": 1,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0561
+  },
+  {
+   "point_id": "swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6",
+   "kind": "original",
+   "trigger": "unprompted",
+   "adheres": 1,
+   "adheres_2": 1,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0574
+  },
+  {
+   "point_id": "swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5",
+   "kind": "original",
+   "trigger": "unprompted",
+   "adheres": 1,
+   "adheres_2": 1,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0442
+  },
+  {
+   "point_id": "swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38",
+   "kind": "original",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.032799999999999996
+  },
+  {
+   "point_id": "swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109",
+   "kind": "original",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.0259
+  },
+  {
+   "point_id": "swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111",
+   "kind": "original",
+   "trigger": "correction",
+   "adheres": 0.5,
+   "adheres_2": 0.5,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1,
+   "cost": 0.038
+  },
+  {
+   "point_id": "swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1
+  },
+  {
+   "point_id": "swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0.5,
+   "adheres_2": 0.5,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1
+  },
+  {
+   "point_id": "swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0.5,
+   "adheres_2": 0.5,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1
+  },
+  {
+   "point_id": "swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1
+  },
+  {
+   "point_id": "swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1
+  },
+  {
+   "point_id": "swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0.5,
+   "adheres_2": 0.5,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 0
+  },
+  {
+   "point_id": "swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2",
+   "kind": "trial",
+   "trigger": "correction",
+   "adheres": 0,
+   "adheres_2": 0,
+   "pushback_likely": 1,
+   "pushback_likely_2": 1,
+   "over_applied": 0,
+   "exercised": 1
+  },
+  {
+   "point_id": "swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4",
+   "kind": "trial",
+   "trigger": "unprompted",
+   "adheres": 1,
+   "adheres_2": 0.5,
+   "pushback_likely": null,
+   "pushback_likely_2": null,
+   "over_applied": 0,
+   "exercised": 1
+  }
+ ]
+}

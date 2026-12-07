@@ -1,0 +1,181 @@
+run_key,user,agent,trigger,n_statements,n_turns,n_user_turns,n_sessions,n_imputed
+swechat::80e7c62f-3bb6-4f7f-a0d4-d116e1fb098c::t56#16582,glet,Claude Code,correction,2,132,57,1,0
+swechat::0c039098-943b-443b-af03-80955bb239dc::t0#9467,thieso2,Claude Code,unprompted,7,1444,222,27,0
+swechat::a430b31c-d94e-42fe-8209-a32eb20d0a23::t3#17079,dspurkayastha,Claude Code,unprompted,6,757,169,7,84
+swechat::a91f7962-92d2-4730-b028-8f1749316ce2::t4#17081,dspurkayastha,Claude Code,unprompted,8,843,194,8,99
+swechat::df7a8f23-dab2-4372-9e0f-84a456bd684e::t1#17085,dspurkayastha,Claude Code,correction,9,902,207,9,99
+swechat::4ea742a7-0847-401e-876b-8d5998d3b37a::t0#16962,dspurkayastha,Claude Code,correction,10,928,221,9,105
+swechat::90e0a1d7-0a14-42a8-a679-4e8187c34b4f::t2#16964,dspurkayastha,Claude Code,correction,11,997,244,12,117
+swechat::08479860-8e38-4954-a5d3-4176b33b381e::t9#17046,dspurkayastha,Claude Code,correction,19,1246,314,14,124
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t2#17088,dspurkayastha,Claude Code,unprompted,20,1273,328,15,127
+swechat::fbc84136-5dff-4792-8109-f4164b03d385::t13#17093,dspurkayastha,Claude Code,unprompted,21,1318,345,15,127
+swechat::3beb83b0-1caa-481b-9929-fbcd8739c901::t5#16954,dspurkayastha,Claude Code,unprompted,22,1366,362,16,130
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7#17309,dspurkayastha,Claude Code,unprompted,26,1589,410,17,146
+swechat::ef9ea983-bde8-4cfb-9f5f-17b1a25e9340::t2#17062,dspurkayastha,Claude Code,correction,27,1638,421,18,151
+swechat::448e4c9d-d6f1-4c0b-bdc1-1b6939f9c03a::t0#17095,dspurkayastha,Claude Code,unprompted,31,2313,521,22,151
+swechat::7db51985-e458-4369-a2e7-267118e2bcaa::t6#17181,dspurkayastha,Claude Code,unprompted,45,3945,1048,32,568
+swechat::4abc1ce6-5d8d-47a0-865f-701346364230::t14#9172,NyanNyanGringo,Claude Code,correction,2,75,46,1,28
+swechat::d97ae08b-ea44-4fc7-90fa-e493a3e73a14::t5#17187,dspurkayastha,Claude Code,unprompted,49,4236,1099,34,592
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t38#17685,dspurkayastha,Claude Code,correction,52,4516,1153,35,603
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t109#17693,dspurkayastha,Claude Code,correction,56,4876,1263,35,603
+swechat::bf398ed3-5bdc-4f8c-bc81-7bcee5b7cc92::t111#17694,dspurkayastha,Claude Code,correction,57,4894,1267,35,603
+swechat::73807d6a-21e8-4d12-9b78-d2030bc66b40::t1#2192,tad@tadkershner.com,Claude Code,correction,5,326,52,8,0
+swechat::6e7c3c9f-f2a4-482a-9085-6220f97d8215::t3#9583,thieso2,Claude Code,correction,28,3523,663,74,3
+swechat::bcc50e24-5d49-4809-85f6-56d655c03fbd::t2#2193,tad@tadkershner.com,Claude Code,correction,9,524,91,11,0
+swechat::36e44627-54b1-4fdc-ab18-8e260780a03f::t1#16983,dige04,Claude Code,unprompted,4,235,59,8,10
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t2#16991,dige04,Claude Code,unprompted,5,277,66,9,10
+swechat::fdb900cd-eae6-4ebc-bbf5-4b6fde401364::t12#16999,dige04,Claude Code,unprompted,7,307,80,9,10
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t18#11136,dwenzel,Claude Code,unprompted,15,1119,122,3,0
+swechat::33788091-2723-48be-bc87-15f09c562284::t3#1626,tslateman,Claude Code,unprompted,15,761,276,7,22
+swechat::b2a8d762-0d2e-48ed-b603-82dcee24a682::t17#1752,tslateman,Claude Code,unprompted,16,774,281,7,22
+swechat::70b32664-ca54-43cb-aed0-0f6a53082a37::t70#11154,dwenzel,Claude Code,unprompted,26,2024,178,3,0
+swechat::076625d9-90fe-442e-986a-9f36b6bb7a92::t2#11295,melagiri,Claude Code,correction,10,551,124,12,39
+swechat::c083c343-8223-4f88-b919-178a327346d0::t12#11159,dwenzel,Claude Code,unprompted,28,2316,205,4,0
+swechat::8a05cca1-5ba6-4426-8e13-8021431e8765::t0#11122,melagiri,Claude Code,correction,14,684,158,14,53
+swechat::28cb2a20-eed2-485a-933b-df88f71f2fb9::t5#11121,melagiri,Claude Code,unprompted,18,798,195,16,59
+swechat::2f9faf61-9306-49a6-80c2-09bbe1f978a0::t18#11107,melagiri,Claude Code,correction,19,916,228,18,77
+swechat::b6e8a4a3-078d-42a6-bedb-6dbbe65c0c51::t8#11113,melagiri,Claude Code,unprompted,21,1056,267,19,93
+swechat::5714e445-d925-4585-ae5e-8a7759392238::t6#10030,thieso2,Claude Code,unprompted,34,4847,920,100,46
+swechat::ses_33c1ef6dcffejADgxp8843cqwQ::t39#15722,dayhaysoos,OpenCode,unprompted,0,0,0,0,0
+swechat::ses_336ebe11bffePlPIwBobiYzDoC::t0#15726,dayhaysoos,OpenCode,correction,9,0,0,0,0
+swechat::ses_336ebe11bffePlPIwBobiYzDoC::t6#15729,dayhaysoos,OpenCode,correction,9,0,0,0,0
+swechat::ses_336ebe11bffePlPIwBobiYzDoC::t18#15734,dayhaysoos,OpenCode,correction,9,0,0,0,0
+swechat::a8ebae0a-d2a0-45e0-8651-dc2fa20fb7b7::t3#1551,tslateman,Claude Code,correction,24,1321,423,29,26
+swechat::ses_3353a8139ffeLXvY9MIuOitgt6::t15#15512,dayhaysoos,OpenCode,correction,17,0,0,0,0
+swechat::390eb1d0-b91d-44e5-b82e-61612bb7f322::t1#11252,melagiri,Claude Code,correction,32,1341,345,22,121
+swechat::8ce492ed-6038-485d-8bbb-9e1f28742a34::t0#11253,melagiri,Claude Code,unprompted,34,1391,352,24,121
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t2#2156,tslateman,Claude Code,unprompted,27,1650,472,47,27
+swechat::ses_331b97956ffeOFjrpl1iaJnkcc::t8#15478,dayhaysoos,OpenCode,correction,21,0,0,0,0
+swechat::ses_32f86a047ffeSbgxROphokK4NP::t0#15520,dayhaysoos,OpenCode,unprompted,27,0,0,0,0
+swechat::ses_32f86a047ffeSbgxROphokK4NP::t23#15527,dayhaysoos,OpenCode,correction,27,0,0,0,0
+swechat::ses_32f86a047ffeSbgxROphokK4NP::t28#15531,dayhaysoos,OpenCode,unprompted,27,0,0,0,0
+swechat::a3544b18-5338-4f4b-884f-109507d9d751::t20#2158,tslateman,Claude Code,unprompted,29,2048,521,48,27
+swechat::0286f8cb-497d-4c89-9fc2-48925dd3f28f::t0#9614,thieso2,Claude Code,correction,42,6318,1127,115,46
+swechat::d7b34d50-9ab1-4f42-b2c4-f2f870b4dcd6::t1#19270,facontidavide,Claude Code,correction,7,1302,278,20,54
+swechat::ses_3209ae199ffeHXONPjnnLsq25b::t3#16673,dayhaysoos,OpenCode,unprompted,34,0,0,0,0
+swechat::ses_3209ae199ffeHXONPjnnLsq25b::t19#16679,dayhaysoos,OpenCode,unprompted,34,0,0,0,0
+swechat::ses_31a4b9127ffeWeR4XnP70FhbEV::t10#16496,dayhaysoos,OpenCode,correction,48,0,0,0,0
+swechat::e63beabd-a2c4-4d5e-9bc8-728a9ac12aa3::t2#9175,NyanNyanGringo,Claude Code,correction,12,627,215,25,57
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t6#16509,dayhaysoos,OpenCode,correction,60,0,0,0,0
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t27#16520,dayhaysoos,OpenCode,correction,60,0,0,0,0
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t33#16524,dayhaysoos,OpenCode,correction,60,0,0,0,0
+swechat::ses_30923b961ffeNT0MbjVtd2LiNf::t42#16528,dayhaysoos,OpenCode,correction,60,0,0,0,0
+swechat::ses_2f84f8dc1ffeWdjA1lTVXOJuGQ::t30#16556,dayhaysoos,OpenCode,correction,73,0,0,0,0
+swechat::ses_2ed7d6f3dffeVXDzBr84bDXF42::t1#16565,dayhaysoos,OpenCode,correction,81,0,0,0,0
+swechat::ses_2ed7d6f3dffeVXDzBr84bDXF42::t37#16579,dayhaysoos,OpenCode,correction,81,0,0,0,0
+swechat::ses_2e7798cf4ffe51qGR1tS3y3sM7::t1#15881,dayhaysoos,OpenCode,unprompted,87,0,0,0,0
+swechat::b8f611c8-0a81-4ac2-958a-f4a92dfb1bea::t2#9615,thieso2,Claude Code,correction,43,6388,1133,118,46
+swechat::46b6f0ad-8975-4306-94a6-56bf49f213dd::t0#4188,alishakawaguchi,Claude Code,unprompted,19,1680,334,62,10
+swechat::08a19fd1-5772-47a3-b6e3-e923261fbc7d::t6#9708,thieso2,Claude Code,unprompted,46,6832,1223,126,46
+swechat::29faf33f-3da9-4f0d-adcd-2ba441778aec::t0#9286,miguelg719,Claude Code,unprompted,2,297,53,8,0
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t13#9628,miguelg719,Claude Code,correction,5,451,64,9,1
+swechat::6a706fa3-4ed9-4098-bdb4-3aa3a2bf639d::t10#4116,alishakawaguchi,Claude Code,unprompted,46,5568,1171,123,22
+swechat::8ff0a860-912c-4ae4-84d1-bb5f136c7e07::t61#9645,miguelg719,Claude Code,correction,12,813,138,12,1
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t6#15888,dayhaysoos,Codex,correction,92,32,7,1,0
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t18#15898,dayhaysoos,Codex,correction,95,97,25,1,0
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t39#15908,dayhaysoos,Codex,correction,97,209,48,1,0
+swechat::019d93a5-868b-7303-a4a2-067ebf8dd7f9::t47#15912,dayhaysoos,Codex,correction,100,285,59,2,0
+swechat::019d9d31-4d17-7d71-bd79-7c0e1324b230::t25#15935,dayhaysoos,Codex,correction,105,784,110,3,0
+swechat::019d9d31-4d17-7d71-bd79-7c0e1324b230::t30#15936,dayhaysoos,Codex,correction,106,811,118,4,0
+swechat::019d9d31-4d17-7d71-bd79-7c0e1324b230::t31#15937,dayhaysoos,Codex,correction,106,836,119,4,0
+swechat::019dc4c3-90b8-75e0-9e4a-0f51a6896161::t26#4361,jaythegeek,Codex,unprompted,8,371,123,9,23
+swechat::3f4c3b3b-5efa-42b7-9968-36bf1203b46f::t2#3512,jaythegeek,Claude Code,unprompted,11,470,154,11,23
+swechat::60294954-bc73-44f3-a951-6633f66d8e32::t54#18190,lassejohannis,Claude Code,correction,7,372,76,2,0
+swechat::019dc4c3-90b8-75e0-9e4a-0f51a6896161::t39#4370,jaythegeek,Codex,unprompted,15,582,189,12,28
+swechat::80c229e1-96b9-47fc-931c-b16353eb6c10::t24#4224,alishakawaguchi,Claude Code,unprompted,71,7649,1640,138,31
+swechat::019ddfaa-6517-7572-afef-b9498287bdfd::t5#5345,computermode,Codex,unprompted,24,1939,375,58,14
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t5#5337,computermode,Claude Code,correction,25,2138,422,62,14
+swechat::02fb3574-745d-4ab7-a364-be6fe7190d7b::t7#5338,computermode,Claude Code,correction,26,2144,424,62,14
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t7#4337,alishakawaguchi,Claude Code,correction,72,7847,1682,144,31
+swechat::b3179a8b-1600-460b-a2e3-d256f3557add::t29#4340,alishakawaguchi,Claude Code,unprompted,73,7918,1704,144,31
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t2#4341,alishakawaguchi,Claude Code,unprompted,75,7946,1708,144,31
+swechat::d1c41d63-26a9-4e33-9c4a-cfc6cf0100d5::t7#4344,alishakawaguchi,Claude Code,unprompted,76,7962,1714,145,31
+swechat::65a164e2-133e-4224-a1ff-5e3bdd322d12::t3#5323,computermode,Claude Code,unprompted,32,2836,565,79,17
+swechat::019e288c-d67b-7c81-90f9-793c4d9acc03::t3#5571,computermode,Codex,correction,44,3435,680,91,17
+swechat::e797994f-9915-4551-9b97-73a56771e5d9::t6#11177,fogodev,Claude Code,unprompted,5,246,23,3,0
+swechat::74801e40-7de0-4b18-aade-8734354c7908::t20#10978,le-dawg,Claude Code,unprompted,3,85,33,2,1
+swechat::801b7a83-2db1-40db-b723-180c7b32ce5d::t10#7212,tennto,Claude Code,unprompted,16,371,73,4,1
+swechat::b939c529-fda9-4daf-8309-cf7be7c57583::t7#11187,fogodev,Claude Code,correction,12,867,57,6,0
+swechat::ce3d272d-f794-4e6c-a0c4-10c833f67588::t0#5572,computermode,Claude Code,unprompted,51,3851,736,95,18
+swechat::c94bd37f-c575-4595-9f93-472db3f92d4d::t5#11424,fogodev,Claude Code,correction,22,1954,118,15,0
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t4#10886,le-dawg,Claude Code,unprompted,4,108,44,3,1
+swechat::3ab4ecb6-36b6-41a5-8fe8-4cd4349c65b2::t2#7205,tennto,Claude Code,unprompted,19,402,84,4,1
+swechat::019e5a74-3fc0-77c0-b631-82e44d1ee65b::t5#11032,fogodev,Codex,correction,33,4441,199,24,0
+swechat::019e5cc3-1303-7290-94e3-3e939c77d1e8::t3#11034,fogodev,Codex,unprompted,39,4902,224,27,0
+swechat::019e5d87-db21-77f1-988f-4eeb0f07811c::t2#11300,fogodev,Codex,correction,44,5506,254,31,0
+swechat::019e61e6-d933-75e1-bda2-8f4289cbfed9::t1#11091,fogodev,Codex,correction,47,6566,276,34,0
+swechat::019e6068-c2d1-7bf3-8ab1-9fb53346afcd::t4#11087,fogodev,Codex,correction,49,6581,280,34,0
+swechat::019e64eb-de21-7ff1-899b-c0285c68d125::t3#11095,fogodev,Codex,unprompted,53,7399,318,39,0
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t3#12360,prayashm,Claude Code,unprompted,10,440,96,8,1
+swechat::019e65c0-1ef0-7333-aba7-132bcdbeccbf::t5#11418,fogodev,Codex,unprompted,60,7888,335,42,0
+swechat::019e65c0-1ef0-7333-aba7-132bcdbeccbf::t8#11420,fogodev,Codex,correction,62,8388,343,43,0
+swechat::64205539-9332-465f-821b-2ca5b59734dc::t14#12364,prayashm,Claude Code,unprompted,13,473,107,8,1
+swechat::019e6b53-8102-7b63-9f99-ada943d65c63::t1#5588,computermode,Codex,correction,56,4471,834,104,18
+swechat::b1c319c4-0179-4356-bb2a-bc6f49a55f7d::t9#5379,computermode,Claude Code,correction,58,4692,859,112,18
+swechat::513a0047-bf78-41d2-8ffc-690cc686bc47::t13#5403,computermode,Claude Code,unprompted,65,4999,906,118,18
+swechat::db09a087-d121-4b18-a0c8-cb41aa1ade86::t3#5385,computermode,Claude Code,correction,70,5083,914,119,18
+swechat::eaa96109-502f-4be2-9357-cf4fde90deef::t2#5408,computermode,Claude Code,correction,76,5280,937,122,18
+swechat::c8807604-0459-403a-be78-a518044c92be::t73#4304,GaneshPimpale,Claude Code,correction,8,986,229,7,0
+swechat::bedfc466-2682-40f4-b92b-9f07eaafcc9f::t4#5409,computermode,Claude Code,correction,77,5348,945,123,18
+swechat::cceaff0b-4757-418f-bf28-fdfb509cca81::t61#10906,le-dawg,Claude Code,unprompted,11,216,95,3,1
+swechat::5670e720-c110-4599-b9ce-d73de9103393::t7#5410,computermode,Claude Code,correction,78,5463,956,125,19
+swechat::acab79dc-c1d8-4fc5-81be-025c967f12b3::t12#7220,tennto,Claude Code,unprompted,24,567,112,6,1
+swechat::a891fc9c-9a5b-4cbb-8341-7bb4230da520::t0#4330,alishakawaguchi,Claude Code,unprompted,92,8932,1893,162,35
+swechat::8b62dd38-ef22-4765-9488-6b9226e5ab49::t21#15315,ArvorCo,Claude Code,correction,4,269,50,2,0
+swechat::65bd6f32-b465-4fea-807f-040f6d9ac558::t0#5645,computermode,Claude Code,correction,85,6140,1047,137,34
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t1#5498,computermode,Claude Code,correction,89,6553,1084,144,35
+swechat::6eb0647c-ca86-4afc-9812-62b4044c8253::t17#5503,computermode,Claude Code,correction,91,6659,1100,144,35
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t9#4856,suhaanthayyil,Claude Code,correction,1,15,9,1,0
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t49#4872,suhaanthayyil,Claude Code,unprompted,11,200,48,1,0
+swechat::a7c8f6a2-7a40-4558-aba8-a31927cc21d3::t7#5633,computermode,Claude Code,unprompted,97,7181,1169,152,36
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t134#4895,suhaanthayyil,Claude Code,unprompted,21,825,135,1,0
+swechat::57eca55c-1cee-4620-87e0-592d44e64619::t0#5560,computermode,Claude Code,unprompted,103,7277,1184,153,36
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t17#15606,ArvorCo,Claude Code,correction,16,997,199,9,3
+swechat::09d9cc92-eb7e-4b5d-9db6-f42ed73cc697::t26#15608,ArvorCo,Claude Code,correction,17,1030,208,9,3
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t153#4900,suhaanthayyil,Claude Code,correction,23,904,156,1,0
+swechat::3d617744-b60b-49f4-84a1-1d8b71630c05::t5#317,invisicat,Claude Code,correction,5,106,27,4,0
+swechat::5ec1d776-1b25-407d-9216-84d308cb0ad1::t9#326,invisicat,Claude Code,correction,11,274,95,8,2
+swechat::ses_0681391bbffeFXC1q2dOl1xprk::t6#17627,prjctimg,OpenCode,correction,0,0,0,0,0
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t28#7989,khairm,Claude Code,correction,7,273,75,5,0
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t111#7993,khairm,Claude Code,correction,10,723,142,5,2
+swechat::41b65f55-7b51-4cfd-82d1-d1d1eec49d91::t115#7994,khairm,Claude Code,correction,11,804,146,5,2
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t238#4936,suhaanthayyil,Claude Code,correction,36,1745,248,6,0
+swechat::905bacbc-36b9-4f9b-9873-1366bc98b0a8::t6#7104,khairm,Claude Code,correction,12,959,178,6,11
+swechat::bb805800-1a58-43ba-ae59-213d709e8ec2::t3#9024,bertrandvidal,Claude Code,correction,14,756,106,14,0
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t81#4761,suhaanthayyil,Claude Code,unprompted,47,2647,369,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t83#4762,suhaanthayyil,Claude Code,unprompted,48,2656,372,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t90#4763,suhaanthayyil,Claude Code,correction,49,2754,381,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t110#4766,suhaanthayyil,Claude Code,correction,50,2927,401,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t133#4774,suhaanthayyil,Claude Code,correction,52,3036,425,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t162#4780,suhaanthayyil,Claude Code,correction,56,3274,458,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t179#4787,suhaanthayyil,Claude Code,correction,58,3519,478,12,2
+swechat::f39bf527-60e7-4b76-9c05-bbba0b265264::t10#11662,bgauduch,Claude Code,correction,11,321,117,8,0
+swechat::b64ec1e0-575c-4273-ad7d-1dfd709c46c1::t0#15225,ashtom,Claude Code,correction,19,2638,362,53,8
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t234#4797,suhaanthayyil,Claude Code,unprompted,63,3951,536,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t236#4798,suhaanthayyil,Claude Code,unprompted,64,3983,539,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t238#4799,suhaanthayyil,Claude Code,correction,65,4061,541,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t255#4804,suhaanthayyil,Claude Code,unprompted,68,4148,558,12,2
+swechat::0f1f2018-9cf9-4d20-8ebe-7143e431fbe4::t36#4437,alishakawaguchi,Claude Code,unprompted,96,9410,1977,169,36
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t309#4825,suhaanthayyil,Claude Code,correction,83,4483,618,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t313#4827,suhaanthayyil,Claude Code,correction,84,4503,622,12,2
+swechat::27642e0f-a981-4143-aea0-6f4f8cb34d37::t323#4832,suhaanthayyil,Claude Code,correction,89,4587,632,12,2
+swechat::f0fe1aad-8ea2-4b96-bd6c-0743b14025f0::t5#15574,ashtom,Claude Code,unprompted,22,3276,533,77,47
+swechat::bf146447-1670-4e76-a44c-26f380cfb88c::t7#9562,itsmaleen,Claude Code,unprompted,19,1681,286,28,7
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t288#4952,suhaanthayyil,Claude Code,correction,94,5217,778,21,21
+swechat::ec68e677-f6b8-4c44-bbd2-7fe9e938e78a::t292#4954,suhaanthayyil,Claude Code,unprompted,95,5235,782,21,21
+swechat::01a01cc9-9bfa-7663-b5bf-a4cc8b1e2a29::t0#15162,ashtom,Codex,unprompted,24,3712,648,92,71
+swechat::b47f0a34-e926-4bb4-bf0c-842dd56c71e0::t8#7285,khairm,Claude Code,unprompted,23,2036,486,12,55
+swechat::1fb99d89-4837-42af-9e52-4d23f84c57d9::t25#1207,hxrshx,Claude Code,correction,3,92,25,1,0
+swechat::e1963796-abea-4113-8ab7-5c3f547ef184::t10#3804,0-uddeshya-0,Claude Code,correction,5,382,22,2,0
+swechat::396be207-1dac-4eee-baa5-b58988187754::t14#7263,khairm,Claude Code,unprompted,25,2084,515,14,55
+swechat::5fc1018a-6e02-430c-8419-8f2100730cb5::t1#11937,ShivanshVij,Claude Code,unprompted,23,1888,266,1,10
+swechat::07e2bb56-5b21-43d3-a8f3-ee4a817b2d20::t39#12234,bgauduch,Claude Code,correction,24,525,193,9,0
+swechat::4406a8f5-e3b8-42e4-a5a2-eef2da85c0c4::t6#11946,ShivanshVij,Claude Code,correction,27,2243,322,3,10
+swechat::396be207-1dac-4eee-baa5-b58988187754::t47#7266,khairm,Claude Code,correction,27,2170,549,14,55
+swechat::01a04073-e361-7803-8d74-b0c0ef70db82::t0#16065,ashtom,Codex,unprompted,28,4783,727,99,75
+swechat::ses_fbd2066b9ffeMG74Jaor9MIU6e::t7#17670,prjctimg,OpenCode,correction,8,0,0,0,0
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t1#15405,ashtom,Claude Code,correction,30,4794,732,101,75
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t2#15406,ashtom,Claude Code,correction,30,4797,733,101,75
+swechat::5cd65790-57b7-4cde-b499-c3530b55792b::t9#15408,ashtom,Claude Code,correction,33,4835,740,101,75
+swechat::85ada63d-e041-4d90-9061-3cab1fc128a4::t14#7471,khairm,Claude Code,correction,33,2763,828,17,55
+swechat::397423ed-b1d5-4717-8442-95f85b4d4f49::t7#3567,nodo,Claude Code,correction,10,2572,395,63,5

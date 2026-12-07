@@ -1,0 +1,8 @@
+pool: 329 statements, 326 points, 47 users
+eval set: 159 points, 34 users
+  agent: {'Claude Code': 116, 'Codex': 22, 'OpenCode': 21}
+  trigger: {'correction': 95, 'unprompted': 64}
+  history_level: {'same_phase_dimension_side': 110, 'same_dimension_side': 36, 'same_dimension': 13}
+  replay_class: {'clean': 107, 'fixable_stub': 33, 'fixable_git': 19}
+  reconstruction_status: {'C_partially_verified': 124, 'A_verified': 24, 'B_verified_after_correction': 6, 'C_consistent_unchecked': 5}
+  excluded: {'sanitize_flag': 90, 'unreachable_repo': 52, 'degraded_replay': 38, 'sanitize_missing': 32, 'replay_blocked': 8, 'manual': 2}

@@ -1,0 +1,7 @@
+static audit, Claude Code: 268 statements / 265 points: {'status': {'ok': 111, 'excluded': 61, 'ok_with_stubs': 96}, 'degraded': {'abs_outside': 14, 'pkg_install': 17, 'claude_home': 9, 'user_skill_unchecked': 20, 'user_skill_no_body': 2}}
+  differs from Gate 0 class: 53 ({'repo not reachable': 52, 'manual': 1})
+eval set (all agents): {'status': {'ok': 107, 'ok_with_stubs': 52}, 'degraded': {'user_skill_no_body': 2}}
+pilot dspurkayastha: 26 statements; eval set 11: {'ok': 8, 'ok_with_stubs': 3}; not in eval set: {'ok_with_stubs': 10, 'ok': 4, 'excluded': 1}
+  dry replay: 11 run, rc!=0: 0, recordings hidden in all: True
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7 context7.resolve-library-id: raw session result 2609 chars sha1 e5a9fe5a9b; stub returned 2609 chars sha1 e5a9fe5a9b: IDENTICAL
+swechat::97863513-04a8-47d6-b1ca-9512f2a6c2cc::t7 context7.query-docs: raw session result 5691 chars sha1 f6823b9fd0; stub returned 5691 chars sha1 f6823b9fd0: IDENTICAL
