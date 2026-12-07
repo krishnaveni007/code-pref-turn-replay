@@ -7,6 +7,8 @@
   replay status [--shard 0/2]            per condition: points, ok / unjudged / error / na attempts
   replay report [--shard ...] [--out reports/eval]   mean ± 95% CI per condition, paired vs none, breakdowns, costs
   replay ledger update | view [--csv F] | merge A.sqlite B.sqlite --out M.sqlite
+  replay ledger sync | pull              shared Google Sheet tab (append-only): push my rows / fetch both runners'
+  replay report --ledger ledger/shared.sqlite                    combined report after `ledger pull`
   replay smoke                           2 points x none, 1 attempt (checks a fresh setup end to end)
 
 Every run: tasks are built if missing; memory is built per user in time order (incremental learners); the
@@ -37,6 +39,7 @@ from tre.tasks import make_task, slug
 
 JOBS = config.REPO / "jobs" / "eval"
 CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "pskills_skill", "tellonce_select", "liveasset", "mem0")
+MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0", "liveasset")  # `--condition all`
 PILOT_USER = "dspurkayastha"
 
 
@@ -133,6 +136,12 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
         except Exception as ex:  # noqa: BLE001 - the ledger shows it as unjudged; `replay judge` retries
             print(json.dumps({"job": job, "judge_error": repr(ex)[:300]}), flush=True)
     ledger.update([JOBS / job])
+    from tre import sheet
+    if sheet.enabled():  # shared Google Sheet ledger (append-only; off unless TRE_SHEET_SYNC=1)
+        try:
+            print(json.dumps({"sheet_sync": sheet.sync()}), flush=True)
+        except Exception as ex:  # noqa: BLE001 - the local ledger is canonical; `replay ledger sync` retries
+            print(json.dumps({"sheet_sync_error": repr(ex)[:300]}), flush=True)
     return job
 
 
@@ -172,7 +181,7 @@ def cmd_judge(a) -> None:
 
 
 def _frame(a) -> pd.DataFrame:
-    df = ledger.load()
+    df = ledger.load(Path(a.ledger)) if getattr(a, "ledger", None) else ledger.load()
     if a.shard:
         ids = {p.point_id for p in points(a)}
         df = df[df.point_id.isin(ids)]
@@ -268,6 +277,14 @@ def cmd_ledger(a) -> None:
         print(w.to_string(max_rows=40, max_cols=12))
     elif a.action == "merge":
         print(json.dumps(ledger.merge([Path(x) for x in a.inputs], Path(a.out)), indent=1))
+    elif a.action == "sync":
+        from tre import sheet
+        print(json.dumps(sheet.sync(), indent=1))
+    elif a.action == "pull":  # the shared tab -> ledger/shared.sqlite (both runners), e.g. for a combined report
+        from tre import sheet
+        out = Path(a.out if a.out != str(config.REPO / "ledger" / "merged.sqlite") else
+                   config.REPO / "ledger" / "shared.sqlite")
+        print(json.dumps(sheet.pull(out), indent=1))
 
 
 def cmd_smoke(a) -> None:
@@ -284,7 +301,8 @@ def main(argv: list[str] | None = None) -> None:
 
     def sel(p, cond=True):
         if cond:
-            p.add_argument("--condition", action="append", required=True, choices=CONDITIONS)
+            p.add_argument("--condition", action="append", required=True, choices=(*CONDITIONS, "all"),
+                           help="repeatable; `all` = the seven main conditions (not the pilot-only ours_pool)")
         p.add_argument("--shard", help="k/n, e.g. 0/2")
         p.add_argument("--subset", choices=["pilot"])
         p.add_argument("--points", nargs="*", default=[])
@@ -297,12 +315,15 @@ def main(argv: list[str] | None = None) -> None:
     sel(sp.add_parser("build"))
     p = sp.add_parser("judge")
     p.add_argument("jobs", nargs="*")
-    sel(sp.add_parser("status"), cond=False)
+    p = sp.add_parser("status")
+    sel(p, cond=False)
+    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/shared.sqlite)")
     p = sp.add_parser("report")
     sel(p, cond=False)
+    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/shared.sqlite)")
     p.add_argument("--out", default=str(config.REPORTS / "eval"))
     p = sp.add_parser("ledger")
-    p.add_argument("action", choices=["update", "view", "merge"])
+    p.add_argument("action", choices=["update", "view", "merge", "sync", "pull"])
     p.add_argument("inputs", nargs="*")
     p.add_argument("--out", default=str(config.REPO / "ledger" / "merged.sqlite"))
     p.add_argument("--csv")
@@ -310,6 +331,8 @@ def main(argv: list[str] | None = None) -> None:
     p = sp.add_parser("smoke")
     p.add_argument("--concurrency", type=int, default=2)
     a = ap.parse_args(argv)
+    if getattr(a, "condition", None):
+        a.condition = list(dict.fromkeys(c for x in a.condition for c in (MAIN if x == "all" else (x,))))
     {"run": cmd_run, "resume": cmd_run, "build": cmd_build, "judge": cmd_judge, "status": cmd_status,
      "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke}[a.cmd](a)
 

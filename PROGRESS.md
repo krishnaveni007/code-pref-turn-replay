@@ -641,3 +641,10 @@ Claude Code agent** (Gate 0: actor = Sonnet 5.5 in Claude Code for every turn) f
   `TRE_TOKEN_ENV_FILE`), `uv.lock`, base image `docker/Dockerfile` (CC 2.1.273).
 - **Not done:** `replay smoke` not run (no agent turns yet, user); nothing committed or pushed; `cache/sanitized/`
   and the pool must reach Zheyuan privately.
+
+### Decisions (user, 2026-12-07, after the package)
+- **Run all conditions** on the shards: `none`, `cc_native` (its 7 covered points), `ours`, `pskills_skill`,
+  `tellonce_select`, `liveasset`, `mem0`; start with 1 attempt, aim for 3.
+- **Shared ledger = the Google Sheet tab "turn-replay", both runners sync** (`src/tre/sheet.py`): append-only rows
+  (latest per (trial_id, metric) wins), service-account auth, off until `TRE_SHEET_SYNC=1`; first write only after
+  the user's go-ahead.
