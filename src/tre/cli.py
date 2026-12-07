@@ -150,7 +150,10 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
             print(json.dumps(judge_trial(t)), flush=True)
         except Exception as ex:  # noqa: BLE001 - the ledger shows it as unjudged; `replay judge` retries
             print(json.dumps({"job": job, "judge_error": repr(ex)[:300]}), flush=True)
-    ledger.update([JOBS / job])
+    try:
+        ledger.update([JOBS / job])
+    except Exception as ex:  # noqa: BLE001 - the trial and its judgment are on disk; `replay ledger update` redoes it
+        print(json.dumps({"job": job, "ledger_error": repr(ex)[:300]}), flush=True)
     return job
 
 

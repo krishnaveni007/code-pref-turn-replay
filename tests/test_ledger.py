@@ -28,3 +28,24 @@ def test_view_na_error_and_merge(tmp_path):
     m = ledger.merge([a, b], tmp_path / "m.sqlite")
     assert m["duplicate_point_condition_attempt"] == 1
     assert m["by_runner"]["k"] == 3 and m["by_runner"]["z"] == 1  # + the na cell under the current runner
+
+
+def test_update_numbers_attempts_with_existing_rows(tmp_path, monkeypatch):
+    """Regression: update() with trials already in the ledger used to fail (duplicate index labels)."""
+    import pandas as pd
+
+    db = tmp_path / "l.sqlite"
+    con = ledger.connect(db)
+    _row(con, "old", "p1", "none", 1, "adheres", 1.0, "ok", "k")
+    con.execute("UPDATE rows SET ts = '2026-01-01T00:00:00'")
+    con.commit()
+    new = pd.DataFrame([{c: None for c in ledger.COLS if c != "attempt"} | {
+        "trial_id": "new", "metric": m, "point_id": "p1", "condition": "none", "status": "ok", "value": 0.0,
+        "ts": "2026-01-02T00:00:00"} for m in ledger.METRICS])
+    monkeypatch.setattr(ledger, "trial_rows", lambda t, shard="": new.to_dict("records"))
+    job = tmp_path / "job" / "trial"
+    (job / "agent").mkdir(parents=True)
+    (job / "result.json").write_text("{}")
+    assert ledger.update([tmp_path / "job"], path=db) == len(ledger.METRICS)
+    got = ledger.load(db).drop_duplicates("trial_id").set_index("trial_id").attempt
+    assert got["old"] == 1 and got["new"] == 2

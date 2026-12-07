@@ -58,7 +58,7 @@ def _find(d, k):
 
 def connect(path: Path = LEDGER) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=120)  # several `replay run` processes may write at once
     con.execute(SCHEMA)
     return con
 
@@ -107,8 +107,8 @@ def update(job_roots: list[Path], shard: str = "", path: Path = LEDGER) -> int:
     if len(df):  # attempt = order of the (point, condition) trials by time, over this ledger plus the new rows
         old = pd.read_sql("SELECT DISTINCT trial_id, point_id, condition, ts FROM rows "
                           "WHERE trial_id NOT LIKE 'na::%'", con)
-        tr = pd.concat([old, df[["trial_id", "point_id", "condition", "ts"]].drop_duplicates()]).drop_duplicates(
-            "trial_id", keep="last")
+        tr = pd.concat([old, df[["trial_id", "point_id", "condition", "ts"]].drop_duplicates()],
+                       ignore_index=True).drop_duplicates("trial_id", keep="last").reset_index(drop=True)
         tr["attempt"] = tr.sort_values("ts").groupby(["point_id", "condition"]).cumcount() + 1
         df = df.merge(tr[["trial_id", "attempt"]], on="trial_id")
         con.executemany(f"INSERT OR REPLACE INTO rows ({', '.join(COLS)}) VALUES ({', '.join('?' * len(COLS))})",
