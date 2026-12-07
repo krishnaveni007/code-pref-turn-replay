@@ -180,6 +180,24 @@ def hidden(p: ReplayPoint) -> dict:
                 next_user_message=p.next_user_message, user_message=p.user_message, replay_message=p.replay_message)
 
 
+def check_state(p: ReplayPoint, repo: Path) -> list[str]:
+    """The pool's materialize --check, plus one repair: a recorded file that is a symlink in the repo (e.g. CLAUDE.md
+    -> AGENTS.md) while the state records different content for the link and its target cannot be right through the
+    link; at the turn it was a regular file, so the link is replaced by a regular file with the recorded content.
+    Returns the files that still differ from the recorded state."""
+    from tre.replay.head import load_state
+
+    files = load_state(p.point_id)["files"]
+    for rel, txt in files.items():
+        fp = repo / rel
+        if txt is not None and fp.is_symlink():
+            fp.unlink()
+            fp.write_bytes(txt.encode("utf-8", "surrogateescape"))
+    return [rel for rel, txt in files.items()
+            if ((repo / rel).is_symlink() or (repo / rel).exists() if txt is None
+                else not (repo / rel).exists() or (repo / rel).read_bytes() != txt.encode("utf-8", "surrogateescape"))]
+
+
 def make_task(p: ReplayPoint, out_root: Path, *, base_image: str = BASE_IMAGE) -> dict:
     if not p.replay_message:
         return {"slug": slug(p), "status": "failed", "reason": "no replay message"}
@@ -192,10 +210,12 @@ def make_task(p: ReplayPoint, out_root: Path, *, base_image: str = BASE_IMAGE) -
     cache.mkdir(parents=True, exist_ok=True)
     tmp = d / "_materialized"
     r = subprocess.run([sys.executable, str(pool / "tools" / "materialize.py"), p.point_id, str(tmp), "--cache",
-                        str(cache), "--check"], capture_output=True, text=True)
-    if r.returncode != 0:
+                        str(cache)], capture_output=True, text=True)
+    bad = check_state(p, tmp) if r.returncode == 0 else []
+    if r.returncode != 0 or bad:
         shutil.rmtree(d, ignore_errors=True)
-        return {"slug": slug(p), "status": "failed", "reason": "materialize: " + r.stderr.strip()[-300:]}
+        reason = r.stderr.strip()[-300:] if r.returncode != 0 else f"state mismatch in {len(bad)} files: {bad[:5]}"
+        return {"slug": slug(p), "status": "failed", "reason": "materialize: " + reason}
     env = environment.build(p, pool, tmp, env_dir, cache)
     stripped = strip_repo_hooks(env_dir / "repo")
     sid = session_id(p)

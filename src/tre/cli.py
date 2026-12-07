@@ -172,6 +172,14 @@ def cmd_run(a) -> None:
             have = done_attempts(cond, p)
             nxt = [k for k in range(1, a.attempts + 1) if k not in have]
             todo += [(cond, p, dirs[p.point_id], k) for k in nxt]
+        ok_tasks = set()  # build tasks one at a time first (points of a repo share one cached clone); skip failures
+        for p in dict.fromkeys(x[1] for x in todo):
+            try:
+                ensure_task(p)
+                ok_tasks.add(p.point_id)
+            except Exception as ex:  # noqa: BLE001 - one point's task must not stop the run; shown in the log
+                print(json.dumps({"condition": cond, "point": p.point_id, "task_error": repr(ex)[:300]}), flush=True)
+        todo = [x for x in todo if x[1].point_id in ok_tasks]
         print(json.dumps({"condition": cond, "points": len(pts), "trials_to_run": len(todo)}), flush=True)
         with ThreadPoolExecutor(a.concurrency) as ex:
             for job in ex.map(lambda x: run_one(*x), todo):
