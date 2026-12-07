@@ -7,6 +7,7 @@
   replay status [--shard 0/2]            per condition: points, ok / unjudged / error / na attempts
   replay report [--shard ...] [--out reports/eval]   mean ± 95% CI per condition, paired vs none, breakdowns, costs
   replay ledger update | view [--csv F] | merge A.sqlite B.sqlite --out M.sqlite
+  replay report --ledger ledger/merged.sqlite                    combined report after `ledger merge`
   replay smoke                           2 points x none, 1 attempt (checks a fresh setup end to end)
 
 Every run: tasks are built if missing; memory is built per user in time order (incremental learners); the
@@ -37,6 +38,7 @@ from tre.tasks import make_task, slug
 
 JOBS = config.REPO / "jobs" / "eval"
 CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "pskills_skill", "tellonce_select", "liveasset", "mem0")
+MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0", "liveasset")  # `--condition all`
 PILOT_USER = "dspurkayastha"
 
 
@@ -76,8 +78,9 @@ def ensure_task(p) -> Path:
     return t
 
 
-def build(cond: str, pts: list) -> dict:
-    """Condition dirs per point, built per user in time order (incremental learners advance by cutoff)."""
+def build(cond: str, pts: list, workers: int = 1) -> dict:
+    """Condition dirs per point, built per user in time order (incremental learners advance by cutoff). Users are
+    independent, so `workers` > 1 builds several users at once (each user's points stay sequential)."""
     if cond == "none":
         return {p.point_id: None for p in pts}
     builders, prepare = _builders()
@@ -86,22 +89,37 @@ def build(cond: str, pts: list) -> dict:
     by_user = defaultdict(list)
     for p in pts:
         by_user[p.user_id].append(p)
-    for user, ps in by_user.items():
+
+    def one_user(user: str, ps: list) -> dict:
+        res = {}
         turns = load_turns([user])
         if cond == "ours":  # label every earlier message once per user (cached)
             from tre.builders.ours_label import label, messages
             label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
         for p in sorted(ps, key=lambda p: p.turn_time):
             if cond == "cc_native" and not p.cc_native_covered:
-                out[p.point_id] = "na"
+                res[p.point_id] = "na"
                 continue
             h = history_before(p, st, turns)
             d, meta = build_cached(builders[cond](), p, h)
             if cond in prepare:
                 d = prepare[cond](p, h, d)
-            out[p.point_id] = d
+            res[p.point_id] = d
             print(json.dumps({"build": cond, "point": p.run_key, "cache": meta.get("cache"), "dir": str(d)}),
                   flush=True)
+        return res
+
+    errors = {}
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        futs = {u: ex.submit(one_user, u, ps) for u, ps in by_user.items()}
+        for u, f in futs.items():
+            try:
+                out.update(f.result())
+            except Exception as e:  # noqa: BLE001 - one user's failure must not stop the others; reported
+                errors[u] = repr(e)[:300]
+                print(json.dumps({"build": cond, "user": u, "error": errors[u]}), flush=True)
+    for p in pts:  # points of a failed user: no condition dir, so no trial (shown by `replay status`)
+        out.setdefault(p.point_id, "failed")
     return out
 
 
@@ -140,9 +158,11 @@ def cmd_run(a) -> None:
     pts = points(a)
     conds = a.condition
     for cond in conds:
-        dirs = build(cond, pts)
+        dirs = build(cond, pts, a.build_workers)
         todo = []
         for p in pts:
+            if dirs[p.point_id] == "failed":
+                continue
             if dirs[p.point_id] == "na":
                 ledger.add_na(p.point_id, cond, "no memory store before the point", a.shard or "")
                 continue
@@ -160,7 +180,7 @@ def cmd_build(a) -> None:
     for p in pts:
         ensure_task(p)
     for cond in a.condition:
-        build(cond, pts)
+        build(cond, pts, a.build_workers)
 
 
 def cmd_judge(a) -> None:
@@ -172,7 +192,7 @@ def cmd_judge(a) -> None:
 
 
 def _frame(a) -> pd.DataFrame:
-    df = ledger.load()
+    df = ledger.load(Path(a.ledger)) if getattr(a, "ledger", None) else ledger.load()
     if a.shard:
         ids = {p.point_id for p in points(a)}
         df = df[df.point_id.isin(ids)]
@@ -274,6 +294,7 @@ def cmd_smoke(a) -> None:
     pts = [p for p in select(load_points()) if p.agent == "Claude Code"]
     pts = sorted(pts, key=lambda p: len(p.replay_message or ""))[:2]
     a.points, a.condition, a.attempts, a.shard, a.subset = [p.point_id for p in pts], ["none"], 1, None, None
+    a.build_workers = 1
     cmd_run(a)
     cmd_status(a)
 
@@ -284,7 +305,8 @@ def main(argv: list[str] | None = None) -> None:
 
     def sel(p, cond=True):
         if cond:
-            p.add_argument("--condition", action="append", required=True, choices=CONDITIONS)
+            p.add_argument("--condition", action="append", required=True, choices=(*CONDITIONS, "all"),
+                           help="repeatable; `all` = the seven main conditions (not the pilot-only ours_pool)")
         p.add_argument("--shard", help="k/n, e.g. 0/2")
         p.add_argument("--subset", choices=["pilot"])
         p.add_argument("--points", nargs="*", default=[])
@@ -294,12 +316,18 @@ def main(argv: list[str] | None = None) -> None:
         sel(p)
         p.add_argument("--attempts", type=int, default=1)
         p.add_argument("--concurrency", type=int, default=2)
-    sel(sp.add_parser("build"))
+        p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
+    p = sp.add_parser("build")
+    sel(p)
+    p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
     p = sp.add_parser("judge")
     p.add_argument("jobs", nargs="*")
-    sel(sp.add_parser("status"), cond=False)
+    p = sp.add_parser("status")
+    sel(p, cond=False)
+    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/merged.sqlite)")
     p = sp.add_parser("report")
     sel(p, cond=False)
+    p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/merged.sqlite)")
     p.add_argument("--out", default=str(config.REPORTS / "eval"))
     p = sp.add_parser("ledger")
     p.add_argument("action", choices=["update", "view", "merge"])
@@ -310,6 +338,8 @@ def main(argv: list[str] | None = None) -> None:
     p = sp.add_parser("smoke")
     p.add_argument("--concurrency", type=int, default=2)
     a = ap.parse_args(argv)
+    if getattr(a, "condition", None):
+        a.condition = list(dict.fromkeys(c for x in a.condition for c in (MAIN if x == "all" else (x,))))
     {"run": cmd_run, "resume": cmd_run, "build": cmd_build, "judge": cmd_judge, "status": cmd_status,
      "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke}[a.cmd](a)
 

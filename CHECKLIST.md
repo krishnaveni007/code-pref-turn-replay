@@ -22,6 +22,6 @@ Tick every line; stop and report anything that fails.
 - [ ] No job file contains your token: `grep -rl "sk-ant-oat" jobs/ ledger/` prints nothing.
 
 ## Run
-- [ ] Agree the conditions and attempts with Krishnaveni (`replay run --condition … --shard 1/2 --attempts …`).
+- [ ] All conditions, 1 attempt first: `none cc_native ours pskills_skill tellonce_select mem0 liveasset` (README "Running").
 - [ ] Start with `replay build` for the learned conditions (TellOnce and LiveAsset learning is sequential per user).
 - [ ] After the run: `replay status`, `replay report`, and send `ledger/ledger.sqlite` for `replay ledger merge`.

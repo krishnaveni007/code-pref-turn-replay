@@ -641,3 +641,10 @@ Claude Code agent** (Gate 0: actor = Sonnet 5.5 in Claude Code for every turn) f
   `TRE_TOKEN_ENV_FILE`), `uv.lock`, base image `docker/Dockerfile` (CC 2.1.273).
 - **Not done:** `replay smoke` not run (no agent turns yet, user); nothing committed or pushed; `cache/sanitized/`
   and the pool must reach Zheyuan privately.
+
+### Decisions (user, 2026-12-07, after the package)
+- **Run all conditions** on the shards: `none`, `cc_native` (its 7 covered points), `ours`, `pskills_skill`,
+  `tellonce_select`, `liveasset`, `mem0`; start with 1 attempt, aim for 3.
+- **Shared ledger: no Google Sheet** (user, 2026-12-07: "easier to merge results later"; the sheet sync added in
+  2fe9a66 was removed). Each runner keeps `ledger/ledger.sqlite`; `replay ledger merge` combines them and
+  `replay report --ledger ledger/merged.sqlite` reports on the merged file.

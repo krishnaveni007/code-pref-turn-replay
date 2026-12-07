@@ -33,11 +33,11 @@ cp .env.example .env                       # then fill in the paths and the toke
 
 | variable | what | where to get it |
 |---|---|---|
-| `TRE_POOL` | reconstruction pool `pref_eval_v5` (eval points, transcripts, `tools/materialize.py`, `prefs/`) | the shared package (`package_eval_v5`) |
+| `TRE_POOL` | reconstruction pool `pref_eval_v5` (eval points, transcripts, `tools/materialize.py`, `prefs/`; 4.7 GB) | `pref_eval_v5.tar` from Krishnaveni (private); check with `python3 tools/check_release.py` |
 | `TRE_SWECHAT` | SWE-chat v2 snapshot (parquet tables + `transcripts1/` for OpenCode) | HF `SALT-NLP/SWE-chat`, revision `202b071f` |
 | `TRE_MEMORY_STORES` | Claude Code memory stores (`observations.jsonl`) for `cc_native` | HF `EunsuKim/swe-chat-memory-stores` |
 | `cache/sanitized/` | replay messages of unprompted points (preference sentence removed; model-made in Phase 0) | **copy from Krishnaveni** (private; same files on both sides) |
-| `CLAUDE_CODE_OAUTH_TOKEN` | agent / aux / judge auth (or `TRE_TOKEN_ENV_FILE` = a file holding it) | your own Claude account |
+| `CLAUDE_CODE_OAUTH_TOKEN` | agent / aux / judge auth (or `TRE_TOKEN_ENV_FILE` = a file holding it) | your own Claude account: `claude setup-token` |
 
 Then build the history caches (one pass over the SWE-chat tables and OpenCode transcripts):
 
@@ -52,9 +52,9 @@ uv run pytest -q                           # 48 tests
 
 ```bash
 uv run replay smoke                                            # 2 points x none: checks the whole chain (~$3, <10 min)
-uv run replay build --condition ours --shard 1/2               # tasks + memory only (no agent run)
-uv run replay run --condition none --condition ours --shard 1/2 --attempts 1 --concurrency 2
-uv run replay resume --condition none --condition ours --shard 1/2 --attempts 1   # only missing attempts
+uv run replay build --condition all --shard 1/2                # tasks + every condition's memory, no agent run
+uv run replay run --condition all --shard 1/2 --attempts 1 --concurrency 2   # later --attempts 3 adds attempts 2-3
+uv run replay resume --condition all --shard 1/2 --attempts 1  # after an interruption: only missing trials
 uv run replay status --shard 1/2
 uv run replay report --shard 1/2                               # reports/eval/report.{md,json}
 uv run replay ledger view --csv ledger/wide.csv
@@ -68,7 +68,13 @@ shows them (reward = `adheres`). After every trial the judge runs on the host an
 uv run replay ledger merge ledger/ledger.sqlite /path/to/other/ledger.sqlite --out ledger/merged.sqlite
 ```
 
-The merge reports duplicate (point, condition, attempt) cells. Google Sheet sync is not built yet (planned, opt-in).
+The merge reports duplicate (point, condition, attempt) cells.
+
+Each runner keeps its own `ledger/ledger.sqlite`; at the end, merge the two and report on the merged file:
+
+```bash
+uv run replay report --ledger ledger/merged.sqlite
+```
 
 ## Cost (measured on the pilot)
 
