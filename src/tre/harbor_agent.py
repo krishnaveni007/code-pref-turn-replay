@@ -68,9 +68,11 @@ class ReplayClaudeCode(ClaudeCode):
 
     async def run(self, instruction: str, environment: BaseEnvironment, context: AgentContext) -> None:
         # resume the restored session (seeded below), not a fresh one; a point at the first turn of its session
-        # (empty restored context, 4 Codex/OpenCode points) starts a fresh session with the condition applied
+        # (nothing Claude Code can resume: 4 Codex/OpenCode points with an empty file, and CC turn-0 points whose file
+        # holds only hook-progress / file-snapshot entries) starts a fresh session with the condition applied
         res = await self.exec_as_agent(environment, command=(
-            "test -s /opt/replay-session/$(cat /opt/replay-session/SESSION_ID).jsonl && echo resume || echo fresh"))
+            "grep -qE '\"type\": ?\"(user|assistant|attachment)\"' /opt/replay-session/$(cat /opt/replay-session/SESSION_ID).jsonl"
+            " 2>/dev/null && echo resume || echo fresh"))
         self._load = (getattr(res, "stdout", "") or "").strip() != "fresh"
         if not self._load:
             await self._apply_condition(environment)
@@ -99,6 +101,8 @@ class ReplayClaudeCode(ClaudeCode):
 
     async def _apply_condition(self, environment: BaseEnvironment) -> None:
         a = self.artifacts
+        # agent-owned, or a fresh session (no seeded transcript) cannot write its transcript under a root-made parent
+        await self.exec_as_agent(environment, command=f"mkdir -p {SESSIONS}/projects/-app")
         for src, dst in ((a.memory, f"{SESSIONS}/projects/-app/memory"), (a.skills, f"{SESSIONS}/skills"),
                          (a.files, "/opt/condition")):
             if src is None:

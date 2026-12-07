@@ -140,8 +140,9 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
     env = {**os.environ, "TRE_JOBS_DIR": str(JOBS)}
     log = JOBS / "_logs" / f"{job}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
-    if (JOBS / job).exists():  # a crashed earlier attempt with this index: keep it aside
+    if (JOBS / job).exists():  # a crashed earlier attempt with this index: keep it aside, out of the ledger
         (JOBS / job).rename(JOBS / f"_failed_{job}_{os.getpid()}")
+        ledger.drop_job(job)
     with open(log, "w") as f:
         subprocess.run([str(config.REPO / "scripts" / "run_harbor.sh"), str(task), cond, *extra, "--job-name", job],
                        stdout=f, stderr=subprocess.STDOUT, env=env, check=False)

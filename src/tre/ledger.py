@@ -129,6 +129,14 @@ def add_na(point_id: str, condition: str, reason: str, shard: str = "", path: Pa
     con.commit()
 
 
+def drop_job(job_id: str, path: Path = LEDGER) -> int:
+    """Remove a job's trial rows (its dir was set aside before a retry), so the retry keeps the same attempt."""
+    con = connect(path)
+    n = con.execute("DELETE FROM rows WHERE job_id = ? AND trial_id NOT LIKE 'na::%'", (job_id,)).rowcount
+    con.commit()
+    return n
+
+
 def load(path: Path = LEDGER) -> pd.DataFrame:
     return pd.read_sql("SELECT * FROM rows", connect(path))
 

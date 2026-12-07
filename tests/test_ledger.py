@@ -49,3 +49,19 @@ def test_update_numbers_attempts_with_existing_rows(tmp_path, monkeypatch):
     assert ledger.update([tmp_path / "job"], path=db) == len(ledger.METRICS)
     got = ledger.load(db).drop_duplicates("trial_id").set_index("trial_id").attempt
     assert got["old"] == 1 and got["new"] == 2
+
+
+def test_drop_job_keeps_retry_at_same_attempt(tmp_path):
+    from tre import ledger
+    db = tmp_path / "l.sqlite"
+    con = ledger.connect(db)
+    for tid, ts in (("t_err", "2026-01-01T00:00:00Z"),):
+        for m in ledger.METRICS:
+            con.execute("INSERT INTO rows (trial_id, metric, point_id, condition, attempt, status, job_id, ts) "
+                        "VALUES (?,?,?,?,?,?,?,?)", (tid, m, "p1", "none", 1, "error", "none__x__a1", ts))
+    con.execute("INSERT INTO rows (trial_id, metric, point_id, condition, attempt, status, job_id) "
+                "VALUES ('na::cc_native::p1','adheres','p1','cc_native',0,'na','none__x__a1')")
+    con.commit()
+    assert ledger.drop_job("none__x__a1", db) == len(ledger.METRICS)
+    left = ledger.load(db)
+    assert list(left.trial_id) == ["na::cc_native::p1"]
