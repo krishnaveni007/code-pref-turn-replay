@@ -80,7 +80,7 @@ def validate(d: dict, correction: bool) -> dict:
         raise ValueError(f"adheres={a!r}")
     d = {**d, "adheres": a}
     pb = d.get("pushback_likely")
-    if correction and pb not in (0, 1):
+    if correction and pb not in (0, 1, None):  # None: the judge read the message as no correction -> pushback n/a
         raise ValueError(f"pushback_likely={pb!r}")
     oa, ex = d.get("over_applied"), d.get("exercised")
     if oa not in (0, 1) or ex not in (0, 1):

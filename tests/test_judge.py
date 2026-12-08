@@ -43,7 +43,7 @@ def test_prompt_has_no_condition_and_validate_rules():
     assert validate({"adheres": 1, "pushback_likely": 1, "over_applied": 0, "exercised": 1}, False)[
         "pushback_likely"] is None
     for bad in ({"adheres": 0.7, "pushback_likely": 0, "over_applied": 0, "exercised": 1},
-                {"adheres": 1, "pushback_likely": None, "over_applied": 0, "exercised": 1},
+                {"adheres": 1, "pushback_likely": 2, "over_applied": 0, "exercised": 1},
                 {"adheres": None, "pushback_likely": 1, "over_applied": 0, "exercised": 1}):
         with pytest.raises(ValueError):
             validate(bad, True)
@@ -67,3 +67,12 @@ def test_rewards_and_trial_metrics():
         "context_injected": 1, "hook_unavailable": 1, "revisions_requested": 2}})  # a later failed check
     assert tm == {"memory_loaded": 1, "memory_notes_opened": 0, "n_revisions": 2}
     assert trial_metrics({"condition": "liveasset", "test_time_aux": {"context_injected": 0}})["memory_loaded"] == 0
+
+
+def test_correction_with_null_pushback_is_na():
+    from tre.judge.judge import validate
+    d = validate({"exercised": 1, "adheres": 1, "pushback_likely": None, "over_applied": 0}, correction=True)
+    assert d["pushback_likely"] is None
+    import pytest
+    with pytest.raises(ValueError):
+        validate({"exercised": 1, "adheres": 1, "pushback_likely": 2, "over_applied": 0}, correction=True)
