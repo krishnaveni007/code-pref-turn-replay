@@ -12,6 +12,8 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from tre import limit
+
 AUX_MODEL = "claude-sonnet-5-5"
 CLAUDE_BIN = os.environ.get("TRE_CLAUDE_BIN", "claude")
 _STRIP = {"CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH", "CLAUDECODE", "CLAUDE_CODE_CHILD_SESSION", "CLAUDE_CODE_ENTRYPOINT",
@@ -59,7 +61,21 @@ def parse_json(text: str) -> dict:
 
 def call_text(prompt: str, system: str = "Follow the instructions in the user message exactly.",
               timeout: int = 900, model: str | None = None) -> tuple[str, Usage]:
-    """One aux call; returns the raw reply text (for third-party methods that parse their own answers)."""
+    """One aux call; returns the raw reply text (for third-party methods that parse their own answers). At the
+    account's usage limit it pauses until the reset (shared with every caller, see tre.limit) and tries again."""
+    for _ in range(LIMIT_RETRIES):
+        limit.wait()
+        try:
+            return _call_text(prompt, system, timeout, model)
+        except UsageLimit as ex:
+            limit.hit(str(ex))
+    raise UsageLimit(f"still at the usage limit after {LIMIT_RETRIES} pauses")
+
+
+LIMIT_RETRIES = 12
+
+
+def _call_text(prompt: str, system: str, timeout: int, model: str | None) -> tuple[str, Usage]:
     cmd = [CLAUDE_BIN, "-p", "--model", model or AUX_MODEL, "--tools", "", "--system-prompt", system,
            "--no-session-persistence", "--disable-slash-commands", "--strict-mcp-config", "--output-format", "json"]
     env = {k: v for k, v in os.environ.items() if k not in _STRIP}
@@ -67,7 +83,7 @@ def call_text(prompt: str, system: str = "Follow the instructions in the user me
     d = json.loads(r.stdout)
     if d.get("is_error"):
         msg = str(d.get("result") or d.get("api_error_status"))
-        if "limit" in msg.lower() and ("hit" in msg.lower() or "reset" in msg.lower()):
+        if limit.is_limit(msg):
             raise UsageLimit(msg)
         raise RuntimeError(msg[:300])
     u = Usage(cost_usd=d.get("total_cost_usd") or 0.0)

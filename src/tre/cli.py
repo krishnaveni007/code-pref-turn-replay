@@ -23,6 +23,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -30,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from tre import config, ledger
+from tre import config, ledger, limit
 from tre.data import history_before, load_points, load_statements, load_turns, select
 from tre.data.shard import shard as shard_points
 from tre.judge.run import judge_trial
@@ -140,12 +141,22 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
     env = {**os.environ, "TRE_JOBS_DIR": str(JOBS)}
     log = JOBS / "_logs" / f"{job}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
-    if (JOBS / job).exists():  # a crashed earlier attempt with this index: keep it aside, out of the ledger
-        (JOBS / job).rename(JOBS / f"_failed_{job}_{os.getpid()}")
-        ledger.drop_job(job)
-    with open(log, "w") as f:
-        subprocess.run([str(config.REPO / "scripts" / "run_harbor.sh"), str(task), cond, *extra, "--job-name", job],
-                       stdout=f, stderr=subprocess.STDOUT, env=env, check=False)
+    for _ in range(limit_retries := 12):  # a trial refused by the account's usage limit waits for the reset, reruns
+        limit.wait()
+        if (JOBS / job).exists():  # a crashed earlier attempt with this index: keep it aside, out of the ledger
+            (JOBS / job).rename(JOBS / f"_failed_{job}_{os.getpid()}_{int(time.time())}")
+            ledger.drop_job(job)
+        with open(log, "w") as f:
+            subprocess.run([str(config.REPO / "scripts" / "run_harbor.sh"), str(task), cond, *extra, "--job-name",
+                            job], stdout=f, stderr=subprocess.STDOUT, env=env, check=False)
+        msgs = [m for t in (JOBS / job).glob("*") if (t / "result.json").exists()
+                and json.loads((t / "result.json").read_text()).get("exception_info")
+                and (m := limit.trial_limit_message(t))]
+        if not msgs:
+            break
+        limit.hit(msgs[0])
+    else:
+        print(json.dumps({"job": job, "usage_limit": f"still limited after {limit_retries} pauses"}), flush=True)
     for t in sorted(p for p in (JOBS / job).glob("*") if (p / "result.json").exists()):
         try:
             print(json.dumps(judge_trial(t)), flush=True)
