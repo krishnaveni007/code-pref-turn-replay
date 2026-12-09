@@ -682,3 +682,23 @@ the full run decides.
 v2 calibration (`reports/gate5/calibration_summary_judge_v2.json`; v1 kept as `…_judge_v1.json`; 15 items to
 hand-label in `inspect/calibration_judge_v2.md`): original turns unchanged (corrections 0.10, pushback 5/5;
 unprompted 0.83; 0/11 judged not exercised); re-run agreement exact **95%** (v1 84%), on `exercised` 100%.
+
+## Shard 0 run, attempt 1 (2026-12-07 → 2026-12-09)
+
+`none`, `ours`, `pskills_skill`, `tellonce_select` on all 79 shard-0 points, one attempt each (`mem0`, `liveasset`
+paused). Report: `reports/eval/report.md` (paired = same points, 95% CI; pushback over judged corrections, lower is
+better).
+
+| condition | points | adheres | vs none (paired) | pushback | pushback vs none (paired) |
+|---|---|---|---|---|---|
+| none | 71 | 0.401 | | 0.617 (n=47) | |
+| ours | 72 | 0.500 | +0.099 [0.007, 0.19] | 0.591 (n=44) | −0.045 [−0.205, 0.091] |
+| pskills_skill | 70 | 0.536 | +0.118 [0.044, 0.191] | 0.622 (n=45) | −0.022 [−0.156, 0.111] |
+| tellonce_select | 73 | 0.479 | +0.071 [0.0, 0.143] | 0.767 (n=43) | +0.116 [0.0, 0.233] |
+
+All three methods raise adherence a little (mostly 0 → 0.5); none clearly lowers pushback, and `tellonce_select`
+raises it slightly. Fixes made during the run: turn-0 sessions with nothing to resume start fresh; agent-owned session
+dir (fresh sessions under a memory condition lost their transcript); retries keep attempt 1 (`ledger.drop_job`);
+usage-limit wait (`tre.limit`: trials, builds and the judge pause until the reset; 4 pauses, no failed trials);
+a null pushback on a labelled correction is n/a. TellOnce learning cost ≈ $0.018 per call, far above the pilot
+estimate per message.

@@ -1,0 +1,472 @@
+{
+ "conditions": {
+  "liveasset": {
+   "n_points": 1,
+   "n_points_not_exercised": 0,
+   "adheres_mean": 0.0,
+   "ci95": [
+    NaN,
+    NaN
+   ],
+   "vs_none": {
+    "n_points": 1,
+    "diff_mean": 0.0,
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.0
+   },
+   "by_history_level": {
+    "same_dimension": 0.0
+   },
+   "by_agent": {
+    "Claude Code": 0.0
+   },
+   "by_replay_class": {
+    "clean": 0.0
+   },
+   "by_phase": {
+    "action implementation": 0.0
+   },
+   "by_dimension": {
+    "Ordering": 0.0
+   },
+   "cost": {
+    "trials": 1,
+    "actor_usd": 1.23,
+    "test_time_aux_usd": 1.03,
+    "judge_usd": 0.06,
+    "learning_usd_upper_bound": 33.44
+   },
+   "pushback_n_points": 1,
+   "pushback_vs_none": {
+    "n_points": 1,
+    "diff_mean": 0.0,
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "pushback_likely_mean": 1.0,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 1.0,
+   "memory_loaded_mean": 1.0,
+   "n_revisions_mean": 1.0
+  },
+  "mem0": {
+   "n_points": 1,
+   "n_points_not_exercised": 0,
+   "adheres_mean": 0.0,
+   "ci95": [
+    NaN,
+    NaN
+   ],
+   "vs_none": {
+    "n_points": 1,
+    "diff_mean": 0.0,
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.0
+   },
+   "by_history_level": {
+    "same_dimension": 0.0
+   },
+   "by_agent": {
+    "Claude Code": 0.0
+   },
+   "by_replay_class": {
+    "clean": 0.0
+   },
+   "by_phase": {
+    "action implementation": 0.0
+   },
+   "by_dimension": {
+    "Ordering": 0.0
+   },
+   "cost": {
+    "trials": 1,
+    "actor_usd": 1.32,
+    "test_time_aux_usd": 0.0,
+    "judge_usd": 0.05,
+    "learning_usd_upper_bound": 15.43
+   },
+   "pushback_n_points": 1,
+   "pushback_vs_none": {
+    "n_points": 1,
+    "diff_mean": 0.0,
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "pushback_likely_mean": 1.0,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 1.0,
+   "memory_loaded_mean": 1.0,
+   "n_revisions_mean": 0.0
+  },
+  "none": {
+   "n_points": 71,
+   "n_points_not_exercised": 8,
+   "adheres_mean": 0.401,
+   "ci95": [
+    0.31,
+    0.493
+   ],
+   "by_trigger": {
+    "correction": 0.451,
+    "unprompted": 0.333
+   },
+   "by_history_level": {
+    "same_dimension": 0.25,
+    "same_dimension_side": 0.412,
+    "same_phase_dimension_side": 0.417
+   },
+   "by_agent": {
+    "Claude Code": 0.379,
+    "Codex": 0.875,
+    "OpenCode": 0.0
+   },
+   "by_replay_class": {
+    "clean": 0.36,
+    "fixable_git": 0.417,
+    "fixable_stub": 0.5
+   },
+   "by_phase": {
+    "action implementation": 0.417,
+    "decision and action selection": 0.471,
+    "delivering": 0.357,
+    "general preference": 0.2,
+    "information acquisition": 0.333,
+    "information analysis": 0.417
+   },
+   "by_dimension": {
+    "Amount of detail": 0.458,
+    "Autonomy": 0.389,
+    "Delegation": 0.278,
+    "Design complexity": 1.0,
+    "Error handling": 0.0,
+    "Format convention": 0.0,
+    "Granularity": 0.0,
+    "Named tool or model": 0.214,
+    "Ordering": 0.1,
+    "Preparation depth": 0.556,
+    "Scope of changes": 0.625,
+    "Verification rigor": 0.5
+   },
+   "cost": {
+    "trials": 79,
+    "actor_usd": 218.66,
+    "test_time_aux_usd": 0.0,
+    "judge_usd": 2.32,
+    "learning_usd_upper_bound": 0.0
+   },
+   "pushback_n_points": 47,
+   "pushback_likely_mean": 0.617,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 0.899,
+   "memory_loaded_mean": 0.0,
+   "n_revisions_mean": 0.0
+  },
+  "ours": {
+   "n_points": 72,
+   "n_points_not_exercised": 7,
+   "adheres_mean": 0.5,
+   "ci95": [
+    0.41,
+    0.583
+   ],
+   "vs_none": {
+    "n_points": 71,
+    "diff_mean": 0.099,
+    "ci95": [
+     0.007,
+     0.19
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.5,
+    "unprompted": 0.5
+   },
+   "by_history_level": {
+    "same_dimension": 0.333,
+    "same_dimension_side": 0.529,
+    "same_phase_dimension_side": 0.51
+   },
+   "by_agent": {
+    "Claude Code": 0.478,
+    "Codex": 0.75,
+    "OpenCode": 1.0
+   },
+   "by_replay_class": {
+    "clean": 0.477,
+    "fixable_git": 0.583,
+    "fixable_stub": 0.5
+   },
+   "by_phase": {
+    "action implementation": 0.417,
+    "decision and action selection": 0.529,
+    "delivering": 0.625,
+    "general preference": 0.4,
+    "information acquisition": 0.417,
+    "information analysis": 0.556
+   },
+   "by_dimension": {
+    "Amount of detail": 0.538,
+    "Autonomy": 0.444,
+    "Delegation": 0.444,
+    "Design complexity": 1.0,
+    "Error handling": 0.0,
+    "Format convention": 0.0,
+    "Granularity": 0.0,
+    "Named tool or model": 0.214,
+    "Ordering": 0.3,
+    "Preparation depth": 0.722,
+    "Scope of changes": 0.708,
+    "Verification rigor": 0.667
+   },
+   "cost": {
+    "trials": 79,
+    "actor_usd": 262.54,
+    "test_time_aux_usd": 0.0,
+    "judge_usd": 2.32,
+    "learning_usd_upper_bound": 71.99
+   },
+   "pushback_n_points": 44,
+   "pushback_vs_none": {
+    "n_points": 44,
+    "diff_mean": -0.045,
+    "ci95": [
+     -0.205,
+     0.091
+    ]
+   },
+   "pushback_likely_mean": 0.591,
+   "over_applied_mean": 0.013,
+   "exercised_mean": 0.911,
+   "memory_loaded_mean": 1.0,
+   "n_revisions_mean": 0.0
+  },
+  "ours_pool": {
+   "n_points": 1,
+   "n_points_not_exercised": 0,
+   "adheres_mean": 0.0,
+   "ci95": [
+    NaN,
+    NaN
+   ],
+   "vs_none": {
+    "n_points": 1,
+    "diff_mean": 0.0,
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.0
+   },
+   "by_history_level": {
+    "same_dimension": 0.0
+   },
+   "by_agent": {
+    "Claude Code": 0.0
+   },
+   "by_replay_class": {
+    "clean": 0.0
+   },
+   "by_phase": {
+    "action implementation": 0.0
+   },
+   "by_dimension": {
+    "Ordering": 0.0
+   },
+   "cost": {
+    "trials": 1,
+    "actor_usd": 2.81,
+    "test_time_aux_usd": 0.0,
+    "judge_usd": 0.05,
+    "learning_usd_upper_bound": 0.0
+   },
+   "pushback_n_points": 1,
+   "pushback_vs_none": {
+    "n_points": 1,
+    "diff_mean": 0.0,
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "pushback_likely_mean": 1.0,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 1.0,
+   "memory_loaded_mean": 1.0,
+   "n_revisions_mean": 0.0
+  },
+  "pskills_skill": {
+   "n_points": 70,
+   "n_points_not_exercised": 9,
+   "adheres_mean": 0.536,
+   "ci95": [
+    0.45,
+    0.614
+   ],
+   "vs_none": {
+    "n_points": 68,
+    "diff_mean": 0.118,
+    "ci95": [
+     0.044,
+     0.191
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.536,
+    "unprompted": 0.536
+   },
+   "by_history_level": {
+    "same_dimension": 0.417,
+    "same_dimension_side": 0.531,
+    "same_phase_dimension_side": 0.552
+   },
+   "by_agent": {
+    "Claude Code": 0.515,
+    "Codex": 0.875,
+    "OpenCode": 0.5
+   },
+   "by_replay_class": {
+    "clean": 0.5,
+    "fixable_git": 0.5,
+    "fixable_stub": 0.647
+   },
+   "by_phase": {
+    "action implementation": 0.5,
+    "decision and action selection": 0.625,
+    "delivering": 0.5,
+    "general preference": 0.3,
+    "information acquisition": 0.5,
+    "information analysis": 0.583
+   },
+   "by_dimension": {
+    "Amount of detail": 0.538,
+    "Autonomy": 0.556,
+    "Delegation": 0.5,
+    "Design complexity": 1.0,
+    "Error handling": 0.25,
+    "Format convention": 0.0,
+    "Granularity": 0.0,
+    "Named tool or model": 0.214,
+    "Ordering": 0.25,
+    "Preparation depth": 0.722,
+    "Scope of changes": 0.75,
+    "Verification rigor": 0.667
+   },
+   "cost": {
+    "trials": 79,
+    "actor_usd": 228.07,
+    "test_time_aux_usd": 0.0,
+    "judge_usd": 2.19,
+    "learning_usd_upper_bound": 36.5
+   },
+   "pushback_n_points": 45,
+   "pushback_vs_none": {
+    "n_points": 45,
+    "diff_mean": -0.022,
+    "ci95": [
+     -0.156,
+     0.111
+    ]
+   },
+   "pushback_likely_mean": 0.622,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 0.886,
+   "memory_loaded_mean": 0.848,
+   "n_revisions_mean": 0.0
+  },
+  "tellonce_select": {
+   "n_points": 73,
+   "n_points_not_exercised": 6,
+   "adheres_mean": 0.479,
+   "ci95": [
+    0.397,
+    0.562
+   ],
+   "vs_none": {
+    "n_points": 70,
+    "diff_mean": 0.071,
+    "ci95": [
+     0.0,
+     0.143
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.476,
+    "unprompted": 0.484
+   },
+   "by_history_level": {
+    "same_dimension": 0.417,
+    "same_dimension_side": 0.5,
+    "same_phase_dimension_side": 0.48
+   },
+   "by_agent": {
+    "Claude Code": 0.448,
+    "Codex": 0.9,
+    "OpenCode": 0.5
+   },
+   "by_replay_class": {
+    "clean": 0.43,
+    "fixable_git": 0.625,
+    "fixable_stub": 0.5
+   },
+   "by_phase": {
+    "action implementation": 0.389,
+    "decision and action selection": 0.529,
+    "delivering": 0.562,
+    "general preference": 0.3,
+    "information acquisition": 0.583,
+    "information analysis": 0.5
+   },
+   "by_dimension": {
+    "Amount of detail": 0.5,
+    "Autonomy": 0.5,
+    "Delegation": 0.389,
+    "Design complexity": 1.0,
+    "Error handling": 0.25,
+    "Format convention": 0.0,
+    "Granularity": 0.5,
+    "Named tool or model": 0.125,
+    "Ordering": 0.3,
+    "Preparation depth": 0.611,
+    "Scope of changes": 0.667,
+    "Verification rigor": 0.75
+   },
+   "cost": {
+    "trials": 79,
+    "actor_usd": 238.72,
+    "test_time_aux_usd": 1.82,
+    "judge_usd": 2.2,
+    "learning_usd_upper_bound": 183.98
+   },
+   "pushback_n_points": 43,
+   "pushback_vs_none": {
+    "n_points": 43,
+    "diff_mean": 0.116,
+    "ci95": [
+     0.0,
+     0.233
+    ]
+   },
+   "pushback_likely_mean": 0.767,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 0.924,
+   "memory_loaded_mean": 0.722,
+   "n_revisions_mean": 0.0
+  }
+ }
+}

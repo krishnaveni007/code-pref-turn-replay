@@ -272,6 +272,17 @@ def report(df: pd.DataFrame) -> dict:
                        "test_time_aux_usd": round(float(trials.cost_aux.fillna(0).sum()), 2),
                        "judge_usd": round(float(trials.cost_judge.fillna(0).sum()), 2),
                        "learning_usd_upper_bound": round(float(learn), 2)}
+        pb = df[(df.status == "ok") & (df.metric == "pushback_likely")].groupby(["condition", "point_id"]).value.mean()
+        if cond in pb.index.get_level_values(0):
+            mine = pb.loc[cond]
+            row["pushback_n_points"] = int(len(mine))
+            if cond != "none" and "none" in pb.index.get_level_values(0):
+                a_, b_ = mine.align(pb.loc["none"], join="inner")
+                d = (a_ - b_).to_numpy()
+                if len(d):
+                    plo, phi = _ci(d)
+                    row["pushback_vs_none"] = {"n_points": len(d), "diff_mean": round(float(d.mean()), 3),
+                                               "ci95": [round(plo, 3), round(phi, 3)]}
         for m in ("pushback_likely", "over_applied", "exercised", "memory_loaded", "n_revisions"):
             v = df[(df.condition == cond) & (df.metric == m) & (df.status == "ok")].value
             if len(v):
@@ -285,14 +296,17 @@ def cmd_report(a) -> None:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.json").write_text(json.dumps(r, indent=1))
-    lines = ["| condition | points | adheres | 95% CI | vs none (paired) | cost actor+aux+judge |",
-             "|---|---|---|---|---|---|"]
+    lines = ["| condition | points | adheres | 95% CI | vs none (paired) | pushback (corrections; lower is better) | "
+             "pushback vs none (paired) | cost actor+aux+judge |", "|---|---|---|---|---|---|---|---|"]
+    fmt = lambda vs: f"{vs['diff_mean']:+} {vs['ci95']} (n={vs['n_points']})" if vs else ""  # noqa: E731
     for c, row in r["conditions"].items():
-        vs = row.get("vs_none")
-        vs_txt = f"{vs['diff_mean']:+} {vs['ci95']} (n={vs['n_points']})" if vs else ""
+        if row["n_points"] < 5:  # single-point checks (pilot conditions) are in report.json only
+            continue
         cost = row["cost"]
         total = cost["actor_usd"] + cost["test_time_aux_usd"] + cost["judge_usd"]
-        lines.append(f"| {c} | {row['n_points']} | {row['adheres_mean']} | {row['ci95']} | {vs_txt} | ${total:.2f} |")
+        pb = f"{row.get('pushback_likely_mean', '')} (n={row.get('pushback_n_points', 0)})"
+        lines.append(f"| {c} | {row['n_points']} | {row['adheres_mean']} | {row['ci95']} | {fmt(row.get('vs_none'))} | "
+                     f"{pb} | {fmt(row.get('pushback_vs_none'))} | ${total:.2f} |")
     (out / "report.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
