@@ -1,0 +1,50 @@
+class,confidence,phase,dimension,side,users,pairs
+high,1.000000,action implementation,Amount of detail,concise,7,17
+high,1.000000,general preference,Named tool or model,a named model or reasoning effort,6,12
+high,1.000000,information acquisition,Delegation,delegate to subagents or a team,6,11
+high,1.000000,information acquisition,Preparation depth,plan or investigate first,14,44
+high,1.000000,information analysis,Delegation,delegate to subagents or a team,11,27
+high,0.992647,general preference,Amount of detail,concise,8,30
+high,0.939947,information analysis,Preparation depth,plan or investigate first,42,188
+high,0.936364,action implementation,Delegation,delegate to subagents or a team,22,89
+high,0.934752,action implementation,Named tool or model,"a named tool, skill or library",47,159
+high,0.911111,information analysis,Named tool or model,"a named tool, skill or library",15,62
+high,0.900000,information acquisition,Named tool or model,"a named tool, skill or library",10,29
+high,0.878788,action implementation,Reuse,reuse existing code or libraries,11,46
+high,0.875000,delivering,Format convention,follow a fixed convention,8,13
+high,0.865385,action implementation,Backward compatibility,preserve compatibility,13,30
+high,0.862667,information analysis,Verification rigor,thorough,25,111
+high,0.846154,action implementation,Workspace isolation,new branch or worktree,13,22
+high,0.842593,delivering,Amount of detail,concise,18,64
+high,0.840714,action implementation,Verification rigor,thorough,10,31
+medium,0.785714,decision and action selection,Ordering,one at a time,7,8
+medium,0.782353,delivering,Workspace isolation,new branch or worktree,17,67
+medium,0.777778,action implementation,Error handling,fail fast,6,15
+medium,0.768750,delivering,Autonomy,ask or leave it to the developer,20,68
+medium,0.754167,decision and action selection,Autonomy,proceed on its own,12,31
+medium,0.750000,delivering,Verification rigor,thorough,6,16
+medium,0.706618,action implementation,Autonomy,ask or leave it to the developer,17,70
+medium,0.700000,information analysis,Amount of detail,concise,5,10
+medium,0.687500,action implementation,Scope of changes,"minimal, only what was asked",8,18
+medium,0.679657,action implementation,Ordering,one at a time,17,52
+medium,0.666667,general preference,Named tool or model,"a named tool, skill or library",6,6
+low,0.633669,action implementation,Design complexity,keep it simple,24,92
+low,0.633333,action implementation,Error handling,degrade gracefully,6,10
+low,0.632071,delivering,Granularity,small separate units,24,106
+low,0.585000,action implementation,Ordering,tests before implementation,10,38
+low,0.565934,action implementation,Ordering,in parallel,13,46
+low,0.557848,decision and action selection,Scope of changes,"minimal, only what was asked",27,100
+low,0.534722,decision and action selection,Autonomy,ask or leave it to the developer,12,21
+low,0.500000,delivering,Amount of detail,detailed,8,13
+low,0.477778,action implementation,Design complexity,generalise for extension,20,41
+low,0.476190,action implementation,Named tool or model,a named model or reasoning effort,7,17
+low,0.438889,action implementation,Autonomy,proceed on its own,21,45
+low,0.416667,action implementation,Backward compatibility,allow breaking changes,6,11
+low,0.400000,information analysis,Named tool or model,a named model or reasoning effort,5,9
+low,0.383318,delivering,Granularity,one consolidated unit,12,41
+low,0.287879,delivering,Autonomy,proceed on its own,11,20
+low,0.193040,delivering,Granularity,stacked or split pull requests,13,27
+low,0.146429,decision and action selection,Scope of changes,"inspect only, no changes",8,30
+low,0.050000,delivering,Workspace isolation,current branch or main,5,8
+low,0.000000,decision and action selection,Scope of changes,go beyond the request,10,14
+low,0.000000,information analysis,Preparation depth,start right away,5,5

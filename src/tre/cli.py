@@ -38,7 +38,8 @@ from tre.judge.run import judge_trial
 from tre.tasks import make_task, slug
 
 JOBS = config.REPO / "jobs" / "eval"
-CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "pskills_skill", "tellonce_select", "liveasset", "mem0")
+CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "pskills_skill", "tellonce_select", "liveasset",
+              "mem0")
 MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0", "liveasset")  # `--condition all`
 PILOT_USER = "dspurkayastha"
 
@@ -49,11 +50,13 @@ def _builders():
     from tre.builders.mem0 import Mem0
     from tre.builders.mem0 import prepare_trial as mem0_trial
     from tre.builders.ours import Ours
+    from tre.builders.ours_conf import OursConf
     from tre.builders.ours_pool import OursPool
     from tre.builders.pskills import PSkills
     from tre.builders.tellonce import TellOnce
     from tre.builders.tellonce import prepare_trial as tellonce_trial
-    return ({"ours": Ours, "ours_pool": OursPool, "cc_native": CCNative, "pskills_skill": PSkills,
+    return ({"ours": Ours, "ours_pool": OursPool, "ours_conf": OursConf, "cc_native": CCNative,
+             "pskills_skill": PSkills,
              "tellonce_select": TellOnce, "liveasset": LiveAsset, "mem0": Mem0},
             {"tellonce_select": tellonce_trial, "mem0": mem0_trial})
 
@@ -94,7 +97,7 @@ def build(cond: str, pts: list, workers: int = 1) -> dict:
     def one_user(user: str, ps: list) -> dict:
         res = {}
         turns = load_turns([user])
-        if cond == "ours":  # label every earlier message once per user (cached)
+        if cond in ("ours", "ours_conf"):  # label every earlier message once per user (cached)
             from tre.builders.ours_label import label, messages
             label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
         for p in sorted(ps, key=lambda p: p.turn_time):
