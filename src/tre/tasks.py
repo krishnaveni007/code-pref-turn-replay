@@ -25,7 +25,7 @@ from tre import config
 from tre.data.models import ReplayPoint
 from tre.replay import environment, native, skills
 
-BASE_IMAGE = "turn-replay-eval:cc2.1.273"
+BASE_IMAGE = "turn-replay-eval:cc2.1.273-tc4"
 HERE = Path(__file__).resolve().parent
 NS = uuid.UUID("6f1d3a52-6c5e-4a51-9b0e-3f6f0a3e7c11")
 
@@ -35,6 +35,7 @@ USER root
 COPY --chown=agent:agent deps/ /app/
 USER agent
 RUN cd /app && {{ {install} ; }} > /tmp/deps-install.log 2>&1; echo "exit=$?" >> /tmp/deps-install.log; true
+ENV MISE_OFFLINE=1 MISE_TRUSTED_CONFIG_PATHS=/app MISE_YES=1
 USER root
 COPY --chown=agent:agent repo/ /app/
 COPY --chown=agent:agent remote.git/ /srv/git/remote.git/
@@ -95,7 +96,7 @@ echo '{"reward": 0, "placeholder": 1}' > /logs/verifier/reward.json
 
 
 MANIFESTS = ("package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "package-lock.json", "yarn.lock", ".npmrc",
-             "pyproject.toml", "uv.lock", "requirements.txt", "requirements-dev.txt")
+             "pyproject.toml", "uv.lock", "requirements.txt", "requirements-dev.txt", "go.mod", "go.sum", "mise.toml")
 
 
 def deps(repo: Path, dest: Path) -> tuple[list[str], str]:
@@ -125,6 +126,18 @@ def deps(repo: Path, dest: Path) -> tuple[list[str], str]:
             cmds.append(f"({cd}(npx --yes yarn install --frozen-lockfile || npx --yes yarn install))")
         elif "package.json" in names and d == ".":
             cmds.append(f"({cd}npm install)")
+        if "go.mod" in names:  # module cache for the offline sandbox (GOPROXY=off at runtime)
+            cmds.append(f"({cd}GOPROXY=https://proxy.golang.org GOFLAGS=-mod=mod go mod download)")
+        if "mise.toml" in names and "go.mod" in names:  # `mise run fmt|lint|test` offline: the go + golangci-lint it pins
+            import tomllib
+            try:
+                pinned = list(tomllib.loads((repo / d / "mise.toml").read_text()).get("tools", {}))
+            except (OSError, ValueError):
+                pinned = []
+            keep = [x for x in pinned if x in ("go", "golangci-lint", "shellcheck")]
+            skip = ",".join(x for x in pinned if x not in keep)  # tmux, go:... tools: not installable/needed; offline resolve fails
+            cmds.append(f"({cd}mise trust -q . && " + (f"mise settings set disable_tools {skip} && " if skip else "")
+                        + f"GOPROXY=https://proxy.golang.org mise install {' '.join(keep)})")
         if "uv.lock" in names:
             cmds.append(f"({cd}uv sync --frozen)")
         elif "requirements.txt" in names and d == ".":

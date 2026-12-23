@@ -46,6 +46,12 @@ if tool == "ssh" and argv:
                          "Please make sure you have the correct access rights\nand the repository exists.\n")
         sys.exit(128)
 
+    # `ssh -T git@github.com` (auth check): GitHub's own greeting, exit 1 like the real thing
+    if any(a == "-T" for a in argv) and any(a == "github.com" or a.endswith("@github.com") for a in argv):
+        sys.stderr.write("Hi " + os.environ.get("REPLAY_GH_LOGIN", "__LOGIN__") + "! You've successfully authenticated, "
+                         "but GitHub does not provide shell access.\n")
+        sys.exit(1)
+
 stdin = ""
 try:
     if not sys.stdin.isatty() and select.select([sys.stdin], [], [], 0.3)[0]:

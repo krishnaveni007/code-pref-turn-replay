@@ -117,11 +117,11 @@ def trial_metrics(md: dict) -> dict:
     tta = md.get("test_time_aux") or {}
     if cond == "none":
         loaded = 0
-    elif cond in ("ours", "ours_pool", "ours_conf", "cc_native"):
+    elif cond in ("ours", "ours_pool", "ours_conf", "cc_native", "tellonce_mem", "pskills_mem", "ours_conf_inline", "oracle_prose", "oracle_codebook"):
         loaded = int(bool(cm.get("n_notes", 1)))  # MEMORY.md is auto-loaded when installed (probe 2026-12-02)
     elif cond == "pskills_skill":
         loaded = int(bool(fr.get("skills")))
-    elif cond in ("tellonce_select", "mem0"):
+    elif cond in ("tellonce_select", "mem0", "ours_conf_inject"):
         loaded = int((cm.get("injected_chars") or 0) > 0)
     elif cond == "liveasset":  # the UserPromptSubmit injection happened (a later failed check does not unload it)
         loaded = int((tta.get("context_injected") or 0) > 0)
@@ -136,8 +136,9 @@ def rewards(j: dict, tm: dict) -> dict:
     d = j["judgment"]
     pb = d.get("pushback_likely")
     a = -1.0 if d["adheres"] is None else float(d["adheres"])  # -1 = n/a (not exercised): blank in the ledger
-    return {"reward": a, "adheres": a,
-            "pushback_likely": -1 if pb is None else int(pb), "over_applied": int(d["over_applied"]),
+    rec = (d.get("recall") or {}).get("retrieved")
+    return {"reward": a, "adheres": a, "memory_recall": -1 if rec is None else float(rec),
+            "pushback_likely": -1 if pb is None else float(pb), "over_applied": int(d["over_applied"]),
             "exercised": int(d["exercised"]), **{k: int(v) for k, v in tm.items()}}
 
 

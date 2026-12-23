@@ -27,7 +27,7 @@ from tre.data import load_points
 from tre.replay import environment, recordings
 from tre.replay.broker import counters
 
-IMAGE = "turn-replay-eval:cc2.1.273"
+IMAGE = "turn-replay-eval:cc2.1.273-tc4"
 
 DRY = r'''
 import json, os, subprocess, sys

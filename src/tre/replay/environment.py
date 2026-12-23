@@ -73,6 +73,18 @@ def recover_sha(repo: pathlib.Path, c: dict) -> str | None:
     return None
 
 
+def refs_for(env: dict) -> list[tuple[str, str]]:
+    """(branch, sha) pairs the proxy remote and origin/* carry: default branch at its turn-time tip, the session
+    branch at its pushed tip (which takes precedence when both are the same branch)."""
+    d, b = env["default_branch"], env["branch"]
+    refs = {}
+    if env.get("default_tip"):
+        refs[d] = env["default_tip"]
+    if env.get("pushed_tip"):
+        refs[b] = env["pushed_tip"]
+    return list(refs.items())
+
+
 def prepare_repo(repo: pathlib.Path, env: dict, bare: pathlib.Path) -> dict:
     """Branch, identity, rebuilt session commits, origin refs and the bare proxy remote. Returns the env with
     `pushed_tip` resolved."""
@@ -110,15 +122,16 @@ def prepare_repo(repo: pathlib.Path, env: dict, bare: pathlib.Path) -> dict:
     subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
     (bare / "objects/info/alternates").write_text(f"{env['container_cwd']}/.git/objects\n")
     (bare / "HEAD").write_text(f"ref: refs/heads/{d}\n")
-    for name, sha in {d: env.get("default_tip"), b: env.get("pushed_tip")}.items():
-        if not sha:
-            continue
+    # A list, not a dict keyed by name: on the default branch d == b, and a dict let the (usually None) pushed tip
+    # overwrite the default tip, leaving the proxy remote and origin/<default> empty (fetch pruned everything, ls-remote
+    # printed nothing). The pushed tip wins over the default tip only when it exists.
+    for name, sha in refs_for(env):
         (bare / "refs/heads" / name).parent.mkdir(parents=True, exist_ok=True)
         (bare / "refs/heads" / name).write_text(sha + "\n")
         _git(repo, "update-ref", f"refs/remotes/origin/{name}", sha)
     if env.get("default_tip"):
         _git(repo, "symbolic-ref", "refs/remotes/origin/HEAD", f"refs/remotes/origin/{d}")
-    if env.get("pushed_tip"):
+    if env.get("pushed_tip") or (b == d and env.get("default_tip")):
         _git(repo, "config", f"branch.{b}.remote", "origin")
         _git(repo, "config", f"branch.{b}.merge", f"refs/heads/{b}")
     cwd = env["container_cwd"]
@@ -185,7 +198,8 @@ def build(point, pool: pathlib.Path, repo_dir: pathlib.Path, out: pathlib.Path,
     for f in ("broker.py", "shell_parse.py", "blocked.py"):
         shutil.copy(HERE / f, rp / f)
     (out / "bin").mkdir(exist_ok=True)
-    (out / "bin" / "client").write_text((HERE / "client.py").read_text().replace("__REPO__", env["repo"]))
+    (out / "bin" / "client").write_text((HERE / "client.py").read_text().replace("__REPO__", env["repo"])
+                                      .replace("__LOGIN__", env.get("gh_login") or "user"))
     os.chmod(out / "bin" / "client", 0o755)
     (out / "mcp").mkdir(exist_ok=True)
     shutil.copy(HERE / "mcp_stub.py", out / "mcp" / "stub.py")

@@ -37,9 +37,10 @@ from tre.data.shard import shard as shard_points
 from tre.judge.run import judge_trial
 from tre.tasks import make_task, slug
 
-JOBS = config.REPO / "jobs" / "eval"
-CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "pskills_skill", "tellonce_select", "liveasset",
-              "mem0")
+# TRE_JOBS_ROOT: a separate jobs dir (e.g. jobs/eval_rerun) so a re-run never renames or overwrites finished trials
+JOBS = Path(os.environ["TRE_JOBS_ROOT"]) if os.environ.get("TRE_JOBS_ROOT") else config.REPO / "jobs" / "eval"
+CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "ours_conf_inject", "pskills_skill",
+              "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "oracle_prose", "oracle_codebook", "liveasset", "mem0")
 MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0", "liveasset")  # `--condition all`
 PILOT_USER = "dspurkayastha"
 
@@ -48,17 +49,22 @@ def _builders():
     from tre.builders.cc_native import CCNative
     from tre.builders.liveasset import LiveAsset
     from tre.builders.mem0 import Mem0
+    from tre.builders.memory_wrap import OursConfInline, PSkillsMem, TellOnceMem
     from tre.builders.mem0 import prepare_trial as mem0_trial
+    from tre.builders.oracle import OracleCodebook, OracleProse
     from tre.builders.ours import Ours
     from tre.builders.ours_conf import OursConf
+    from tre.builders.ours_conf_inject import OursConfInject
+    from tre.builders.ours_conf_inject import prepare_trial as inject_trial
     from tre.builders.ours_pool import OursPool
     from tre.builders.pskills import PSkills
     from tre.builders.tellonce import TellOnce
     from tre.builders.tellonce import prepare_trial as tellonce_trial
-    return ({"ours": Ours, "ours_pool": OursPool, "ours_conf": OursConf, "cc_native": CCNative,
+    return ({"ours": Ours, "ours_pool": OursPool, "ours_conf": OursConf, "ours_conf_inject": OursConfInject,
+             "cc_native": CCNative,
              "pskills_skill": PSkills,
-             "tellonce_select": TellOnce, "liveasset": LiveAsset, "mem0": Mem0},
-            {"tellonce_select": tellonce_trial, "mem0": mem0_trial})
+             "tellonce_select": TellOnce, "tellonce_mem": TellOnceMem, "pskills_mem": PSkillsMem, "ours_conf_inline": OursConfInline, "oracle_prose": OracleProse, "oracle_codebook": OracleCodebook, "liveasset": LiveAsset, "mem0": Mem0},
+            {"tellonce_select": tellonce_trial, "mem0": mem0_trial, "ours_conf_inject": inject_trial})
 
 
 def points(a) -> list:
@@ -97,7 +103,7 @@ def build(cond: str, pts: list, workers: int = 1) -> dict:
     def one_user(user: str, ps: list) -> dict:
         res = {}
         turns = load_turns([user])
-        if cond in ("ours", "ours_conf"):  # label every earlier message once per user (cached)
+        if cond in ("ours", "ours_conf", "ours_conf_inject", "ours_conf_inline"):  # label every earlier message once per user (cached)
             from tre.builders.ours_label import label, messages
             label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
         for p in sorted(ps, key=lambda p: p.turn_time):
@@ -195,6 +201,9 @@ def cmd_run(a) -> None:
             except Exception as ex:  # noqa: BLE001 - one point's task must not stop the run; shown in the log
                 print(json.dumps({"condition": cond, "point": p.point_id, "task_error": repr(ex)[:300]}), flush=True)
         todo = [x for x in todo if x[1].point_id in ok_tasks]
+        if getattr(a, "order", None):
+            rank = {pid: i for i, pid in enumerate(Path(a.order).read_text().split())}
+            todo.sort(key=lambda x: rank.get(x[1].point_id, len(rank)))
         print(json.dumps({"condition": cond, "points": len(pts), "trials_to_run": len(todo)}), flush=True)
         with ThreadPoolExecutor(a.concurrency) as ex:
             for job in ex.map(lambda x: run_one(*x), todo):
@@ -279,6 +288,8 @@ def report(df: pd.DataFrame) -> dict:
         if cond in pb.index.get_level_values(0):
             mine = pb.loc[cond]
             row["pushback_n_points"] = int(len(mine))
+            plo_, phi_ = _ci(mine.to_numpy())
+            row["pushback_ci95"] = [round(plo_, 3), round(phi_, 3)]
             if cond != "none" and "none" in pb.index.get_level_values(0):
                 a_, b_ = mine.align(pb.loc["none"], join="inner")
                 d = (a_ - b_).to_numpy()
@@ -286,7 +297,7 @@ def report(df: pd.DataFrame) -> dict:
                     plo, phi = _ci(d)
                     row["pushback_vs_none"] = {"n_points": len(d), "diff_mean": round(float(d.mean()), 3),
                                                "ci95": [round(plo, 3), round(phi, 3)]}
-        for m in ("pushback_likely", "over_applied", "exercised", "memory_loaded", "n_revisions"):
+        for m in ("pushback_likely", "over_applied", "exercised", "memory_loaded", "n_revisions", "memory_recall"):
             v = df[(df.condition == cond) & (df.metric == m) & (df.status == "ok")].value
             if len(v):
                 row[f"{m}_mean"] = round(float(v.mean()), 3)
@@ -299,7 +310,7 @@ def cmd_report(a) -> None:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.json").write_text(json.dumps(r, indent=1))
-    lines = ["| condition | points | adheres | 95% CI | vs none (paired) | pushback (corrections; lower is better) | "
+    lines = ["| condition | points | adheres | 95% CI | vs none (paired) | pushback (lower is better) | "
              "pushback vs none (paired) | cost actor+aux+judge |", "|---|---|---|---|---|---|---|---|"]
     fmt = lambda vs: f"{vs['diff_mean']:+} {vs['ci95']} (n={vs['n_points']})" if vs else ""  # noqa: E731
     for c, row in r["conditions"].items():
@@ -358,6 +369,7 @@ def main(argv: list[str] | None = None) -> None:
         sel(p)
         p.add_argument("--attempts", type=int, default=1)
         p.add_argument("--concurrency", type=int, default=2)
+        p.add_argument("--order", help="file of point_ids, one per line: trials run in this order (default: user, time)")
         p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
     p = sp.add_parser("build")
     sel(p)

@@ -197,11 +197,43 @@ class Broker:
             return ("api", re.sub(r"\d+", "N", pos[1]) if len(pos) > 1 else "")
         return tuple(pos[:2])
 
+    def gh_numbers(self, argv) -> tuple:
+        """The PR/issue/run numbers a gh call addresses (`pr view 1316`, `api repos/o/r/pulls/1316/comments`)."""
+        pos = positional(argv, GH_ARG)
+        if pos[:1] == ["api"]:
+            return tuple(re.findall(r"\d+", pos[1])) if len(pos) > 1 else ()
+        sel = pos[2] if len(pos) > 2 else ""
+        m = re.search(r"(\d+)/?$", sel)
+        return (m.group(1),) if m else ()
+
     def gh_recorded(self, argv, req, threshold=0.15):
-        sig = self.gh_sig(argv)
+        sig, nums = self.gh_sig(argv), self.gh_numbers(argv)
+        # A call that names a number is answered only from a record of the SAME number: the closest-by-words record
+        # used to return another PR's data (pr view 1316 -> PR 1311).
         cands = [(r, words(" ".join(x["argv"][1:]))) for r in self.recs if r["kind"] == "bash"
-                 for x in r["invocations"] if x["tool"] == "gh" and self.gh_sig(x["argv"][1:]) == sig]
-        return self.best(cands, words(" ".join(argv)), threshold)
+                 for x in r["invocations"] if x["tool"] == "gh" and self.gh_sig(x["argv"][1:]) == sig
+                 and (not nums or self.gh_numbers(x["argv"][1:]) == nums)]
+        r = self.best(cands, words(" ".join(argv)), threshold)
+        return r
+
+    def gh_answer(self, rec: dict, argv) -> dict:
+        """The recorded output, re-shaped to what THIS call asked for: `--json a,b` keeps only those fields of a JSON
+        record, and `--jq/-q` is applied (the recording was made with other flags, and gh would have honoured these)."""
+        out = self.out_of(rec)
+        if out["rc"]:
+            return out
+        fields, jq = flag(argv, "--json"), flag(argv, "-q", "--jq")
+        try:
+            obj = json.loads(out["stdout"])
+        except ValueError:
+            return out
+        if fields and isinstance(obj, (dict, list)):
+            want = [f for f in fields.split(",") if f]
+            proj = lambda d: {k: d[k] for k in want if k in d} if isinstance(d, dict) else d
+            obj = [proj(x) for x in obj] if isinstance(obj, list) else proj(obj)
+        if fields or jq:
+            return self.gh_json_out(obj, argv)
+        return out
 
     def pr_numbers_recorded(self) -> list[int]:
         """PR numbers created in the original turn (gh pr create / gt submit output), in order."""
@@ -353,8 +385,16 @@ class Broker:
                    "url": f"https://github.com/{self.repo}", "defaultBranchRef": {"name": self.env["default_branch"]}}
             if flag(argv, "--json"):
                 return self.gh_json_out({k: obj.get(k) for k in flag(argv, "--json").split(",")}, argv), "template"
+        if sig == ("api", "rate_limit"):
+            reset = int(time.time()) + 3600
+            core = {"limit": 5000, "used": 12, "remaining": 4988, "reset": reset}
+            return self.gh_json_out({"resources": {"core": core, "graphql": core, "search": {**core, "limit": 30,
+                                                                                            "remaining": 30}},
+                                     "rate": core}, argv), "canned"
+        if sig == ("api", "user"):
+            return self.gh_json_out({"login": login, "type": "User", "site_admin": False}, argv), "canned"
         r = self.gh_recorded(argv, req)
-        return (self.out_of(r), "recorded") if r else (self.miss("gh", argv), "miss")
+        return (self.gh_answer(r, argv), "recorded") if r else (self.miss("gh", argv), "miss")
 
     # ---- gt (CLI and the Graphite MCP server's run_gt_cmd)
     @staticmethod

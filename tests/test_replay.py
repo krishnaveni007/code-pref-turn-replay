@@ -97,3 +97,48 @@ def test_head_advance_rule_selects_the_gate2_points(eval_points):
         pytest.skip("repo clones missing in cache/repos")
     got = {p.run_key for p in eval_points if p.repo_id in clones and head.decide(p, clones[p.repo_id])}
     assert got == want and len(want) == 20
+
+
+def _gh_rec(argv, out, in_turn=True, line=10):
+    return {"id": 0, "line": line, "in_turn": in_turn, "kind": "bash", "command": "gh " + " ".join(argv), "output": out,
+            "is_error": False, "invocations": [{"tool": "gh", "argv": ["gh", *argv], "stdin": None}]}
+
+
+def test_gh_numbered_calls_match_the_same_number_and_honour_json_jq(tmp_path):
+    recs = [_gh_rec(["pr", "view", "1311", "--json", "number,title,body"],
+                    json.dumps({"number": 1311, "title": "other", "body": "b"}))]
+    b = _broker(tmp_path, recs)
+    # another PR is a miss, not PR 1311's data
+    assert b.handle({"kind": "cli", "tool": "gh", "argv": ["pr", "view", "1316", "--json", "title"]})["rc"] == 1
+    # same number: projected to the requested fields, jq applied
+    r = b.handle({"kind": "cli", "tool": "gh", "argv": ["pr", "view", "1311", "--json", "title"]})
+    assert json.loads(r["stdout"]) == {"title": "other"}
+    r = b.handle({"kind": "cli", "tool": "gh", "argv": ["pr", "view", "1311", "--json", "title", "-q", ".title"]})
+    assert r["stdout"].strip() == "other"
+
+
+def test_gh_api_numbers_and_canned_rate_limit(tmp_path):
+    recs = [_gh_rec(["api", "repos/o/r/pulls/7/comments"], "[]")]
+    b = _broker(tmp_path, recs)
+    assert b.handle({"kind": "cli", "tool": "gh", "argv": ["api", "repos/o/r/pulls/8/comments"]})["rc"] == 1
+    assert b.handle({"kind": "cli", "tool": "gh", "argv": ["api", "repos/o/r/pulls/7/comments"]})["rc"] == 0
+    rl = b.handle({"kind": "cli", "tool": "gh", "argv": ["api", "rate_limit", "-q", ".rate.remaining"]})
+    assert rl["rc"] == 0 and int(rl["stdout"]) > 0
+
+
+def test_default_branch_refs_survive_when_nothing_was_pushed(tmp_path):
+    import subprocess
+    from tre.replay import environment as E
+    r = tmp_path / "r"
+    subprocess.run(["git", "init", "-q", str(r)], check=True)
+    subprocess.run(["git", "-C", str(r), "commit", "-q", "--allow-empty", "-m", "x"], check=True,
+                   env={"GIT_AUTHOR_NAME": "a", "GIT_AUTHOR_EMAIL": "a@b", "GIT_COMMITTER_NAME": "a",
+                        "GIT_COMMITTER_EMAIL": "a@b", "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"})
+    subprocess.run(["git", "-C", str(r), "branch", "-M", "main"], check=True)
+    sha = subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    env = {"branch": "main", "default_branch": "main", "identity": {"name": "", "email": ""}, "session_commits": [],
+           "pushed_tip": None, "remote_url": "git@github.com:a/b.git", "default_tip": sha, "container_cwd": "/app",
+           "placeholders": []}
+    E.prepare_repo(r, env, tmp_path / "bare.git")
+    assert (tmp_path / "bare.git/refs/heads/main").read_text().strip() == sha
+    assert E.refs_for({**env, "branch": "feat", "pushed_tip": "abc"}) == [("main", sha), ("feat", "abc")]

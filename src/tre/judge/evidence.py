@@ -10,6 +10,7 @@ cut; the log is capped at ACTIONS_CHARS (head and tail kept).
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ACTIONS_CHARS = 40_000
@@ -131,3 +132,105 @@ def context_before(entries: list[dict], n_chars: int = 1500) -> str:
             if t:
                 return t[-1][-n_chars:]
     return ""
+
+
+MEMORY_MARKERS = ("/memory/", "/.claude/skills/", "/skills/", "MEMORY.md", "CLAUDE.md")
+
+
+def _result_text(b: dict) -> str:
+    c = b.get("content", "")
+    if isinstance(c, list):
+        c = "\n".join(x.get("text", "") for x in c if isinstance(x, dict))
+    return c if isinstance(c, str) else json.dumps(c, ensure_ascii=False)
+
+
+def memory_reads(entries: list[dict], n_chars: int = 3000) -> list[dict]:
+    """Main-chain tool calls that touch memory or skill files (Read / Grep / Glob / Bash), each with what it
+    returned: [{"tool", "target", "result"}]. Used by the memory-recall metric."""
+    calls, out = {}, []
+    for e in entries:
+        if e.get("isSidechain") or e.get("type") not in ("user", "assistant"):
+            continue
+        for b in _blocks(e):
+            if e["type"] == "assistant" and b.get("type") == "tool_use":
+                x = b.get("input") or {}
+                tgt = x.get("file_path") or x.get("path") or x.get("pattern") or x.get("command") or ""
+                if b.get("name") in ("Read", "Grep", "Glob", "LS", "Bash") and any(m in str(tgt) for m in MEMORY_MARKERS):
+                    calls[b.get("id")] = {"tool": b.get("name"), "target": _cut(str(tgt), 300), "result": ""}
+                    out.append(calls[b["id"]])
+            elif e["type"] == "user" and b.get("type") == "tool_result" and b.get("tool_use_id") in calls:
+                calls[b["tool_use_id"]]["result"] = _cut(_result_text(b), n_chars)
+    return out
+
+
+def trial_memory_reads(trial: Path, replay_message: str) -> list[dict]:
+    files = sorted((trial / "agent" / "sessions" / "projects" / "-app").glob("*.jsonl"))
+    if not files:
+        return []
+    es = read_jsonl(max(files, key=lambda p: p.stat().st_size))
+    key = " ".join(replay_message.split())[:200]
+    starts = [i for i, e in enumerate(es) if is_user_prompt(e) and " ".join(
+        " ".join(b.get("text", "") for b in _blocks(e) if b.get("type") == "text").split()).startswith(key)]
+    return memory_reads(es[starts[-1] + 1:]) if starts else []
+
+
+def _skill_description(md: str) -> str:
+    m = re.search(r"^---\s*\n(.*?)\n---", md, re.S)
+    d = re.search(r"^description:\s*(.+?)(?=\n\w[\w-]*:|\Z)", m.group(1) if m else md[:1500], re.S | re.M)
+    return " ".join(d.group(1).split()) if d else ""
+
+
+def delivered_context(trial: Path, replay_message: str, n_chars: int = 3000) -> list[dict]:
+    """Everything the method put in front of the agent in the replayed turn, by route:
+      auto-loaded memory index   condition artifacts memory/MEMORY.md (Claude Code loads it without a tool call)
+      skill description          name + description of each skill the condition installed (the skill listing)
+      hook context               UserPromptSubmit / other hook additionalContext attachments (TellOnce, Mem0, LiveAsset)
+      hook feedback              a blocking hook's message to the agent (LiveAsset revision request)
+      invoked skill              skill body Claude Code loaded when the agent invoked a skill
+      opened file                memory / skill files the agent read (Read, Grep, Bash), with what they returned
+    Repo CLAUDE.md files (instructions / nested_memory) are not the method's, so they are left out.
+    [{"route", "source", "text"}]"""
+    out: list[dict] = []
+    cond = None
+    try:
+        cond = (json.loads((trial / "config.json").read_text()).get("agent", {}).get("kwargs") or {}).get("condition_dir")
+    except (OSError, json.JSONDecodeError):
+        pass
+    if cond and Path(cond).exists():
+        mi = Path(cond) / "memory" / "MEMORY.md"
+        if mi.exists():
+            out.append({"route": "auto-loaded memory index", "source": "MEMORY.md", "text": _cut(mi.read_text(), 9000)})
+        for sk in sorted((Path(cond) / "skills").glob("*/SKILL.md")):
+            out.append({"route": "skill description", "source": sk.parent.name,
+                        "text": f"{sk.parent.name}: {_skill_description(sk.read_text())}"})
+    files = sorted((trial / "agent" / "sessions" / "projects" / "-app").glob("*.jsonl"))
+    if files:
+        es = read_jsonl(max(files, key=lambda p: p.stat().st_size))
+        key = " ".join(replay_message.split())[:200]
+        starts = [i for i, e in enumerate(es) if is_user_prompt(e) and " ".join(
+            " ".join(b.get("text", "") for b in _blocks(e) if b.get("type") == "text").split()).startswith(key)]
+        if starts:
+            turn_es = es[starts[-1]:]
+            for e in turn_es:
+                for b in _blocks(e) if e.get("isMeta") and e.get("type") == "user" else []:
+                    tx = b.get("text", "") if b.get("type") == "text" else ""
+                    if tx.startswith("Base directory for this skill:"):  # the body a Skill tool call loads
+                        first = tx.split("\n", 1)[0]
+                        out.append({"route": "invoked skill", "source": first.rsplit("/", 1)[-1],
+                                    "text": _cut(tx, n_chars)})
+                a = e.get("attachment") or {}
+                t = a.get("type")
+                if t == "hook_additional_context":
+                    c = a.get("content")
+                    out.append({"route": "hook context", "source": a.get("hookName", "hook"),
+                                "text": _cut("\n".join(c) if isinstance(c, list) else str(c), n_chars)})
+                elif t == "hook_blocking_error":
+                    out.append({"route": "hook feedback", "source": a.get("hookName", "hook"),
+                                "text": _cut(json.dumps(a.get("blockingError"), ensure_ascii=False), n_chars)})
+                elif t == "invoked_skills":
+                    for s in a.get("skills") or []:
+                        out.append({"route": "invoked skill", "source": s.get("name", ""),
+                                    "text": _cut(s.get("content", ""), n_chars)})
+            out += [{"route": "opened file", "source": f"{r['tool']} {r['target']}", "text": r["result"] or
+                     "(no result recorded)"} for r in memory_reads(turn_es[1:], n_chars)]
+    return out

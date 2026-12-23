@@ -23,9 +23,9 @@ import pandas as pd
 
 from tre import config
 
-LEDGER = config.REPO / "ledger" / "ledger.sqlite"
+LEDGER = Path(os.environ["TRE_LEDGER"]) if os.environ.get("TRE_LEDGER") else config.REPO / "ledger" / "ledger.sqlite"
 METRICS = ("adheres", "pushback_likely", "over_applied", "exercised", "memory_loaded", "memory_notes_opened",
-           "n_revisions")
+           "n_revisions", "memory_recall")
 COLS = ["trial_id", "metric", "point_id", "condition", "attempt", "value", "status", "job_id", "harbor_version",
         "git_sha", "actor_model", "aux_model", "judge_model", "prompt_hashes", "cost_actor", "cost_aux", "cost_judge",
         "cost_learning", "build_key", "wall_s", "stub_misses", "blocked_calls", "shard", "runner", "ts"]
