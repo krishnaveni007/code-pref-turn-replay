@@ -117,7 +117,7 @@ def trial_metrics(md: dict) -> dict:
     tta = md.get("test_time_aux") or {}
     if cond == "none":
         loaded = 0
-    elif cond in ("ours", "ours_pool", "ours_conf", "cc_native", "tellonce_mem", "pskills_mem", "ours_conf_inline", "oracle_prose", "oracle_codebook"):
+    elif cond in ("ours", "ours_pool", "ours_conf", "cc_native", "tellonce_mem", "pskills_mem", "ours_conf_inline", "inline_plus", "oracle_prose", "oracle_codebook", "oracle_note", "oracle_relabel", "oracle_relabel_note", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement"):
         loaded = int(bool(cm.get("n_notes", 1)))  # MEMORY.md is auto-loaded when installed (probe 2026-12-02)
     elif cond == "pskills_skill":
         loaded = int(bool(fr.get("skills")))

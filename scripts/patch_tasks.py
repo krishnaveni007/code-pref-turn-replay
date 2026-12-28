@@ -9,7 +9,8 @@
     python scripts/patch_tasks.py            # dry run: prints what would change
     python scripts/patch_tasks.py --apply [--tasks slug1,slug2]
 
-Run `docker build -t turn-replay-eval:cc2.1.273-tc4 docker/` afterwards (task images are built on the next run).
+Run `docker build -t turn-replay-eval:cc2.1.273-tc4 docker/` and `docker build -t turn-replay-eval:cc2.1.273-tc5
+docker/tc5` afterwards (task images are built on the next run).
 """
 from __future__ import annotations
 
@@ -63,14 +64,15 @@ def main():
             git(repo, "config", f"branch.{b}.merge", f"refs/heads/{b}")
         shutil.copy(E.HERE / "broker.py", env_dir / "replay/broker.py")
         client = (E.HERE / "client.py").read_text().replace("__REPO__", env["repo"]) \
-            .replace("__LOGIN__", env.get("gh_login") or "user")
+            .replace('"__LOGIN__"', json.dumps(env.get("gh_login") or "user"))
         (env_dir / "bin/client").write_text(client)
         os.chmod(env_dir / "bin/client", 0o755)
         shutil.rmtree(env_dir / "deps", ignore_errors=True)
         _, install = tasks.deps(repo, env_dir / "deps")
         build = json.loads((d / "build.json").read_text())
         (env_dir / "Dockerfile").write_text(tasks.DOCKERFILE.format(base=tasks.BASE_IMAGE, shims=" ".join(build["shims"]),
-                                                                  install=install))
+                                                                  install=install,
+                                                                  post=tasks.post_install(repo)))
     print(f"{n} tasks; {changed_refs} had no proxy refs" + ("; patched" if a.apply else " (dry run, use --apply)"))
 
 

@@ -40,7 +40,7 @@ from tre.tasks import make_task, slug
 # TRE_JOBS_ROOT: a separate jobs dir (e.g. jobs/eval_rerun) so a re-run never renames or overwrites finished trials
 JOBS = Path(os.environ["TRE_JOBS_ROOT"]) if os.environ.get("TRE_JOBS_ROOT") else config.REPO / "jobs" / "eval"
 CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "ours_conf_inject", "pskills_skill",
-              "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "oracle_prose", "oracle_codebook", "liveasset", "mem0")
+              "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "inline_plus", "oracle_prose", "oracle_codebook", "oracle_note", "oracle_relabel", "oracle_relabel_note", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement", "liveasset", "mem0")
 MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0", "liveasset")  # `--condition all`
 PILOT_USER = "dspurkayastha"
 
@@ -49,9 +49,10 @@ def _builders():
     from tre.builders.cc_native import CCNative
     from tre.builders.liveasset import LiveAsset
     from tre.builders.mem0 import Mem0
+    from tre.builders.inline_plus import InlinePlus
     from tre.builders.memory_wrap import OursConfInline, PSkillsMem, TellOnceMem
     from tre.builders.mem0 import prepare_trial as mem0_trial
-    from tre.builders.oracle import OracleCodebook, OracleProse
+    from tre.builders.oracle import OracleCodebook, OracleNote, OracleProse, OracleRelabel, OracleRelabelNote, OracleRetrieval, OracleRetrievalExact, OracleRetrievalExactGen, OracleRetrievalGen, AblateNote, AblateStatement
     from tre.builders.ours import Ours
     from tre.builders.ours_conf import OursConf
     from tre.builders.ours_conf_inject import OursConfInject
@@ -63,7 +64,7 @@ def _builders():
     return ({"ours": Ours, "ours_pool": OursPool, "ours_conf": OursConf, "ours_conf_inject": OursConfInject,
              "cc_native": CCNative,
              "pskills_skill": PSkills,
-             "tellonce_select": TellOnce, "tellonce_mem": TellOnceMem, "pskills_mem": PSkillsMem, "ours_conf_inline": OursConfInline, "oracle_prose": OracleProse, "oracle_codebook": OracleCodebook, "liveasset": LiveAsset, "mem0": Mem0},
+             "tellonce_select": TellOnce, "tellonce_mem": TellOnceMem, "pskills_mem": PSkillsMem, "ours_conf_inline": OursConfInline, "inline_plus": InlinePlus, "oracle_prose": OracleProse, "oracle_codebook": OracleCodebook, "oracle_note": OracleNote, "oracle_relabel": OracleRelabel, "oracle_relabel_note": OracleRelabelNote, "oracle_retrieval": OracleRetrieval, "oracle_retrieval_gen": OracleRetrievalGen, "oracle_retrieval_exact": OracleRetrievalExact, "oracle_retrieval_exact_gen": OracleRetrievalExactGen, "ablate_note": AblateNote, "ablate_statement": AblateStatement, "liveasset": LiveAsset, "mem0": Mem0},
             {"tellonce_select": tellonce_trial, "mem0": mem0_trial, "ours_conf_inject": inject_trial})
 
 
@@ -103,7 +104,7 @@ def build(cond: str, pts: list, workers: int = 1) -> dict:
     def one_user(user: str, ps: list) -> dict:
         res = {}
         turns = load_turns([user])
-        if cond in ("ours", "ours_conf", "ours_conf_inject", "ours_conf_inline"):  # label every earlier message once per user (cached)
+        if cond in ("ours", "ours_conf", "ours_conf_inject", "ours_conf_inline", "inline_plus", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement"):  # label every earlier message once per user (cached)
             from tre.builders.ours_label import label, messages
             label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
         for p in sorted(ps, key=lambda p: p.turn_time):

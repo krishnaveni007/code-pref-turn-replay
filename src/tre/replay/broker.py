@@ -39,6 +39,9 @@ IGNORE_KEYS = {"cwd", "why", "description_hint"}
 # an MCP read is answered from the closest recording only if it shares some arguments with it; otherwise it is a miss
 # (Phase 2 change: the pilot version answered any read of a recorded tool with its closest recording)
 MCP_READ_MIN_OVERLAP = 0.05
+WEB_SEARCH_MIN_OVERLAP = 0.6  # another query's results are worse than none
+# the developer refusing one specific call is not a result that can answer a different call
+REFUSAL = re.compile(r"The user doesn't want to (take this action|proceed)|tool use was rejected", re.I)
 GT_ALIAS = {"s": "submit", "ss": "submit", "ls": "log", "ll": "log", "c": "create", "m": "modify", "co": "checkout",
             "tr": "track", "r": "restack", "sync": "sync", "u": "up", "d": "down"}
 
@@ -93,6 +96,7 @@ class Broker:
     def __init__(self, env_path, recs_path, mode: str, log_path):
         self.env = json.loads(open(env_path).read())
         self.recs = json.loads(open(recs_path).read())
+        self.recs = [r for r in self.recs if not REFUSAL.match(r.get("output") or "")]
         self.mode = mode
         self.log_path = log_path
         self.lock = threading.Lock()
@@ -521,7 +525,7 @@ class Broker:
             if given_id and rid is not None and rid != given_id:
                 continue
             cands.append((r, key(r["input"])))
-        r = self.best(cands, key(inp), MCP_READ_MIN_OVERLAP)
+        r = self.best(cands, key(inp), WEB_SEARCH_MIN_OVERLAP if tool == "WebSearch" else MCP_READ_MIN_OVERLAP)
         if not r:
             return fail, "miss"
         return self.mcp_text(unexit(r["output"])[0], r["is_error"]), "recorded"

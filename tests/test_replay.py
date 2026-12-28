@@ -142,3 +142,15 @@ def test_default_branch_refs_survive_when_nothing_was_pushed(tmp_path):
     E.prepare_repo(r, env, tmp_path / "bare.git")
     assert (tmp_path / "bare.git/refs/heads/main").read_text().strip() == sha
     assert E.refs_for({**env, "branch": "feat", "pushed_tip": "abc"}) == [("main", sha), ("feat", "abc")]
+
+
+def test_web_search_needs_a_close_match_and_never_replays_a_refusal(tmp_path):
+    b = _broker(tmp_path, [
+        _mcp_rec("replay_web", "WebSearch", {"query": "hand gesture recognition survey"},
+                 "The user doesn't want to take this action right now. STOP"),
+        _mcp_rec("replay_web", "WebSearch", {"query": "wheelchair control gesture recognition 2025"}, "wheelchair results")])
+    ask = lambda q: b.mcp_call("replay_web", "WebSearch", {"query": q}, {})
+    assert ask("hand gesture recognition survey")[1] == "miss"  # refused then: no result to give
+    assert ask("multimodal gesture taxonomy")[1] == "miss"  # one shared word is not the same search
+    r, src = ask("wheelchair control gesture recognition")
+    assert src == "recorded" and r["content"][0]["text"] == "wheelchair results"

@@ -316,6 +316,8 @@ def build(out_dir: pathlib.Path, *, repo: str, lines: list[dict], context: tuple
             login = owner
         else:  # likely an organisation repo: the machine's user name is the best guess left
             login = home.rsplit("/", 1)[-1] if home else owner
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*", login or ""):  # e.g. a Windows home (C:\\Users\\x): not a login
+        login = owner
 
     def to_container(path: str) -> str | None:
         if orig_cwd and (path == orig_cwd or path.startswith(orig_cwd + "/")):

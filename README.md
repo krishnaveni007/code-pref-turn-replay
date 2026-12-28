@@ -26,6 +26,7 @@ git clone <this repo> turn_replay_eval && cd turn_replay_eval
 uv sync --extra mem0                       # pinned by uv.lock (harbor 0.27.0, mem0ai 2.2.1, ...)
 scripts/fetch_vendor.sh                    # TellOnce v1.8.0, TellOnce_exp, LiveAsset at pinned commits -> vendor/
 docker build -t turn-replay-eval:cc2.1.273-tc4 docker/    # base image: Claude Code 2.1.273
+docker build -t turn-replay-eval:cc2.1.273-tc5 docker/tc5   # adds Rust, PHP, C/C++ build tools; base of newly built tasks
 cp .env.example .env                       # then fill in the paths and the token (never commit .env)
 ```
 

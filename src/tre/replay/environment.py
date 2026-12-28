@@ -199,7 +199,7 @@ def build(point, pool: pathlib.Path, repo_dir: pathlib.Path, out: pathlib.Path,
         shutil.copy(HERE / f, rp / f)
     (out / "bin").mkdir(exist_ok=True)
     (out / "bin" / "client").write_text((HERE / "client.py").read_text().replace("__REPO__", env["repo"])
-                                      .replace("__LOGIN__", env.get("gh_login") or "user"))
+                                      .replace('"__LOGIN__"', json.dumps(env.get("gh_login") or "user")))
     os.chmod(out / "bin" / "client", 0o755)
     (out / "mcp").mkdir(exist_ok=True)
     shutil.copy(HERE / "mcp_stub.py", out / "mcp" / "stub.py")

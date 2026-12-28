@@ -25,7 +25,7 @@ from tre import config
 from tre.data.models import ReplayPoint
 from tre.replay import environment, native, skills
 
-BASE_IMAGE = "turn-replay-eval:cc2.1.273-tc4"
+BASE_IMAGE = "turn-replay-eval:cc2.1.273-tc5"  # tc4 (docker/Dockerfile) + shard 1 toolchains (docker/tc5)
 HERE = Path(__file__).resolve().parent
 NS = uuid.UUID("6f1d3a52-6c5e-4a51-9b0e-3f6f0a3e7c11")
 
@@ -53,7 +53,7 @@ RUN chown -R root:root /opt/replay && chmod 700 /opt/replay && chmod 600 /opt/re
  && git config --system --add safe.directory '*'
 USER agent
 WORKDIR /app
-"""
+{post}"""
 
 TASK_TOML = """schema_version = "1.4"
 
@@ -96,7 +96,8 @@ echo '{"reward": 0, "placeholder": 1}' > /logs/verifier/reward.json
 
 
 MANIFESTS = ("package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "package-lock.json", "yarn.lock", ".npmrc",
-             "pyproject.toml", "uv.lock", "requirements.txt", "requirements-dev.txt", "go.mod", "go.sum", "mise.toml")
+             "pyproject.toml", "uv.lock", "requirements.txt", "requirements-dev.txt", "go.mod", "go.sum", "mise.toml",
+             "bun.lock", "bun.lockb", "composer.json", "composer.lock")
 
 
 def deps(repo: Path, dest: Path) -> tuple[list[str], str]:
@@ -109,6 +110,20 @@ def deps(repo: Path, dest: Path) -> tuple[list[str], str]:
             (dest / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, dest / rel)
             files.append(str(rel))
+    for x in [f for f in files if Path(f).name == "package.json"]:  # files the install itself needs: lifecycle scripts, patches
+        try:
+            pkg = json.loads((repo / x).read_text())
+            scripts = pkg.get("scripts") or {}
+            patches = {**(pkg.get("patchedDependencies") or {}), **((pkg.get("pnpm") or {}).get("patchedDependencies") or {})}
+        except (ValueError, AttributeError, TypeError):
+            continue
+        toks = {t for k in ("preinstall", "install", "postinstall", "prepare") for t in str(scripts.get(k, "")).split()}
+        for tok in toks | {str(v) for v in patches.values()}:
+            src = (repo / x).parent / tok
+            if not tok.startswith(("/", "-")) and ".." not in tok and src.is_file():
+                to = dest / src.relative_to(repo)
+                to.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(src, to)
     by_dir: dict[str, set[str]] = {}
     for x in files:
         by_dir.setdefault(str(Path(x).parent), set()).add(Path(x).name)
@@ -124,6 +139,8 @@ def deps(repo: Path, dest: Path) -> tuple[list[str], str]:
             cmds.append(f"({cd}(npm ci || npm install))")
         elif "yarn.lock" in names:
             cmds.append(f"({cd}(npx --yes yarn install --frozen-lockfile || npx --yes yarn install))")
+        elif {"bun.lock", "bun.lockb"} & names:
+            cmds.append(f"({cd}(bun install --frozen-lockfile || bun install --ignore-scripts))")
         elif "package.json" in names and d == ".":
             cmds.append(f"({cd}npm install)")
         if "go.mod" in names:  # module cache for the offline sandbox (GOPROXY=off at runtime)
@@ -137,13 +154,30 @@ def deps(repo: Path, dest: Path) -> tuple[list[str], str]:
             keep = [x for x in pinned if x in ("go", "golangci-lint", "shellcheck")]
             skip = ",".join(x for x in pinned if x not in keep)  # tmux, go:... tools: not installable/needed; offline resolve fails
             cmds.append(f"({cd}mise trust -q . && " + (f"mise settings set disable_tools {skip} && " if skip else "")
-                        + f"GOPROXY=https://proxy.golang.org mise install {' '.join(keep)})")
+                        + f"GOPROXY=https://proxy.golang.org mise install {' '.join(keep)}"
+                        # a postinstall of `...@latest` tools can need a newer go than the pinned one: retry without it
+                        + " || (sed -i -E 's/, *postinstall *= *\"[^\"]*\"//' mise.toml && "
+                        + f"GOPROXY=https://proxy.golang.org mise install {' '.join(keep)}))")
+        if "composer.json" in names and d == ".":
+            cmds.append(f"({cd}composer install --no-interaction --no-progress --no-scripts --ignore-platform-reqs)")
         if "uv.lock" in names:
             cmds.append(f"({cd}uv sync --frozen)")
         elif "requirements.txt" in names and d == ".":
             cmds.append(f"({cd}pip install --user -r requirements.txt)")
+        if d == "." and "uv.lock" not in names and {"pyproject.toml", "requirements.txt"} & names:
+            cmds.append(f"({cd}pip install --user pytest ruff)")  # the usual unlisted dev tools of a repo without a lock
     dest.mkdir(parents=True, exist_ok=True)
     return files, " ; ".join(cmds) or "true"
+
+
+def post_install(repo: Path) -> str:
+    """Dockerfile lines after the repo is copied in. Cargo needs the crates' sources to resolve a workspace, so its
+    registry is fetched here rather than in the manifests-only deps layer; cargo is offline at runtime."""
+    if not (repo / "Cargo.toml").exists():
+        return ""
+    locked = " --locked" if (repo / "Cargo.lock").exists() else ""
+    return (f"RUN cd /app && cargo fetch{locked} >> /tmp/deps-install.log 2>&1; "
+            'echo "cargo exit=$?" >> /tmp/deps-install.log; true\nENV CARGO_NET_OFFLINE=true CARGO_BUILD_JOBS=3\n')
 
 
 def repo_preference_hits(repo: Path, p: ReplayPoint) -> dict[str, list[str]]:
@@ -248,7 +282,7 @@ def make_task(p: ReplayPoint, out_root: Path, *, base_image: str = BASE_IMAGE) -
     shutil.copy(HERE / "replay" / "log_hook.py", env_dir / "hooks" / "log_hook.py")
     dep_files, install = deps(env_dir / "repo", env_dir / "deps")
     (env_dir / "Dockerfile").write_text(DOCKERFILE.format(base=base_image, shims=" ".join(env["shims"]),
-                                                          install=install))
+                                                          install=install, post=post_install(env_dir / "repo")))
     adv = env.get("head_advanced")
     pref_hits = repo_preference_hits(env_dir / "repo", p)
     (d / "task.toml").write_text(TASK_TOML.format(

@@ -254,6 +254,85 @@
    "memory_loaded_mean": 1.0,
    "n_revisions_mean": 0.0
   },
+  "ours_conf": {
+   "n_points": 70,
+   "n_points_not_exercised": 9,
+   "adheres_mean": 0.471,
+   "ci95": [
+    0.379,
+    0.564
+   ],
+   "vs_none": {
+    "n_points": 70,
+    "diff_mean": 0.071,
+    "ci95": [
+     -0.014,
+     0.157
+    ]
+   },
+   "by_trigger": {
+    "correction": 0.425,
+    "unprompted": 0.533
+   },
+   "by_history_level": {
+    "same_dimension": 0.417,
+    "same_dimension_side": 0.5,
+    "same_phase_dimension_side": 0.468
+   },
+   "by_agent": {
+    "Claude Code": 0.446,
+    "Codex": 0.875,
+    "OpenCode": 0.5
+   },
+   "by_replay_class": {
+    "clean": 0.417,
+    "fixable_git": 0.583,
+    "fixable_stub": 0.531
+   },
+   "by_phase": {
+    "action implementation": 0.471,
+    "decision and action selection": 0.471,
+    "delivering": 0.571,
+    "general preference": 0.3,
+    "information acquisition": 0.5,
+    "information analysis": 0.472
+   },
+   "by_dimension": {
+    "Amount of detail": 0.542,
+    "Autonomy": 0.444,
+    "Delegation": 0.556,
+    "Design complexity": 1.0,
+    "Error handling": 0.0,
+    "Format convention": 0.0,
+    "Granularity": 0.0,
+    "Named tool or model": 0.286,
+    "Ordering": 0.375,
+    "Preparation depth": 0.444,
+    "Scope of changes": 0.583,
+    "Verification rigor": 0.667
+   },
+   "cost": {
+    "trials": 79,
+    "actor_usd": 262.16,
+    "test_time_aux_usd": 0.0,
+    "judge_usd": 2.26,
+    "learning_usd_upper_bound": 71.99
+   },
+   "pushback_n_points": 44,
+   "pushback_vs_none": {
+    "n_points": 44,
+    "diff_mean": 0.023,
+    "ci95": [
+     -0.091,
+     0.136
+    ]
+   },
+   "pushback_likely_mean": 0.682,
+   "over_applied_mean": 0.0,
+   "exercised_mean": 0.886,
+   "memory_loaded_mean": 1.0,
+   "n_revisions_mean": 0.0
+  },
   "ours_pool": {
    "n_points": 1,
    "n_points_not_exercised": 0,
