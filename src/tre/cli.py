@@ -41,7 +41,7 @@ from tre.tasks import make_task, slug
 JOBS = Path(os.environ["TRE_JOBS_ROOT"]) if os.environ.get("TRE_JOBS_ROOT") else config.REPO / "jobs" / "eval"
 CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "ours_conf_inject", "pskills_skill",
               "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "inline_plus", "oracle_prose", "oracle_codebook", "oracle_note", "oracle_relabel", "oracle_relabel_note", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement", "liveasset", "mem0")
-MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0", "liveasset")  # `--condition all`
+MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0")  # `--condition all` (liveasset dropped 2026-12-28)
 PILOT_USER = "dspurkayastha"
 
 
@@ -360,7 +360,7 @@ def main(argv: list[str] | None = None) -> None:
     def sel(p, cond=True):
         if cond:
             p.add_argument("--condition", action="append", required=True, choices=(*CONDITIONS, "all"),
-                           help="repeatable; `all` = the seven main conditions (not the pilot-only ours_pool)")
+                           help="repeatable; `all` = the six main conditions: " + " ".join(MAIN))
         p.add_argument("--shard", help="k/n, e.g. 0/2")
         p.add_argument("--subset", choices=["pilot"])
         p.add_argument("--points", nargs="*", default=[])

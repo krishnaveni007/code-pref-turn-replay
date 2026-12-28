@@ -10,7 +10,8 @@ the preference without being told.
   to Claude Code sessions and replayed with the same Claude Code agent). Two shards by user: shard 0 = 79 points
   (Krishnaveni), shard 1 = 80 points (Zheyuan).
 - **Conditions:** `none` · `cc_native` (only the 7 points with a real CC memory store; blank elsewhere) · `ours` ·
-  `pskills_skill` · `tellonce_select` · `liveasset` · `mem0` (and `ours_pool`, a pilot-only ablation). See
+  `pskills_skill` · `tellonce_select` · `mem0` (and `ours_pool`, a pilot-only ablation;
+  `liveasset` was dropped from the main runs and is not in `--condition all`). See
   `DESIGN.md` §3 and `docs/BASELINE_IMPL_NOTES.md`.
 - **Metrics** (host-side LLM judge, `DESIGN.md` §5): `adheres` (0 / 0.5 / 1, primary), `pushback_likely`
   (corrections), `over_applied`, `exercised`, plus `memory_loaded`, `memory_notes_opened`, `n_revisions` from the trial.
