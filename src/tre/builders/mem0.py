@@ -9,6 +9,10 @@ CLI), embedder = local fastembed (EMBED_MODEL; no participant text leaves for an
 local Qdrant, history DB local. Telemetry is switched off. Without spaCy (mem0ai[nlp], not installed) Mem0 falls back
 to unlemmatized keyword scoring and no entity boost.
 
+Dates: Mem0 resolves "yesterday" etc. against an "Observation Date" that defaults to the day of the build, and OSS
+`add` rejects `timestamp`. Each exchange's own UTC date is passed to the extraction prompt instead, as observation and
+current date (so a rebuild on another day sends the same prompts), and `created_at` is the exchange's time.
+
 Per user the live store advances exchange by exchange; each cutoff gets a copy (resumable; cached LLM calls).
 
 Test time (prepare_trial, on the host just before the trial; equivalent to the hook since the query is text the
@@ -22,6 +26,10 @@ import hashlib
 import json
 import os
 import shutil
+import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
+from datetime import UTC, datetime
 from pathlib import Path
 
 from tre import config
@@ -58,12 +66,48 @@ class _LLM:
         return self.t.call(f"SYSTEM:\n{sys_txt}\n\nINPUT:\n{rest}", self.tag)
 
 
+_add_date: ContextVar[str | None] = ContextVar("tre_mem0_add_date", default=None)
+_patch_lock = threading.Lock()
+
+
+def _patch_dates() -> None:
+    """Make Mem0's extraction prompt use `_add_date`. Patched where Memory.add looks it up (imported by name there).
+    Users are built in parallel threads, so the date is a ContextVar, not a global."""
+    import mem0.memory.main as mm
+
+    with _patch_lock:
+        orig = mm.generate_additive_extraction_prompt
+        if getattr(orig, "_tre_dated", False):
+            return
+
+        def dated(*a, **kw):
+            day = _add_date.get()
+            if day is None:
+                raise RuntimeError("Mem0 extraction without an exchange date (use dated_add)")
+            return orig(*a, **{**kw, "current_date": day, "timestamp": day})
+
+        dated._tre_dated = True
+        mm.generate_additive_extraction_prompt = dated
+
+
+@contextmanager
+def dated_add(when: datetime):
+    """Within this block, Memory.add extracts as if on the (UTC) day of `when`."""
+    tok = _add_date.set(when.astimezone(UTC).date().isoformat())
+    try:
+        yield
+    finally:
+        _add_date.reset(tok)
+
+
 def _memory(store: Path, t: CachedTransport, tag: str):
     os.environ["MEM0_TELEMETRY"] = "False"
     os.environ.setdefault("MEM0_DIR", str(config.CACHE / "mem0_home"))
     from mem0 import Memory
 
     from tre.aux import AUX_MODEL
+
+    _patch_dates()
 
     m = Memory.from_config({
         # placeholder provider (never called): m.llm is replaced by our transport below
@@ -77,17 +121,18 @@ def _memory(store: Path, t: CachedTransport, tag: str):
     return m
 
 
-def exchanges(history: History) -> list[tuple[str, list[dict]]]:
-    """(message id, [user, assistant]) per earlier user message, the reply = the agent's next turn in that session."""
+def exchanges(history: History) -> list[tuple[str, datetime, list[dict]]]:
+    """(message id, UTC time of the message, [user, assistant]) per earlier user message, the reply = the agent's next
+    turn in that session."""
     keep = {m.turn_id for m in ours_label.messages(history.turns)}
     out, pending = [], {}
     for t in sorted(history.turns, key=lambda t: (t.timestamp, t.turn_number)):
         tid = ours_label.turn_id(t)
         if t.role == "user" and tid in keep:
             pending[t.session_id] = len(out)
-            out.append((tid, [{"role": "user", "content": t.text}]))
+            out.append((tid, t.timestamp.astimezone(UTC), [{"role": "user", "content": t.text}]))
         elif t.role == "assistant" and t.session_id in pending:
-            out[pending.pop(t.session_id)][1].append({"role": "assistant", "content": t.text[:REPLY_CHARS]})
+            out[pending.pop(t.session_id)][2].append({"role": "assistant", "content": t.text[:REPLY_CHARS]})
     return out
 
 
@@ -97,10 +142,11 @@ def _h(x) -> str:
 
 class Mem0:
     method = "mem0"
-    version = "1"
+    version = "2"  # 2: memories are dated by the exchange, not by the day of the build
 
     def key(self, point: ReplayPoint, history: History) -> str:
-        return _h([MEM0_VERSION, EMBED_MODEL, SYSTEM, exchanges(history)])
+        return _h([MEM0_VERSION, EMBED_MODEL, SYSTEM,
+                   [[mid, when.isoformat(), msgs] for mid, when, msgs in exchanges(history)]])
 
     def build(self, point: ReplayPoint, history: History, out: Path) -> dict:
         if any(t.timestamp >= point.turn_time for t in history.turns):
@@ -108,19 +154,20 @@ class Mem0:
         ex = exchanges(history)
         t = CachedTransport("mem0", system=SYSTEM)
         safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in point.user_id)
-        d = LEARN / f"{safe}_{_h([MEM0_VERSION, EMBED_MODEL, SYSTEM])[:12]}"
+        d = LEARN / f"{safe}_{_h([MEM0_VERSION, EMBED_MODEL, SYSTEM, self.version])[:12]}"
         prog = d / "progress.json"
         done = json.loads(prog.read_text())["done"] if prog.exists() else []
-        want = [[mid, _h(msgs)] for mid, msgs in ex]
+        want = [[mid, _h([when.isoformat(), msgs])] for mid, when, msgs in ex]
         if done != want[:len(done)]:
             shutil.rmtree(d, ignore_errors=True)
             done = []
         (d / "live").mkdir(parents=True, exist_ok=True)
         m = _memory(d / "live", t, "learning")
         errors = 0
-        for (mid, msgs), w in list(zip(ex, want, strict=True))[len(done):]:
+        for (mid, when, msgs), w in list(zip(ex, want, strict=True))[len(done):]:
             try:
-                m.add(msgs, user_id=point.user_id, metadata={"turn": mid})
+                with dated_add(when):
+                    m.add(msgs, user_id=point.user_id, metadata={"turn": mid, "created_at": when.isoformat()})
             except Exception:  # noqa: BLE001 - an extraction the LLM failed is skipped, as Mem0 callers do
                 errors += 1
             done.append(w)
