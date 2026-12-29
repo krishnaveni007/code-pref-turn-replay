@@ -77,37 +77,56 @@ def test_liveasset_and_mem0_inputs_hold_only_earlier_material(pilot):
                 assert m not in flat_tr and m not in flat_ex
 
 
-def test_pskills_prompt_holds_only_earlier_messages_and_rules_need_two_sessions(pilot, tmp_path, monkeypatch):
+def test_pskills_prompt_holds_only_earlier_messages_and_skill_is_the_refiners(pilot, tmp_path, monkeypatch):
+    if not pskills.PROMPT.exists():
+        pytest.skip("paper prompt missing: run scripts/fetch_pskills_prompt.py")
     monkeypatch.setattr(base, "CACHE", tmp_path)
     seen: list[str] = []
+    reply = ("---\nname: other-name\ndescription: other\n---\n\n# Prefs\n\n## Scope\n\n- adapts behavior only\n\n"
+             "## Communication\n\n- Be brief.\n\n## Work Style\n\n- Delegate to Opus agents.\n\n"
+             "## Representative examples\n\n- \"ok go ahead\"\n")
 
-    def fake(prompt, system=""):
+    def fake(prompt, **_):
         seen.append(prompt)
-        ids = re.findall(r"^\[(m\d+)\]", prompt, re.M)
-        return {"scope": "s", "rules": [
-            {"section": "communication", "rule": "two sessions", "evidence": [ids[0], ids[-1]]},
-            {"section": "communication", "rule": "one message", "evidence": [ids[0]]},
-            {"section": "work_style", "rule": "invented id", "evidence": ["m999999", "m999998"]},
-            {"section": "nope", "rule": "bad section", "evidence": [ids[0], ids[-1]]}]}, Usage()
+        return ("Sorry, no." if len(seen) == 1 else f"```markdown\n{reply}```"), Usage(cost_usd=1.0)
 
-    monkeypatch.setattr(pskills, "call_json", fake)
+    monkeypatch.setattr(pskills, "call_text", fake)
     for p, h in pilot[-2:]:
         d, meta = base.build_cached(pskills.PSkills(), p, h)
         prompt = seen[-1]
         assert len(prompt) <= pskills.CHAR_BUDGET
-        later = [t for t in h.turns if t.timestamp >= p.turn_time]
-        assert not later
+        assert not [t for t in h.turns if t.timestamp >= p.turn_time]
         for m in (p.user_message, p.next_user_message):  # the point's own message and the one after it
             m = " ".join((m or "").split())[:80]
             if len(m) >= 40:
                 assert m not in " ".join(prompt.split())
+        # the paper's prompt, unchanged around the three filled-in parts
+        for part in re.split(r"\{\w+\}", pskills.template()):
+            assert part in prompt
+        assert "{bootstrap_skill}" not in prompt and "{session_block}" not in prompt
         skill = (d / "skills" / pskills.SKILL_NAME / "SKILL.md").read_text()
-        assert "two sessions" in skill
-        assert "one message" not in skill and "invented id" not in skill and "bad section" not in skill
-        assert meta["n_rules"] == 1 and meta["n_dropped_rules"] == 3
-        detail = json.loads((d / "build_detail.json").read_text())
-        ts = {t.session_id for t in h.turns}
-        assert all(tid.split("#")[0] in ts for tid in detail["message_ids"].values())
+        assert skill.startswith(pskills.front_matter()) and "other-name" not in skill
+        assert "- Be brief." in skill and '- "ok go ahead"' in skill
+        assert "Opus" not in skill and "## Work Style" not in skill  # model lines go, and the section left empty
+        assert meta["n_rules"] == 1 and meta["n_dropped_rules"] == 1
+    assert len(seen) == 3  # the first reply was not a SKILL.md: asked again
+
+
+def test_pskills_example_pool_skips_text_the_developer_did_not_type():
+    from tre.builders.ours_label import Message
+
+    machine = ["This session is being continued from a previous conversation that ran out of context.",
+               "/review Verify the latest fix. Blocking issues only.", "## Verification After changes: run the tests",
+               "Then ## Verification: read the transcript", "You are a code reviewer. Review the changes.",
+               "In /Users/someone/code/app, inspect the store. Do not edit files.",
+               "<command-name>x</command-name> yes",
+               "Continue task #12: the gate was running, commit the result", "yes, see ```make test``` please"]
+    typed = ["no, revert that and only fix the color", "ok go ahead and commit it",
+             "in the app, use a simpler approach"]
+    msgs = [Message(f"s{i}#1", f"s{i}", f"2026-01-{i + 1:02d}", t, "") for i, t in enumerate(machine + typed)]
+    msgs.append(Message("s99#1", "s99", "2026-02-01", typed[0].upper(), ""))  # same text again
+    pool = pskills.example_pool(msgs, pskills._rules())
+    assert sorted(m.text.lower() for m in pool) == sorted(typed)
 
 
 def _mem0_build(monkeypatch, root, today: str, barrier=None) -> dict:

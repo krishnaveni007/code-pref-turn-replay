@@ -3,7 +3,7 @@ patterns). Deterministic keyword rules over the developer's earlier messages, fi
 communication, work style, follow-up/correction handling, and (only when stated explicitly) validation and commits.
 
 A candidate rule is emitted when its pattern matches at least MIN_HITS messages; the matching message ids are attached
-as evidence. The refiner (prompts/pskills_refine_v1.md) keeps, revises or drops each candidate.
+as evidence. The refiner (tre.builders.pskills) keeps, revises or drops each candidate.
 """
 
 from __future__ import annotations
