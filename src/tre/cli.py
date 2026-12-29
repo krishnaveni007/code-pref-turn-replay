@@ -8,21 +8,28 @@
   replay report [--shard ...] [--out reports/eval]   mean ± 95% CI per condition, paired vs none, breakdowns, costs
   replay ledger update | view [--csv F] | merge A.sqlite B.sqlite --out M.sqlite
   replay report --ledger ledger/merged.sqlite                    combined report after `ledger merge`
+  replay ping   --model M                one small Claude Code tool-use turn on the host: checks key and route
   replay smoke                           2 points x none, 1 attempt (checks a fresh setup end to end)
 
 Every run: tasks are built if missing; memory is built per user in time order (incremental learners); the
 test-time step (TellOnce pick, Mem0 search) runs; each (point, attempt) is one Harbor job under jobs/eval/
 named <condition>__<task slug>__a<k>; the judge scores it on the host; the ledger is updated. `cc_native` points
 without a memory store get blank (na) ledger cells. Runner name: TRE_RUNNER (default $USER).
+
+--model M (run, resume, judge, status, report, ledger, smoke; default sonnet-5.5) picks the actor model in Claude Code
+(tre.actors). Other models use their own jobs dir and ledger: jobs/eval_<M>/, ledger/ledger.<M>.sqlite. Memory is
+shared by all models. --points-file F restricts to the point_ids in F (one per line).
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -31,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from tre import config, ledger, limit
+from tre import actors, config, ledger, limit
 from tre.data import history_before, load_points, load_statements, load_turns, select
 from tre.data.shard import shard as shard_points
 from tre.judge.run import judge_trial
@@ -39,6 +46,8 @@ from tre.tasks import make_task, slug
 
 # TRE_JOBS_ROOT: a separate jobs dir (e.g. jobs/eval_rerun) so a re-run never renames or overwrites finished trials
 JOBS = Path(os.environ["TRE_JOBS_ROOT"]) if os.environ.get("TRE_JOBS_ROOT") else config.REPO / "jobs" / "eval"
+ACTOR = actors.ACTORS[actors.DEFAULT]  # set by --model, with JOBS and LEDGER (use_actor)
+LEDGER = ledger.LEDGER
 CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "ours_conf_inject", "pskills_skill",
               "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "inline_plus", "oracle_prose", "oracle_codebook", "oracle_note", "oracle_relabel", "oracle_relabel_note", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement", "liveasset", "mem0")
 MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0")  # `--condition all` (liveasset dropped 2026-12-28)
@@ -47,12 +56,24 @@ PILOT_USER = "dspurkayastha"
 
 def _builders():
     from tre.builders.cc_native import CCNative
+    from tre.builders.inline_plus import InlinePlus
     from tre.builders.liveasset import LiveAsset
     from tre.builders.mem0 import Mem0
-    from tre.builders.inline_plus import InlinePlus
-    from tre.builders.memory_wrap import OursConfInline, PSkillsMem, TellOnceMem
     from tre.builders.mem0 import prepare_trial as mem0_trial
-    from tre.builders.oracle import OracleCodebook, OracleNote, OracleProse, OracleRelabel, OracleRelabelNote, OracleRetrieval, OracleRetrievalExact, OracleRetrievalExactGen, OracleRetrievalGen, AblateNote, AblateStatement
+    from tre.builders.memory_wrap import OursConfInline, PSkillsMem, TellOnceMem
+    from tre.builders.oracle import (
+        AblateNote,
+        AblateStatement,
+        OracleCodebook,
+        OracleNote,
+        OracleProse,
+        OracleRelabel,
+        OracleRelabelNote,
+        OracleRetrieval,
+        OracleRetrievalExact,
+        OracleRetrievalExactGen,
+        OracleRetrievalGen,
+    )
     from tre.builders.ours import Ours
     from tre.builders.ours_conf import OursConf
     from tre.builders.ours_conf_inject import OursConfInject
@@ -68,8 +89,19 @@ def _builders():
             {"tellonce_select": tellonce_trial, "mem0": mem0_trial, "ours_conf_inject": inject_trial})
 
 
+def use_actor(key: str) -> None:
+    global ACTOR, JOBS, LEDGER
+    ACTOR = actors.ACTORS[key]
+    JOBS, LEDGER = actors.scoped(JOBS, key), actors.scoped(LEDGER, key)
+
+
 def points(a) -> list:
     pts = list(select(load_points()))
+    if getattr(a, "points_file", None):
+        want = list(dict.fromkeys(Path(a.points_file).read_text().split()))
+        if missing := set(want) - {p.point_id for p in pts}:
+            raise SystemExit(f"{a.points_file}: {len(missing)} ids are not in the eval set, e.g. {sorted(missing)[0]}")
+        pts = [p for p in pts if p.point_id in set(want)]
     if a.shard:
         k, n = (int(x) for x in a.shard.split("/"))
         pts = shard_points(pts, k, n)
@@ -148,21 +180,23 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
     task = ensure_task(p)
     job = f"{cond}__{slug(p)}__a{attempt}"
     extra = ["--ak", f"condition_dir={cond_dir}"] if cond_dir else []
-    env = {**os.environ, "TRE_JOBS_DIR": str(JOBS)}
+    env = {**os.environ, "TRE_JOBS_DIR": str(JOBS), "TRE_ACTOR_MODEL": ACTOR.harbor_model}
+    claude_account = ACTOR.route == "anthropic"  # the usage-limit pause is about that account only
     log = JOBS / "_logs" / f"{job}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     for _ in range(limit_retries := 12):  # a trial refused by the account's usage limit waits for the reset, reruns
-        limit.wait()
+        if claude_account:
+            limit.wait()
         if (JOBS / job).exists():  # a crashed earlier attempt with this index: keep it aside, out of the ledger
             (JOBS / job).rename(JOBS / f"_failed_{job}_{os.getpid()}_{int(time.time())}")
-            ledger.drop_job(job)
+            ledger.drop_job(job, LEDGER)
         with open(log, "w") as f:
             subprocess.run([str(config.REPO / "scripts" / "run_harbor.sh"), str(task), cond, *extra, "--job-name",
                             job], stdout=f, stderr=subprocess.STDOUT, env=env, check=False)
         msgs = [m for t in (JOBS / job).glob("*") if (t / "result.json").exists()
                 and json.loads((t / "result.json").read_text()).get("exception_info")
                 and (m := limit.trial_limit_message(t))]
-        if not msgs:
+        if not msgs or not claude_account:
             break
         limit.hit(msgs[0])
     else:
@@ -173,7 +207,7 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
         except Exception as ex:  # noqa: BLE001 - the ledger shows it as unjudged; `replay judge` retries
             print(json.dumps({"job": job, "judge_error": repr(ex)[:300]}), flush=True)
     try:
-        ledger.update([JOBS / job])
+        ledger.update([JOBS / job], path=LEDGER)
     except Exception as ex:  # noqa: BLE001 - the trial and its judgment are on disk; `replay ledger update` redoes it
         print(json.dumps({"job": job, "ledger_error": repr(ex)[:300]}), flush=True)
     return job
@@ -189,7 +223,7 @@ def cmd_run(a) -> None:
             if dirs[p.point_id] == "failed":
                 continue
             if dirs[p.point_id] == "na":
-                ledger.add_na(p.point_id, cond, "no memory store before the point", a.shard or "")
+                ledger.add_na(p.point_id, cond, "no memory store before the point", a.shard or "", LEDGER)
                 continue
             have = done_attempts(cond, p)
             nxt = [k for k in range(1, a.attempts + 1) if k not in have]
@@ -224,12 +258,12 @@ def cmd_judge(a) -> None:
     for root in roots:
         for t in sorted(x for x in root.glob("*") if (x / "result.json").exists()):
             print(json.dumps(judge_trial(t)), flush=True)
-        ledger.update([root])
+        ledger.update([root], path=LEDGER)
 
 
 def _frame(a) -> pd.DataFrame:
-    df = ledger.load(Path(a.ledger)) if getattr(a, "ledger", None) else ledger.load()
-    if a.shard:
+    df = ledger.load(Path(a.ledger)) if getattr(a, "ledger", None) else ledger.load(LEDGER)
+    if a.shard or a.points_file or a.points or a.subset:
         ids = {p.point_id for p in points(a)}
         df = df[df.point_id.isin(ids)]
     return df
@@ -237,11 +271,15 @@ def _frame(a) -> pd.DataFrame:
 
 def cmd_status(a) -> None:
     df = _frame(a).drop_duplicates("trial_id")
+    print(f"{ACTOR.label}: {a.ledger or LEDGER}")
     if not len(df):
         print("ledger empty")
         return
     t = df.pivot_table(index="condition", columns="status", values="trial_id", aggfunc="count", fill_value=0)
     t["points"] = df.groupby("condition").point_id.nunique()
+    judged = df[df.status.isin(["ok", "na"])].groupby("condition").point_id.nunique()
+    n = len(points(a))
+    t["done"] = [f"{judged.get(c, 0)}/{n}" for c in t.index]  # judged at least once; na = judge found it not scoreable
     print(t.to_string())
 
 
@@ -308,9 +346,9 @@ def report(df: pd.DataFrame) -> dict:
 
 def cmd_report(a) -> None:
     r = report(_frame(a))
-    out = Path(a.out)
+    out = Path(a.out) if ACTOR.key == actors.DEFAULT else Path(a.out) / ACTOR.key
     out.mkdir(parents=True, exist_ok=True)
-    (out / "report.json").write_text(json.dumps(r, indent=1))
+    (out / "report.json").write_text(json.dumps({"actor_model": ACTOR.harbor_model, **r}, indent=1))
     lines = ["| condition | points | adheres | 95% CI | vs none (paired) | pushback (lower is better) | "
              "pushback vs none (paired) | cost actor+aux+judge |", "|---|---|---|---|---|---|---|---|"]
     fmt = lambda vs: f"{vs['diff_mean']:+} {vs['ci95']} (n={vs['n_points']})" if vs else ""  # noqa: E731
@@ -328,7 +366,7 @@ def cmd_report(a) -> None:
 
 def cmd_ledger(a) -> None:
     if a.action == "update":
-        print(ledger.update([JOBS], a.shard or ""), "rows")
+        print(ledger.update([JOBS], a.shard or "", LEDGER), "rows")
     elif a.action == "view":
         pts = load_points()
         labels = pd.DataFrame([{"point_id": p.point_id, "user_id": p.user_id, "agent": p.agent, "trigger": p.trigger,
@@ -336,18 +374,60 @@ def cmd_ledger(a) -> None:
                                 "phase": p.labels.items[0].phase if p.labels.items else "",
                                 "dimension": p.labels.items[0].dimension if p.labels.items else "",
                                 "side": p.labels.items[0].side if p.labels.items else ""} for p in pts])
-        w = ledger.view(ledger.load(), labels)
+        w = ledger.view(ledger.load(LEDGER), labels)
         if a.csv:
             w.to_csv(a.csv, index=False)
         print(w.to_string(max_rows=40, max_cols=12))
     elif a.action == "merge":
-        print(json.dumps(ledger.merge([Path(x) for x in a.inputs], Path(a.out)), indent=1))
+        print(json.dumps(ledger.merge([Path(x) for x in a.inputs],
+                                      actors.scoped(Path(a.out), ACTOR.key)), indent=1))
+
+
+def cmd_ping(a) -> None:
+    """One Claude Code turn on the host with the actor's model and auth: a Bash call and a reply. No Docker, no
+    participant text. Exits 1 if the model is unreachable or did not use the tool."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
+    model, usage = ACTOR.harbor_model.split("/", 1)[1], None
+    with tempfile.TemporaryDirectory(prefix="tre_ping_") as d, contextlib.ExitStack() as stack:
+        if ACTOR.route == "anthropic":
+            if not (tok := config.secret("CLAUDE_CODE_OAUTH_TOKEN")):
+                raise SystemExit("CLAUDE_CODE_OAUTH_TOKEN not set (env or .env)")
+            env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
+        else:
+            from tre.harbor_agent import _proxy_usage
+            from tre.proxy.server import provider, serve
+            log = Path(d) / "usage.jsonl"
+            url, tok = stack.enter_context(serve(provider(ACTOR), ACTOR.price, log))
+            env |= {"ANTHROPIC_BASE_URL": url, "ANTHROPIC_AUTH_TOKEN": tok, "ANTHROPIC_API_KEY": "",
+                    "ANTHROPIC_DEFAULT_HAIKU_MODEL": model, "CLAUDE_CODE_SUBAGENT_MODEL": model}
+        (Path(d) / "work").mkdir()
+        (Path(d) / "work" / "code.txt").write_text("heron-4417\n")
+        env |= {"CLAUDE_CONFIG_DIR": f"{d}/cfg", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"}
+        r = subprocess.run([os.environ.get("TRE_CLAUDE_BIN", "claude"), "-p", "--model", model, "--tools", "Bash",
+                            "--allowedTools", "Bash(cat code.txt)", "--strict-mcp-config", "--no-session-persistence",
+                            "--output-format", "json"],
+                           input="Run `cat code.txt` with the Bash tool, then reply with the file's contents only.",
+                           capture_output=True, text=True, cwd=f"{d}/work", env=env, timeout=300)
+        try:
+            res = json.loads(r.stdout)
+        except json.JSONDecodeError:
+            res = {}
+        ok = r.returncode == 0 and not res.get("is_error") and "heron-4417" in str(res.get("result"))
+        if ACTOR.route != "anthropic":
+            usage = _proxy_usage(log)
+        cost = usage["cost_usd"] if usage else res.get("total_cost_usd")
+    print(json.dumps({"model": ACTOR.harbor_model, "ok": ok, "reply": str(res.get("result") or r.stderr)[:500],
+                      "turns": res.get("num_turns"), "cost_usd": cost,
+                      "context_window": [u.get("contextWindow") for u in (res.get("modelUsage") or {}).values()]}))
+    if not ok:
+        raise SystemExit(1)
 
 
 def cmd_smoke(a) -> None:
     pts = [p for p in select(load_points()) if p.agent == "Claude Code"]
     pts = sorted(pts, key=lambda p: len(p.replay_message or ""))[:2]
     a.points, a.condition, a.attempts, a.shard, a.subset = [p.point_id for p in pts], ["none"], 1, None, None
+    a.points_file = a.ledger = None
     a.build_workers = 1
     cmd_run(a)
     cmd_status(a)
@@ -357,6 +437,10 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="replay", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
 
+    def model(p):
+        p.add_argument("--model", choices=list(actors.ACTORS), default=actors.DEFAULT,
+                       help="actor model in Claude Code (default %(default)s)")
+
     def sel(p, cond=True):
         if cond:
             p.add_argument("--condition", action="append", required=True, choices=(*CONDITIONS, "all"),
@@ -364,10 +448,12 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("--shard", help="k/n, e.g. 0/2")
         p.add_argument("--subset", choices=["pilot"])
         p.add_argument("--points", nargs="*", default=[])
+        p.add_argument("--points-file", help="file of point_ids, one per line")
 
     for name in ("run", "resume"):
         p = sp.add_parser(name)
         sel(p)
+        model(p)
         p.add_argument("--attempts", type=int, default=1)
         p.add_argument("--concurrency", type=int, default=2)
         p.add_argument("--order", help="file of point_ids, one per line: trials run in this order (default: user, time)")
@@ -376,27 +462,34 @@ def main(argv: list[str] | None = None) -> None:
     sel(p)
     p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
     p = sp.add_parser("judge")
+    model(p)
     p.add_argument("jobs", nargs="*")
     p = sp.add_parser("status")
     sel(p, cond=False)
+    model(p)
     p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/merged.sqlite)")
     p = sp.add_parser("report")
     sel(p, cond=False)
+    model(p)
     p.add_argument("--ledger", help="ledger SQLite to read (default ledger/ledger.sqlite; e.g. ledger/merged.sqlite)")
     p.add_argument("--out", default=str(config.REPORTS / "eval"))
     p = sp.add_parser("ledger")
+    model(p)
     p.add_argument("action", choices=["update", "view", "merge"])
     p.add_argument("inputs", nargs="*")
     p.add_argument("--out", default=str(config.REPO / "ledger" / "merged.sqlite"))
     p.add_argument("--csv")
     p.add_argument("--shard")
+    model(sp.add_parser("ping"))
     p = sp.add_parser("smoke")
+    model(p)
     p.add_argument("--concurrency", type=int, default=2)
     a = ap.parse_args(argv)
+    use_actor(getattr(a, "model", actors.DEFAULT))
     if getattr(a, "condition", None):
         a.condition = list(dict.fromkeys(c for x in a.condition for c in (MAIN if x == "all" else (x,))))
     {"run": cmd_run, "resume": cmd_run, "build": cmd_build, "judge": cmd_judge, "status": cmd_status,
-     "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke}[a.cmd](a)
+     "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke, "ping": cmd_ping}[a.cmd](a)
 
 
 if __name__ == "__main__":

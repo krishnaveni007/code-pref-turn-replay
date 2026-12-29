@@ -10,8 +10,7 @@ REPORTS = REPO / "reports"
 CACHE = REPO / "cache"  # gitignored: participant text
 
 
-def _dotenv() -> dict[str, str]:
-    f = REPO / ".env"
+def _dotenv(f: Path = REPO / ".env") -> dict[str, str]:
     out: dict[str, str] = {}
     if f.exists():
         for line in f.read_text().splitlines():
@@ -43,6 +42,19 @@ def memory_stores_dir() -> Path:
 
 def dotenv(key: str) -> str | None:
     return os.environ.get(key) or _dotenv().get(key)
+
+
+def secret(key: str) -> str | None:
+    """env, else repo .env, else the file TRE_TOKEN_ENV_FILE names (same order as scripts/run_harbor.sh)."""
+    if v := dotenv(key):
+        return v
+    f = dotenv("TRE_TOKEN_ENV_FILE")
+    return _dotenv(Path(f).expanduser()).get(key) if f else None
+
+
+def provider_secret(key: str) -> str | None:
+    """Like secret(), but the repo's .env wins over the environment: shells often hold an old provider key."""
+    return _dotenv().get(key) or secret(key)
 
 
 HISTORY_TURNS = CACHE / "history_turns.parquet"  # built by scripts/extract_history_turns.py

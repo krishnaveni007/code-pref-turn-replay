@@ -19,12 +19,14 @@ import json
 import os
 import re
 import shlex
+import shutil
 from pathlib import Path
 
 from harbor.agents.installed.claude_code import ClaudeCode, ClaudeCodeOptions
 from harbor.environments.base import BaseEnvironment
 from harbor.models.agent.context import AgentContext
 
+from tre import actors
 from tre.conditions import Artifacts, log_hook_settings, merge_settings
 from tre.replay.broker import counters
 from tre.replay.environment import CLAUDE_FLAGS
@@ -49,6 +51,23 @@ class ReplayClaudeCode(ClaudeCode):
     @staticmethod
     def name() -> str:
         return "replay-claude-code"
+
+    def _resolve_auth_env(self) -> dict[str, str]:
+        """Proxied models: exactly the proxy's URL and token. Harbor also reads the repo's .env and would otherwise
+        put the real provider key found there into the container."""
+        actor = actors.by_harbor_model(self.model_name)
+        if actor is None or actor.route == "anthropic":
+            return super()._resolve_auth_env()
+        if not os.environ.get("TRE_PROXY_LOG"):
+            raise RuntimeError(f"{actor.label} needs the proxy: start it through scripts/run_harbor.sh")
+        env = {"ANTHROPIC_BASE_URL": os.environ["ANTHROPIC_BASE_URL"], "ANTHROPIC_API_KEY": "",
+               "ANTHROPIC_AUTH_TOKEN": os.environ["ANTHROPIC_AUTH_TOKEN"], "CLAUDE_CODE_OAUTH_TOKEN": ""}
+        injected = set(self.model_connection.env.values()) - {*env.values(), None}
+        if injected:
+            raise RuntimeError("Harbor would pass another credential or endpoint into the container")
+        if actor.max_input:
+            env["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] = str(actor.max_input)
+        return env
 
     def build_cli_flags(self) -> str:
         base = super().build_cli_flags()
@@ -80,6 +99,8 @@ class ReplayClaudeCode(ClaudeCode):
             await super().run(instruction, environment, context)
         finally:
             self._load = False
+            if log := os.environ.get("TRE_PROXY_LOG"):
+                shutil.copy(log, self.logs_dir / "proxy_usage.jsonl")
             r = REPLAY_LOGS
             await self.exec_as_agent(environment, command=(
                 f"cd /app && git status --porcelain=v1 -uall > {r}/git_status.txt 2>&1; "
@@ -130,6 +151,9 @@ class ReplayClaudeCode(ClaudeCode):
         super().populate_context_post_run(context)
         if not context.cost_usd:  # Harbor cannot price claude-sonnet-5-5[1m]: use Claude Code's own total
             context.cost_usd = _stream_cost(self.logs_dir / "claude-code.txt")
+        usage = _proxy_usage(self.logs_dir / "proxy_usage.jsonl")
+        if usage:  # Claude Code prices models it does not know at a default rate; the proxy logged every request
+            context.cost_usd = usage["cost_usd"]
         logs = self.logs_dir / "replay"
         meta = self.artifacts.meta()
         context.metadata = {
@@ -146,7 +170,19 @@ class ReplayClaudeCode(ClaudeCode):
             "aux_tokens": {"input": meta.get("aux_input_tokens", 0), "output": meta.get("aux_output_tokens", 0),
                            "cost_usd": meta.get("aux_cost_usd", 0.0), "model": meta.get("aux_model")},
             "test_time_aux": _test_time_aux(meta, self.logs_dir),
+            **({"proxy_usage": usage} if usage else {}),
         }
+
+
+def _proxy_usage(p: Path) -> dict | None:
+    """Totals of the translation proxy's request log (tre.proxy): this turn's upstream calls, subagents included."""
+    if not p.exists():
+        return None
+    rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
+    ok = [r for r in rows if r["status"] == 200]
+    tot = {k: sum(r[k] for r in ok) for k in ("input", "cache_read", "cache_write", "output", "reasoning")}
+    return {**tot, "requests": len(ok), "failed_requests": len(rows) - len(ok),
+            "cost_usd": round(sum(r["cost_usd"] for r in ok), 6)}
 
 
 def _test_time_aux(meta: dict, logs: Path) -> dict:

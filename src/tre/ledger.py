@@ -158,6 +158,9 @@ def view(df: pd.DataFrame, labels: pd.DataFrame | None = None) -> pd.DataFrame:
 
 def merge(paths: list[Path], out: Path) -> dict:
     df = pd.concat([load(p) for p in paths], ignore_index=True)
+    models = sorted(df.actor_model.dropna().unique())
+    if len(models) > 1:  # (point, condition, attempt) does not name the model: keep one ledger per actor model
+        raise SystemExit(f"ledgers of different actor models cannot be merged: {models}")
     trials = df[df.status != "na"].drop_duplicates("trial_id")
     dup = trials.groupby(["point_id", "condition", "attempt"]).trial_id.nunique()
     out.unlink(missing_ok=True)

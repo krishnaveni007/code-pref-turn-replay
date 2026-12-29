@@ -78,6 +78,35 @@ Each runner keeps its own `ledger/ledger.sqlite`; at the end, merge the two and 
 uv run replay report --ledger ledger/merged.sqlite
 ```
 
+### Other actor models
+
+`--model` switches the model inside Claude Code; everything else (memory, judge, sandbox, Claude Code 2.1.273) is unchanged.
+
+| `--model` | model | key in `.env` | jobs / ledger |
+|---|---|---|---|
+| `sonnet-5.5` (default) | Sonnet 5.5 | `CLAUDE_CODE_OAUTH_TOKEN` | `jobs/eval/`, `ledger/ledger.sqlite` |
+| `gpt-6.2-sol` | GPT-6.2 Sol (OpenAI API) | `OPENAI_API_KEY` | `jobs/eval_gpt-6.2-sol/`, `ledger/ledger.gpt-6.2-sol.sqlite` |
+| `gemini-4-hydrogen` | Gemini 4 Hydrogen (Gemini API or Vertex AI) | `GEMINI_API_KEY`, or the Vertex settings in `.env.example` | `jobs/eval_gemini-4-hydrogen/`, `ledger/ledger.gemini-4-hydrogen.sqlite` |
+
+```bash
+M=gemini-4-hydrogen; IDS=reports/eval/ids_85.txt          # the final 85 turns
+uv run replay ping --model $M                              # key, route and tool use, in one tiny call on the host
+uv run replay run --model $M --condition none --points-file $IDS --concurrency 2
+uv run replay status --model $M --points-file $IDS         # done = judged turns / 85
+uv run replay report --model $M --points-file $IDS         # reports/eval/<model>/report.{md,json}
+```
+
+- GPT and Gemini go through a proxy on your machine (`src/tre/proxy/`), started for each trial, that translates Claude
+  Code's API calls. The provider key stays on the host; the container gets a one-run token. Each trial's
+  `agent/proxy_usage.jsonl` lists every request's tokens and cost. Keys in `.env` win over keys in your shell.
+- The container reaches the proxy as `host.docker.internal`, which Docker Desktop provides. Plain Docker on Linux is not
+  set up for this (the proxy listens on loopback only).
+- `CLAUDE_CODE_OAUTH_TOKEN` is still needed: aux calls and the judge always run on Sonnet 5.5.
+- Memory is built once per condition and shared by all models, so build it before running several models on it.
+- Merge two runners' ledgers per model (`replay ledger merge --model M a.sqlite b.sqlite`); mixing models is refused.
+- To add a model, add one entry to `src/tre/actors.py`. Keep the `[1m]` suffix, or Claude Code assumes a 200k window and
+  compacts long restored sessions first.
+
 ## Cost (measured on the pilot)
 
 Per trial (actor Sonnet 5.5): `none` ~$1.1, `pskills_skill` ~$1.3, `tellonce_select` ~$1.2, `ours` ~$3.6,
