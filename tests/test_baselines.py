@@ -79,7 +79,7 @@ def test_liveasset_and_mem0_inputs_hold_only_earlier_material(pilot):
 
 def test_pskills_prompt_holds_only_earlier_messages_and_skill_is_the_refiners(pilot, tmp_path, monkeypatch):
     if not pskills.PROMPT.exists():
-        pytest.skip("paper prompt missing: run scripts/fetch_pskills_prompt.py")
+        pytest.skip("paper prompt not fetched yet: the first pskills_skill build fetches it")
     monkeypatch.setattr(base, "CACHE", tmp_path)
     seen: list[str] = []
     reply = ("---\nname: other-name\ndescription: other\n---\n\n# Prefs\n\n## Scope\n\n- adapts behavior only\n\n"
@@ -110,6 +110,15 @@ def test_pskills_prompt_holds_only_earlier_messages_and_skill_is_the_refiners(pi
         assert "Opus" not in skill and "## Work Style" not in skill  # model lines go, and the section left empty
         assert meta["n_rules"] == 1 and meta["n_dropped_rules"] == 1
     assert len(seen) == 3  # the first reply was not a SKILL.md: asked again
+
+
+def test_pskills_fetch_refuses_a_different_prompt(tmp_path, monkeypatch):
+    from tre.builders import pskills_prompt
+
+    monkeypatch.setattr(pskills_prompt, "extract", lambda pdf: "another prompt\n")
+    with pytest.raises(RuntimeError, match="expected"):
+        pskills_prompt.fetch(tmp_path / "p.md", b"")
+    assert not list(tmp_path.iterdir())
 
 
 def test_pskills_example_pool_skips_text_the_developer_did_not_type():

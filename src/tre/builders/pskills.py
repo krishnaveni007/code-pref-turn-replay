@@ -5,7 +5,7 @@ as a Claude Code skill the agent may or may not load (the paper puts the skill i
    over the developer's earlier messages, plus a few representative messages the developer typed (`example_pool`)
    -> a draft SKILL.md (scope, communication, work style, follow-up handling, validation, commits, examples).
 2. Refine: one aux-model call with the paper's published prompt, word for word (Figure 6; read from prompts/ when it
-   is there, else from the copy scripts/fetch_pskills_prompt.py extracts into cache/) over the draft and the messages
+   is there, else fetched from arXiv into cache/ on first use, see pskills_prompt.py) over the draft and the messages
    grouped by session -> the final SKILL.md. As in the paper, the two-session support rule and the sanitizing of
    examples are asked for in the prompt, not checked by code.
 3. Two edits by code: the front matter is reset to ours (same skill name and description for every point, so loading
@@ -31,13 +31,13 @@ from pathlib import Path
 
 from tre import config
 from tre.aux import AUX_MODEL, Usage, call_text, prompt_hash
-from tre.builders import ours_label
+from tre.builders import ours_label, pskills_prompt
 from tre.data.models import History, ReplayPoint
 
-_NAME = "pskills_refine_2608.10319v3.md"  # in prompts/, else the local copy made by scripts/fetch_pskills_prompt.py
+_NAME = "pskills_refine_2608.10319v3.md"  # in prompts/ if there, else fetched into cache/
 PROMPT = next((p for p in (config.REPO / "prompts" / _NAME, config.CACHE / "paper_prompts" / _NAME) if p.exists()),
               config.CACHE / "paper_prompts" / _NAME)
-PROMPT_HASH = "99bfa28cf031"
+PROMPT_HASH = pskills_prompt.SHA
 RULES_FILE = config.REPO / "prompts" / "pskills_bootstrap_rules.py"
 CHAR_BUDGET = 400_000  # whole refinement prompt, ~100k tokens
 PREV = 120
@@ -66,10 +66,9 @@ FRONT = re.compile(r"\A---\n.*?\n---\n", re.S)
 
 def template() -> str:
     if not PROMPT.exists():
-        raise FileNotFoundError(f"{PROMPT} missing: run `uv run --with pypdf==7.4.2 python "
-                                "scripts/fetch_pskills_prompt.py`")
+        pskills_prompt.fetch(PROMPT)
     if prompt_hash(PROMPT) != PROMPT_HASH:
-        raise RuntimeError(f"{PROMPT} differs from the text used so far ({PROMPT_HASH}): extract it again")
+        raise RuntimeError(f"{PROMPT} differs from the paper's prompt ({PROMPT_HASH}): delete it to fetch it again")
     return PROMPT.read_text()
 
 
