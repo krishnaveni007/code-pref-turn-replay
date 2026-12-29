@@ -33,6 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tre import config
+from tre.aux import method_model
 from tre.builders import ours_label
 from tre.builders.transport import CachedTransport
 from tre.data.models import History, ReplayPoint, Turn
@@ -41,7 +42,6 @@ VENDOR = config.REPO / "vendor"
 LIB = VENDOR / "tellonce" / "lib"
 TELLONCE_SHA = "f932631692ce779d6fd9c30417a996388f02f3bf"
 CONTRACTS = VENDOR / "TellOnce_exp" / "experiments" / "tellonce_common" / "tellonce_common" / "public_task_contracts.py"
-COMPILER_ID = "tre-claude-sonnet-5-5"
 NAMESPACE = "tre-turn-replay"
 MAX_RULES = 20
 PUBLIC_TASK_CHARS = 4000
@@ -53,6 +53,10 @@ d = json.load(open("/opt/condition/tellonce_context.json"))
 if d.get("text"):
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": d["text"]}}))
 """
+
+
+def compiler_id() -> str:
+    return f"tre-{method_model()}"
 
 
 def _lib():
@@ -121,7 +125,7 @@ class Learner:
         self.tm, self.pub, self.rt, self.judge, self.ta = _lib()
         self.redact = sys.modules["redaction"].redact
         self.t = CachedTransport("tellonce")
-        cfg = hashlib.sha256(f"{TELLONCE_SHA}|{COMPILER_ID}|{self.t.model}|2".encode()).hexdigest()[:12]
+        cfg = hashlib.sha256(f"{TELLONCE_SHA}|{compiler_id()}|{self.t.model}|2".encode()).hexdigest()[:12]
         safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in user)
         self.dir = LEARN / f"{safe}_{cfg}"
         self.root = self.dir / "live"
@@ -135,7 +139,7 @@ class Learner:
     def _reset(self) -> None:
         shutil.rmtree(self.dir, ignore_errors=True)
         self.tx.mkdir(parents=True)
-        self.cls.create(self.root.resolve(), namespace=NAMESPACE, compiler_id=COMPILER_ID, invoke=_Invoke(self.t))
+        self.cls.create(self.root.resolve(), namespace=NAMESPACE, compiler_id=compiler_id(), invoke=_Invoke(self.t))
         self.progress_f.write_text(json.dumps({"done": []}))
 
     def _prewarm(self, msgs, workers: int = 6) -> float:
@@ -163,7 +167,7 @@ class Learner:
             done = []
         new = [m for m in msgs if m.turn_id not in set(done)]
         prewarm_cost = self._prewarm(new) if new else 0.0
-        mem = self.cls(self.root.resolve(), namespace=NAMESPACE, compiler_id=COMPILER_ID, invoke=_Invoke(self.t))
+        mem = self.cls(self.root.resolve(), namespace=NAMESPACE, compiler_id=compiler_id(), invoke=_Invoke(self.t))
         wanted = {m.turn_id: m for m in new}
         openers = _session_openers(history.turns)
         last_session = None
@@ -214,7 +218,7 @@ class Learner:
     def freeze_copy(self, dest: Path):
         """Freeze a copy of the live library (the live one keeps learning)."""
         shutil.copytree(self.root, dest)
-        mem = self.cls(dest.resolve(), namespace=NAMESPACE, compiler_id=COMPILER_ID, invoke=_Invoke(self.t))
+        mem = self.cls(dest.resolve(), namespace=NAMESPACE, compiler_id=compiler_id(), invoke=_Invoke(self.t))
         return mem.finish_training()
 
 
@@ -224,7 +228,7 @@ class TellOnce:
 
     def key(self, point: ReplayPoint, history: History) -> str:
         msgs = ours_label.messages(history.turns)
-        h = hashlib.sha256(f"{TELLONCE_SHA}|{COMPILER_ID}|{NAMESPACE}\n".encode())
+        h = hashlib.sha256(f"{TELLONCE_SHA}|{compiler_id()}|{NAMESPACE}\n".encode())
         for t in sorted(history.turns, key=lambda t: (t.timestamp, t.turn_number)):
             h.update(f"{ours_label.turn_id(t)}|{t.role}|{hashlib.sha1(t.text.encode()).hexdigest()}\n".encode())
         h.update(f"{len(msgs)}".encode())
@@ -235,9 +239,14 @@ class TellOnce:
         if late:
             raise AssertionError(f"{point.run_key}: turns at/after the cutoff reached the builder")
         lr = Learner(point.user_id)
-        adv = lr.advance(history)
         lib = out / "library"
-        pub = lr.freeze_copy(lib)
+        try:
+            adv = lr.advance(history)
+            pub = lr.freeze_copy(lib)
+        finally:
+            if lr.t.unavailable:  # TellOnce records failed calls as outcomes: start over (finished calls are cached)
+                shutil.rmtree(lr.dir, ignore_errors=True)
+                lr.t.check()
         rules = pub.active_snapshot.rules
         audit = json.loads((lib / "freeze-audit.json").read_text())
         (out / "frozen.json").write_text(pub.to_json())
@@ -271,6 +280,7 @@ def prepare_trial(point: ReplayPoint, history: History, cond: Path) -> Path:
     tmem = rt.TaskMemory(pub, expected_namespace=NAMESPACE, task_id=point.session_id, public_task=opener,
                          invoke=_Invoke(t, "test"), training=False, execution_enabled=False)
     res = tmem.user_boundary(msg, session_id=point.session_id, event_id=point.point_id[-400:]).result
+    t.check()
     by_id = {r.atomic_id: r for r in pub.active_snapshot.rules}
     kept = list(res.selected_ids)[:MAX_RULES]
     render = sys.modules["rule_selection"].render_rule

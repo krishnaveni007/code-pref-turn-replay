@@ -2,9 +2,10 @@
 model (Gate 4 decision: Sonnet relabels turns; the pool's Gemini labels are not used).
 
 Unit = one user message (a SWE-chat user turn). Each message is labelled once and cached in
-cache/ours_labels/<user>.jsonl keyed by (turn id, prompt hash, model); every cutoff reuses the cache. Messages are
-sent in batches with the end of the agent's previous reply. Labels are validated against the codebook (renames
-applied); a statement whose evidence is not verbatim in its message is dropped (counted).
+cache/ours_labels/<user>.jsonl (other models than Sonnet: ours_labels/<model>/<user>.jsonl), keyed by (turn id, prompt
+hash, model); every cutoff reuses the cache. Messages are sent in batches with the end of the agent's previous reply.
+Labels are validated against the codebook (renames applied); a statement whose evidence is not verbatim in its message
+is dropped (counted).
 """
 
 from __future__ import annotations
@@ -15,9 +16,10 @@ import threading
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from pathlib import Path
 
 from tre import config
-from tre.aux import AUX_MODEL, Usage, UsageLimit, call_json, prompt_hash
+from tre.aux import AUX_MODEL, Usage, UsageLimit, call_json, method_model, prompt_hash
 from tre.data.codebook import load_codebook
 from tre.data.models import Turn
 
@@ -73,11 +75,16 @@ def codebook_text() -> str:
 
 
 def _key() -> str:
-    return f"{prompt_hash(PROMPT)}|{AUX_MODEL}"
+    return f"{prompt_hash(PROMPT)}|{method_model()}"
+
+
+def cache_file(user: str) -> Path:
+    """One file per model, so runs of two models never append to the same file."""
+    return (CACHE if method_model() == AUX_MODEL else CACHE / method_model()) / f"{user}.jsonl"
 
 
 def load_cache(user: str) -> dict[str, dict]:
-    f = CACHE / f"{user}.jsonl"
+    f = cache_file(user)
     if not f.exists():
         return {}
     rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
@@ -88,7 +95,7 @@ def _label_batch(batch: list[Message], cb: str) -> tuple[list[dict], Usage]:
     msgs = "\n\n".join(f"[{i + 1}] (agent's previous reply ended: \"{m.prev_reply.strip()}\")\n"
                        f"DEVELOPER: {clip(m.text)}" for i, m in enumerate(batch))
     prompt = PROMPT.read_text().replace("{{codebook}}", cb).replace("{{messages}}", msgs)
-    obj, usage = call_json(prompt)
+    obj, usage = call_json(prompt, model=method_model())
     book = load_codebook()
     rows = {m.turn_id: {"turn_id": m.turn_id, "session_id": m.session_id, "timestamp": m.timestamp, "key": _key(),
                         "statements": [], "dropped": []} for m in batch}
@@ -121,7 +128,7 @@ def label(user: str, msgs: Sequence[Message], workers: int = 4) -> tuple[dict[st
     if todo:
         cb = codebook_text()
         batches = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
-        CACHE.mkdir(parents=True, exist_ok=True)
+        cache_file(user).parent.mkdir(parents=True, exist_ok=True)
 
         def run(b):
             for attempt in range(3):
@@ -137,7 +144,7 @@ def label(user: str, msgs: Sequence[Message], workers: int = 4) -> tuple[dict[st
         with ThreadPoolExecutor(workers) as ex:
             for rows, u in ex.map(run, batches):
                 total.add(u)
-                with _lock, open(CACHE / f"{user}.jsonl", "a") as fh:
+                with _lock, open(cache_file(user), "a") as fh:
                     for r in rows:
                         fh.write(json.dumps(r, ensure_ascii=False) + "\n")
         cache = load_cache(user)

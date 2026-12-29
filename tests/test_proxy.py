@@ -145,3 +145,29 @@ def test_wrapped_command_sees_no_provider_settings(monkeypatch, tmp_path):
     assert server.main(["gemini-4-hydrogen", "--", sys.executable, "-c", code]) == 0
     env = json.loads(out.read_text())
     assert "real" not in env.values() and all(env[k] == "" for k in server.BLANK_VARS)
+
+
+def test_upstream_connections_probe_for_a_dropped_network(rig, monkeypatch):
+    made = []
+    real = server.httpx.HTTPTransport
+    monkeypatch.setattr(server.httpx, "HTTPTransport", lambda **k: made.append(k) or real(**k))
+    server.Proxy(None, None, None)
+    opts = {(a, b): v for a, b, v in made[0]["socket_options"]}
+    assert opts[server.socket.SOL_SOCKET, server.socket.SO_KEEPALIVE] == 1
+    post, *_ = rig
+    assert post(HISTORY).status_code == 200  # the options are valid on this platform
+
+
+def test_dropped_connection_is_retried(rig, monkeypatch):
+    post, seen, _, rows = rig
+    monkeypatch.setattr(server.time, "sleep", lambda s: None)
+    real, n = server.Proxy._once, []
+
+    def once(self, payload):
+        n.append(1)
+        if len(n) == 1:
+            raise httpx.ReadError("[Errno 60] Operation timed out")
+        return real(self, payload)
+
+    monkeypatch.setattr(server.Proxy, "_once", once)
+    assert post(HISTORY).status_code == 200 and [r["status"] for r in rows()] == [502, 200]

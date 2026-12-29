@@ -80,7 +80,9 @@ uv run replay report --ledger ledger/merged.sqlite
 
 ### Other actor models
 
-`--model` switches the model inside Claude Code; everything else (memory, judge, sandbox, Claude Code 2.1.273) is unchanged.
+`--model` switches the model inside Claude Code. The same model also writes the memory and makes the test-time picks
+(TellOnce), so each model is evaluated on its own memory. The judge (Sonnet 5.5), sandbox and Claude Code version
+(2.1.273) are unchanged.
 
 | `--model` | model | key in `.env` | jobs / ledger |
 |---|---|---|---|
@@ -101,8 +103,14 @@ uv run replay report --model $M --points-file $IDS         # reports/eval/<model
   `agent/proxy_usage.jsonl` lists every request's tokens and cost. Keys in `.env` win over keys in your shell.
 - The container reaches the proxy as `host.docker.internal`, which Docker Desktop provides. Plain Docker on Linux is not
   set up for this (the proxy listens on loopback only).
-- `CLAUDE_CODE_OAUTH_TOKEN` is still needed: aux calls and the judge always run on Sonnet 5.5.
-- Memory is built once per condition and shared by all models, so build it before running several models on it.
+- `CLAUDE_CODE_OAUTH_TOKEN` and a logged-in `claude` CLI are still needed: the judge always runs on Sonnet 5.5.
+- `run` builds missing memory first; `replay build --model $M --condition C --points-file $IDS --build-workers 4` does only
+  that. Memory is cached per model under `cache/` (Sonnet's existing memory stays valid), and a run stops if a memory was
+  written by another model. `meta.json` names the writer (`aux_model`). `cc_native` is the user's recorded memory, the
+  same for every model. `liveasset` runs on Sonnet only.
+- If two people run the same (model, condition), build its memory once and copy `cache/memory/` and `cache/trial/`:
+  separate builds differ. If the provider fails mid-build, that user's memory is discarded; run the command again
+  (finished calls are cached).
 - Merge two runners' ledgers per model (`replay ledger merge --model M a.sqlite b.sqlite`); mixing models is refused.
 - To add a model, add one entry to `src/tre/actors.py`. Keep the `[1m]` suffix, or Claude Code assumes a 200k window and
   compacts long restored sessions first.

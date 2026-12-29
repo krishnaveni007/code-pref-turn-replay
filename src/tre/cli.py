@@ -16,9 +16,9 @@ test-time step (TellOnce pick, Mem0 search) runs; each (point, attempt) is one H
 named <condition>__<task slug>__a<k>; the judge scores it on the host; the ledger is updated. `cc_native` points
 without a memory store get blank (na) ledger cells. Runner name: TRE_RUNNER (default $USER).
 
---model M (run, resume, judge, status, report, ledger, smoke; default sonnet-5.5) picks the actor model in Claude Code
-(tre.actors). Other models use their own jobs dir and ledger: jobs/eval_<M>/, ledger/ledger.<M>.sqlite. Memory is
-shared by all models. --points-file F restricts to the point_ids in F (one per line).
+--model M (default sonnet-5.5) picks the model in Claude Code (tre.actors). It also writes the memory and makes the
+test-time picks; the judge is always Sonnet 5.5. Each model has its own memory, and other models than Sonnet their own
+jobs dir and ledger: jobs/eval_<M>/, ledger/ledger.<M>.sqlite. --points-file F restricts to the point_ids in F (one per line).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from tre import actors, config, ledger, limit
+from tre import actors, aux, config, ledger, limit
 from tre.data import history_before, load_points, load_statements, load_turns, select
 from tre.data.shard import shard as shard_points
 from tre.judge.run import judge_trial
@@ -93,6 +93,7 @@ def use_actor(key: str) -> None:
     global ACTOR, JOBS, LEDGER
     ACTOR = actors.ACTORS[key]
     JOBS, LEDGER = actors.scoped(JOBS, key), actors.scoped(LEDGER, key)
+    aux.use_method_model(ACTOR)
 
 
 def points(a) -> list:
@@ -126,6 +127,8 @@ def build(cond: str, pts: list, workers: int = 1) -> dict:
     independent, so `workers` > 1 builds several users at once (each user's points stay sequential)."""
     if cond == "none":
         return {p.point_id: None for p in pts}
+    if cond == "liveasset" and ACTOR.route != "anthropic":
+        raise SystemExit("liveasset runs on Sonnet 5.5 only (its hooks call the model inside the container)")
     builders, prepare = _builders()
     from tre.builders.base import build_cached
     st, out = load_statements(), {}
@@ -148,7 +151,7 @@ def build(cond: str, pts: list, workers: int = 1) -> dict:
             if cond in prepare:
                 d = prepare[cond](p, h, d)
             res[p.point_id] = d
-            print(json.dumps({"build": cond, "point": p.run_key, "cache": meta.get("cache"), "dir": str(d)}),
+            print(json.dumps({"build": cond, "model": aux.method_model(), "point": p.run_key, "cache": meta.get("cache"), "dir": str(d)}),
                   flush=True)
         return res
 
@@ -439,7 +442,7 @@ def main(argv: list[str] | None = None) -> None:
 
     def model(p):
         p.add_argument("--model", choices=list(actors.ACTORS), default=actors.DEFAULT,
-                       help="actor model in Claude Code (default %(default)s)")
+                       help="model in Claude Code; also writes the memory (default %(default)s)")
 
     def sel(p, cond=True):
         if cond:
@@ -460,6 +463,7 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
     p = sp.add_parser("build")
     sel(p)
+    model(p)
     p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
     p = sp.add_parser("judge")
     model(p)

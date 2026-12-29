@@ -30,7 +30,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from tre import config
-from tre.aux import AUX_MODEL, Usage, call_text, prompt_hash
+from tre.aux import Usage, call_text, method_model, prompt_hash
 from tre.builders import ours_label, pskills_prompt
 from tre.data.models import History, ReplayPoint
 
@@ -171,7 +171,7 @@ class PSkills:
 
     def key(self, point: ReplayPoint, history: History) -> str:
         msgs = ours_label.messages(history.turns)
-        h = hashlib.sha256(f"{PROMPT_HASH}|{prompt_hash(RULES_FILE)}|{AUX_MODEL}|{CHAR_BUDGET}\n".encode())
+        h = hashlib.sha256(f"{PROMPT_HASH}|{prompt_hash(RULES_FILE)}|{method_model()}|{CHAR_BUDGET}\n".encode())
         for m in msgs:
             h.update(f"{m.turn_id}|{m.timestamp}|{hashlib.sha1(m.text.encode()).hexdigest()}\n".encode())
         return h.hexdigest()
@@ -186,7 +186,7 @@ class PSkills:
         by_s: dict[str, list] = defaultdict(list)
         for m in msgs:
             by_s[m.session_id].append(m)
-        meta = {"n_messages": len(msgs), "n_sessions": len(by_s), "aux_model": AUX_MODEL,
+        meta = {"n_messages": len(msgs), "n_sessions": len(by_s), "aux_model": method_model(),
                 "aux_prompt_hash": PROMPT_HASH, "bootstrap_rules_hash": prompt_hash(RULES_FILE),
                 "n_candidates": sum(len(v) for v in cands.values())}
         if not msgs:
@@ -211,7 +211,7 @@ class PSkills:
         prompt = render(cap)
         usage, err = Usage(), None
         for _ in range(RETRIES):  # a reply that is not a SKILL.md is asked for again; every call's cost is counted
-            text, u = call_text(prompt)
+            text, u = call_text(prompt, model=method_model())
             usage.add(u)
             try:
                 refined = parse_skill(text)

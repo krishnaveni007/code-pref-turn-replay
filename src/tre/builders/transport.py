@@ -16,14 +16,15 @@ from collections import defaultdict
 from pathlib import Path
 
 from tre import config
-from tre.aux import AUX_MODEL, Usage, UsageLimit, call_text
+from tre.aux import Unavailable, Usage, UsageLimit, call_text, method_model
 
 SYSTEM = "Follow the instructions in the user message exactly."
 
 
 class CachedTransport:
-    def __init__(self, method: str, model: str = AUX_MODEL, system: str = SYSTEM, retries: int = 3):
-        self.method, self.model, self.system, self.retries = method, model, system, retries
+    def __init__(self, method: str, model: str | None = None, system: str = SYSTEM, retries: int = 3):
+        self.method, self.model, self.system, self.retries = method, model or method_model(), system, retries
+        self.unavailable: str | None = None
         self.dir = config.CACHE / "aux_calls" / method
         self.dir.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
@@ -49,11 +50,14 @@ class CachedTransport:
             try:
                 text, u = call_text(prompt, system=self.system, model=self.model)
                 break
-            except UsageLimit:
+            except UsageLimit as ex:
+                self.unavailable = str(ex)
                 raise
             except Exception as ex:  # noqa: BLE001 - transport errors are retried, then raised
                 err = ex
         else:
+            if isinstance(err, Unavailable):
+                self.unavailable = str(err)
             raise RuntimeError(f"aux call failed after {self.retries} attempts: {err}") from err
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(f".tmp{os.getpid()}.{threading.get_ident()}")
@@ -64,6 +68,11 @@ class CachedTransport:
             self.all[tag].add(u)
             self.calls[tag] += 1
         return text
+
+    def check(self) -> None:
+        """Third-party pipelines swallow failed calls. Raises if one failed because the model was unreachable."""
+        if self.unavailable:
+            raise Unavailable(f"{self.method}: {self.model} was unavailable, result discarded: {self.unavailable}")
 
     def tagged(self, tag: str):
         return lambda prompt: self.call(prompt, tag)

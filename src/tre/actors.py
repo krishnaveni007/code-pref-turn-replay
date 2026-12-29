@@ -1,7 +1,8 @@
 """Actor models: which model drives Claude Code in the replay container (`replay run --model KEY`).
 
-Only the actor changes. Memory building, the test-time picks and the judge stay on tre.aux.AUX_MODEL (Sonnet 5.5) for
-every actor, so a condition's memory is built once and shared, and scores stay comparable.
+The same model also writes the memory: every call a memory method makes (building, and the test-time pick) goes to the
+actor's model (tre.aux.method_model), and each model has its own memory cache entries. The judge stays on
+tre.aux.AUX_MODEL (Sonnet 5.5) for every actor, so scores stay comparable.
 
 route "anthropic": the Claude account (CLAUDE_CODE_OAUTH_TOKEN), as in the first runs.
 route "openai" / "gemini": Claude Code talks to a proxy on this machine (tre.proxy) that translates the Anthropic
@@ -50,6 +51,10 @@ class Actor:
     price: Price | None = None  # None: keep the cost Claude Code reports
     max_input: int | None = None  # below 1M: Claude Code compacts at this many tokens instead of the request failing
 
+    @property
+    def model_id(self) -> str:
+        return self.harbor_model.split("/", 1)[1].removesuffix("[1m]")
+
 
 DEFAULT = "sonnet-5.5"
 ACTORS = {a.key: a for a in (
@@ -64,6 +69,10 @@ ACTORS = {a.key: a for a in (
 
 def by_harbor_model(name: str | None) -> Actor | None:
     return next((a for a in ACTORS.values() if a.harbor_model == name), None)
+
+
+def by_model_id(name: str) -> Actor | None:
+    return next((a for a in ACTORS.values() if a.model_id == name), None)
 
 
 def scoped(path: Path, key: str) -> Path:

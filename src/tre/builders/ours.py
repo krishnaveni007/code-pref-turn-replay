@@ -54,7 +54,7 @@ class Ours:
                     evidence=" ".join(s["evidence"].split()), condition=" ".join((s.get("condition") or "").split()),
                     id=m.turn_id, rule=" ".join((s.get("rule") or "").split())))
         return {**render(cells, out), "n_messages": len(msgs), "n_statements": n_stmt, "n_dropped_labels": n_drop,
-                "aux_model": ours_label.AUX_MODEL, "aux_prompt_hash": ours_label.prompt_hash(ours_label.PROMPT),
+                "aux_model": ours_label.method_model(), "aux_prompt_hash": ours_label.prompt_hash(ours_label.PROMPT),
                 "aux_input_tokens": aux["in"], "aux_output_tokens": aux["out"],
                 "aux_cost_usd": round(aux["cost"], 4), "aux_cost_this_build_usd": round(new_usage.cost_usd, 4),
                 "aux_note": "labelling of every earlier message (done once per user, shared by the user's points)"}

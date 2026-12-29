@@ -171,6 +171,8 @@ def _mem0_build(monkeypatch, root, today: str, barrier=None) -> dict:
     prompts: dict[str, list[str]] = {"a": [], "b": []}
 
     class Stub:
+        model, unavailable = "claude-sonnet-5-5", None
+
         def __init__(self, *a, **k):
             pass
 

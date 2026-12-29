@@ -4,10 +4,10 @@ round-trip checked for the full eval.
 Learning (builder, history only): `Memory.add` once per exchange (one of the user's earlier messages, same selection as
 `ours`, plus the agent's next reply in that session, cut at REPLY_CHARS), in time order, user_id = the user. 2.2.1's
 add is one ADD-only extraction call (the update/delete reconcile in BASELINE_IMPL_NOTES is pre-2.0 behaviour).
-LLM = the aux model through our cached transport (Mem0's own Anthropic provider needs an API key; we use the OAuth
-CLI), embedder = local fastembed (EMBED_MODEL; no participant text leaves for an embeddings API), vector store =
-local Qdrant, history DB local. Telemetry is switched off. Without spaCy (mem0ai[nlp], not installed) Mem0 falls back
-to unlemmatized keyword scoring and no entity boost.
+LLM = the memory model (tre.aux.method_model) through our cached transport (Mem0's own Anthropic provider needs an API
+key; we use the OAuth CLI), embedder = local fastembed (EMBED_MODEL; no participant text leaves for an embeddings
+API), vector store = local Qdrant, history DB local. Telemetry is switched off. Without spaCy (mem0ai[nlp], not
+installed) Mem0 falls back to unlemmatized keyword scoring and no entity boost.
 
 Dates: Mem0 resolves "yesterday" etc. against an "Observation Date" that defaults to the day of the build, and OSS
 `add` rejects `timestamp`. Each exchange's own UTC date is passed to the extraction prompt instead, as observation and
@@ -33,6 +33,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from tre import config
+from tre.aux import AUX_MODEL, method_model
 from tre.builders import ours_label
 from tre.builders.transport import CachedTransport
 from tre.data.models import History, ReplayPoint
@@ -105,13 +106,11 @@ def _memory(store: Path, t: CachedTransport, tag: str):
     os.environ.setdefault("MEM0_DIR", str(config.CACHE / "mem0_home"))
     from mem0 import Memory
 
-    from tre.aux import AUX_MODEL
-
     _patch_dates()
 
     m = Memory.from_config({
         # placeholder provider (never called): m.llm is replaced by our transport below
-        "llm": {"provider": "openai", "config": {"model": AUX_MODEL, "api_key": "unused"}},
+        "llm": {"provider": "openai", "config": {"model": method_model(), "api_key": "unused"}},
         "embedder": {"provider": "fastembed", "config": {"model": EMBED_MODEL}},
         "vector_store": {"provider": "qdrant", "config": {"collection_name": "tre", "path": str(store / "qdrant"),
                                                           "on_disk": True, "embedding_model_dims": 384}},
@@ -154,7 +153,8 @@ class Mem0:
         ex = exchanges(history)
         t = CachedTransport("mem0", system=SYSTEM)
         safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in point.user_id)
-        d = LEARN / f"{safe}_{_h([MEM0_VERSION, EMBED_MODEL, SYSTEM, self.version])[:12]}"
+        other = [] if t.model == AUX_MODEL else [t.model]
+        d = LEARN / f"{safe}_{_h([MEM0_VERSION, EMBED_MODEL, SYSTEM, self.version, *other])[:12]}"
         prog = d / "progress.json"
         done = json.loads(prog.read_text())["done"] if prog.exists() else []
         want = [[mid, _h([when.isoformat(), msgs])] for mid, when, msgs in ex]
@@ -170,6 +170,10 @@ class Mem0:
                     m.add(msgs, user_id=point.user_id, metadata={"turn": mid, "created_at": when.isoformat()})
             except Exception:  # noqa: BLE001 - an extraction the LLM failed is skipped, as Mem0 callers do
                 errors += 1
+            if t.unavailable:  # not a skippable extraction: start this user over (the finished calls are cached)
+                del m
+                shutil.rmtree(d, ignore_errors=True)
+                t.check()
             done.append(w)
             prog.write_text(json.dumps({"done": done}))
         n = len(m.get_all(filters={"user_id": point.user_id}, top_k=100000).get("results", []))
@@ -198,6 +202,7 @@ def prepare_trial(point: ReplayPoint, history: History, cond: Path) -> Path:
     res = m.search(query, filters={"user_id": point.user_id}, top_k=TOP_K).get("results", [])
     del m
     shutil.rmtree(work)
+    t.check()
     lines, used = [], 0
     for r in res:
         line = f"- {r['memory']}"

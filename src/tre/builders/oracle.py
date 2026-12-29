@@ -235,7 +235,7 @@ GEN_CACHE = rb.config.CACHE / "rule_generalize"
 def generalize_cell(c: dict) -> str:
     """One general rule from ALL of a cell's statements on its winning side (history only; the pushback is never seen).
     Cached by the statements + prompt hash."""
-    from tre.aux import AUX_MODEL, call_json, prompt_hash
+    from tre.aux import call_json, method_model, prompt_hash
     _, sides = _codebook()
     side = c["score"]["side"]
     mine = [r for r in c["records"] if r["side"] == side]
@@ -244,11 +244,11 @@ def generalize_cell(c: dict) -> str:
     prompt = (GENERALIZE_PROMPT.read_text().replace("{{DIMENSION}}", c["dimension"]).replace("{{SIDE}}", side)
               .replace("{{SIDE_DEFINITION}}", sides.get(c["dimension"], {}).get(side, "")).replace("{{PHASE}}", c["phase"])
               .replace("{{STATEMENTS}}", st))
-    key = hashlib.sha256(f"{AUX_MODEL}|{prompt_hash(GENERALIZE_PROMPT)}|{prompt}".encode()).hexdigest()[:20]
+    key = hashlib.sha256(f"{method_model()}|{prompt_hash(GENERALIZE_PROMPT)}|{prompt}".encode()).hexdigest()[:20]
     f = GEN_CACHE / f"{key}.json"
     if f.exists():
         return json.loads(f.read_text())["rule"]
-    obj, usage = call_json(prompt)
+    obj, usage = call_json(prompt, model=method_model())
     rule = str(obj.get("rule") or "").strip()
     if not rule:
         raise ValueError("empty generalized rule")

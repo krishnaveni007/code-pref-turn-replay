@@ -13,6 +13,7 @@ import hmac
 import json
 import os
 import secrets
+import socket
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,11 @@ from tre.proxy.gemini import Gemini
 from tre.proxy.openai import OpenAI
 
 TRIES, PING_S = 4, 10.0
+# A model may think silently for minutes, so the read timeout is long. TCP keepalive tells that apart from a connection
+# the network dropped: about 60 s without an answer to the probes, then the request is retried.
+KEEPALIVE = [(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1),
+             (socket.IPPROTO_TCP, getattr(socket, "TCP_KEEPIDLE", None) or socket.TCP_KEEPALIVE, 20),
+             (socket.IPPROTO_TCP, socket.TCP_KEEPINTVL, 10), (socket.IPPROTO_TCP, socket.TCP_KEEPCNT, 4)]
 # the wrapped command sees the proxy under every name Harbor looks up; real values (also in .env) must not reach it
 KEY_VARS = ("ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY",
             "GOOGLE_GENERATIVE_AI_API_KEY")
@@ -43,7 +49,7 @@ BLANK_VARS = ("GOOGLE_GENAI_USE_ENTERPRISE", "GOOGLE_CLOUD_PROJECT", "GOOGLE_CLO
 def provider(actor: actors.Actor):
     """The actor's translator with its key: repo .env first (a stale key in the shell must not win), then the
     environment, then TRE_TOKEN_ENV_FILE."""
-    model = actor.harbor_model.split("/", 1)[1].removesuffix("[1m]")
+    model = actor.model_id
     if base := os.environ.get("TRE_PROXY_UPSTREAM"):  # tests: a fake provider, never a real key
         return OpenAI(model, "test-key", base) if actor.route == "openai" else Gemini(model, "test-key", base_url=base)
     if actor.route == "openai":
@@ -63,7 +69,8 @@ class Proxy:
     def __init__(self, upstream, price: actors.Price, log: Path):
         self.up, self.price, self.log, self.token = upstream, price, log, secrets.token_urlsafe(24)
         self.replies: dict[str, list[dict]] = {}  # this run's replies in the provider's own form
-        self.http = httpx.Client(timeout=httpx.Timeout(900, connect=30))
+        self.http = httpx.Client(timeout=httpx.Timeout(900, connect=30),
+                                 transport=httpx.HTTPTransport(socket_options=KEEPALIVE))
         self.lock = threading.Lock()
 
     def complete(self, body: dict) -> Reply:
