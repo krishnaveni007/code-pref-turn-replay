@@ -101,8 +101,10 @@ uv run replay report --model $M --points-file $IDS         # reports/eval/<model
 - GPT and Gemini go through a proxy on your machine (`src/tre/proxy/`), started for each trial, that translates Claude
   Code's API calls. The provider key stays on the host; the container gets a one-run token. Each trial's
   `agent/proxy_usage.jsonl` lists every request's tokens and cost. Keys in `.env` win over keys in your shell.
-- The container reaches the proxy as `host.docker.internal`, which Docker Desktop provides. Plain Docker on Linux is not
-  set up for this (the proxy listens on loopback only).
+- Works with Docker Desktop and with a plain Docker engine on Linux. On Linux the proxy listens on Docker's bridge address
+  (usually `172.17.0.1`), which containers reach and other machines do not. `replay ping` checks this from a container; if
+  it reports a firewall, allow containers to reach that address. Rootless or remote Docker: set `TRE_PROXY_BIND` and
+  `TRE_PROXY_HOST`.
 - `CLAUDE_CODE_OAUTH_TOKEN` and a logged-in `claude` CLI are still needed: the judge always runs on Sonnet 5.5.
 - `run` builds missing memory first; `replay build --model $M --condition C --points-file $IDS --build-workers 4` does only
   that. Memory is cached per model under `cache/` (Sonnet's existing memory stays valid), and a run stops if a memory was

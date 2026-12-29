@@ -140,6 +140,7 @@ def test_wrapped_command_sees_no_provider_settings(monkeypatch, tmp_path):
     for k in (*server.KEY_VARS, *server.URL_VARS, *server.BLANK_VARS):
         monkeypatch.setenv(k, "real")
     monkeypatch.setenv("TRE_PROXY_UPSTREAM", "http://127.0.0.1:1")
+    monkeypatch.setattr(server, "container_route", lambda: ("127.0.0.1", "127.0.0.1"))  # no Docker needed
     out = tmp_path / "env.json"
     code = f"import json, os; json.dump(dict(os.environ), open({str(out)!r}, 'w'))"
     assert server.main(["gemini-4-hydrogen", "--", sys.executable, "-c", code]) == 0
@@ -171,3 +172,23 @@ def test_dropped_connection_is_retried(rig, monkeypatch):
 
     monkeypatch.setattr(server.Proxy, "_once", once)
     assert post(HISTORY).status_code == 200 and [r["status"] for r in rows()] == [502, 200]
+
+
+@pytest.mark.parametrize("platform,engine,want", [
+    ("darwin", "Docker Desktop", ("host.docker.internal", "127.0.0.1")),
+    ("linux", "Docker Desktop", ("host.docker.internal", "127.0.0.1")),
+    ("linux", "Ubuntu 24.04.1 LTS", ("172.17.0.1", "172.17.0.1"))])
+def test_container_route(monkeypatch, platform, engine, want):
+    for k in ("TRE_PROXY_HOST", "TRE_PROXY_BIND"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(server.sys, "platform", platform)
+    monkeypatch.setattr(server, "_docker", lambda cmd, *a: engine if cmd == "info" else "fd00::1 172.17.0.1")
+    assert server.container_route() == want
+    monkeypatch.setenv("TRE_PROXY_BIND", "10.0.0.5")
+    assert server.container_route() == ("10.0.0.5", "10.0.0.5")
+
+
+def test_unusable_bind_address_is_explained(tmp_path):
+    with pytest.raises(SystemExit, match="TRE_PROXY_BIND"):
+        with server.serve(None, None, tmp_path / "l", bind="203.0.113.1"):
+            pass

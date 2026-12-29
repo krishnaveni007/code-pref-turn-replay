@@ -387,8 +387,8 @@ def cmd_ledger(a) -> None:
 
 
 def cmd_ping(a) -> None:
-    """One Claude Code turn on the host with the actor's model and auth: a Bash call and a reply. No Docker, no
-    participant text. Exits 1 if the model is unreachable or did not use the tool."""
+    """One Claude Code turn on the host with the actor's model and auth: a Bash call and a reply, no participant text.
+    GPT / Gemini: also whether a container reaches the proxy. Exits 1 if any of it fails."""
     env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
     model, usage = ACTOR.harbor_model.split("/", 1)[1], None
     with tempfile.TemporaryDirectory(prefix="tre_ping_") as d, contextlib.ExitStack() as stack:
@@ -416,14 +416,28 @@ def cmd_ping(a) -> None:
         except json.JSONDecodeError:
             res = {}
         ok = r.returncode == 0 and not res.get("is_error") and "heron-4417" in str(res.get("result"))
+        docker = None
         if ACTOR.route != "anthropic":
             usage = _proxy_usage(log)
+            docker = _ping_container(Path(d) / "check.jsonl")
+            ok = ok and docker in ("ok", "not checked: base image not built")
         cost = usage["cost_usd"] if usage else res.get("total_cost_usd")
     print(json.dumps({"model": ACTOR.harbor_model, "ok": ok, "reply": str(res.get("result") or r.stderr)[:500],
                       "turns": res.get("num_turns"), "cost_usd": cost,
+                      **({"container_to_proxy": docker} if docker else {}),
                       "context_window": [u.get("contextWindow") for u in (res.get("modelUsage") or {}).values()]}))
     if not ok:
         raise SystemExit(1)
+
+
+def _ping_container(log: Path) -> str:
+    from tre.proxy.server import container_check, provider
+    images = ("turn-replay-eval:cc2.1.273-tc5", "turn-replay-eval:cc2.1.273-tc4")
+    image = next((i for i in images if not subprocess.run(["docker", "image", "inspect", i],
+                                                          capture_output=True).returncode), None)
+    if not image:
+        return "not checked: base image not built"
+    return container_check(provider(ACTOR), ACTOR.price, log, image) or "ok"
 
 
 def cmd_smoke(a) -> None:

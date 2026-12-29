@@ -2,7 +2,7 @@
 
   python -m tre.proxy.server gpt-6.2-sol -- harbor run ...      (or the Harbor model string)
 
-The command gets ANTHROPIC_BASE_URL (TRE_PROXY_HOST, default host.docker.internal: Docker Desktop's name for the host),
+The command gets ANTHROPIC_BASE_URL (an address of this machine that containers can reach, see container_route),
 ANTHROPIC_AUTH_TOKEN (random, valid for this run only) and TRE_PROXY_LOG (one JSON line per upstream request: tokens,
 cost, seconds, status; no message text). The replay agent copies that log into the trial.
 """
@@ -224,10 +224,14 @@ def _err(ex: Upstream) -> dict:
 
 
 @contextmanager
-def serve(upstream, price: actors.Price, log: Path, host: str = "127.0.0.1"):
-    """A running proxy on a free loopback port; yields (url, token)."""
+def serve(upstream, price: actors.Price, log: Path, host: str = "127.0.0.1", bind: str = "127.0.0.1"):
+    """A running proxy on a free port of address `bind`; yields (url, token), the url naming it `host`."""
     p = Proxy(upstream, price, log)
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler(p))
+    try:
+        srv = ThreadingHTTPServer((bind, 0), handler(p))
+    except OSError as ex:
+        raise SystemExit(f"the model proxy cannot listen on {bind} ({ex.strerror}); rootless or remote Docker? Set "
+                         "TRE_PROXY_BIND (address to listen on) and TRE_PROXY_HOST (its name in containers)") from ex
     srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
@@ -236,6 +240,48 @@ def serve(upstream, price: actors.Price, log: Path, host: str = "127.0.0.1"):
         srv.shutdown()
         srv.server_close()
         p.http.close()
+
+
+def _docker(*args: str) -> str:
+    r = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise SystemExit(f"docker {args[0]} failed: {r.stderr.strip()[:300]}")
+    return r.stdout.strip()
+
+
+def container_route() -> tuple[str, str]:
+    """(host, bind): the name containers use for this machine, and the address the proxy listens on for them.
+
+    Docker Desktop forwards host.docker.internal to the host's loopback. A plain Linux engine does not, so there the
+    proxy listens on the default bridge's gateway (usually 172.17.0.1): an address of this machine that containers on
+    any Docker network can reach, and other machines cannot. TRE_PROXY_HOST / TRE_PROXY_BIND override."""
+    host, bind = os.environ.get("TRE_PROXY_HOST"), os.environ.get("TRE_PROXY_BIND")
+    if host or bind:
+        return host or bind, bind or "127.0.0.1"
+    if sys.platform != "linux" or _docker("info", "--format", "{{.OperatingSystem}}") == "Docker Desktop":
+        return "host.docker.internal", "127.0.0.1"
+    gateways = _docker("network", "inspect", "bridge", "--format", "{{range .IPAM.Config}}{{.Gateway}} {{end}}").split()
+    if not (v4 := [g for g in gateways if "." in g]):
+        raise SystemExit("Docker's default bridge has no IPv4 gateway: set TRE_PROXY_BIND and TRE_PROXY_HOST")
+    return v4[0], v4[0]
+
+
+def container_check(upstream, price: actors.Price, log: Path, image: str) -> str | None:
+    """None if a container on its own network, as in a trial, reaches a proxy on this machine; else what went wrong."""
+    host, bind = container_route()
+    net = f"tre-ping-{uuid.uuid4().hex[:8]}"
+    with serve(upstream, price, log, host, bind) as (url, _):
+        _docker("network", "create", net)
+        try:
+            r = subprocess.run(["docker", "run", "--rm", "--network", net, "--entrypoint", "curl", image, "-s", "-m",
+                                "10", "-o", "/dev/null", "-w", "%{http_code}", url], capture_output=True, text=True,
+                               timeout=120)
+        finally:
+            subprocess.run(["docker", "network", "rm", net], capture_output=True, timeout=60)
+    if r.stdout.strip() == "404":  # the proxy's own answer to a GET
+        return None
+    return (f"a container cannot reach the proxy at {url} (curl exit {r.returncode}). A firewall on this machine is "
+            f"the usual cause; with ufw: sudo ufw allow in from 172.16.0.0/12 to {bind} proto tcp")
 
 
 def main(argv: list[str]) -> int:
@@ -248,7 +294,7 @@ def main(argv: list[str]) -> int:
     os.close(fd)
     try:
         with serve(provider(actor), actor.price, Path(log),
-                   os.environ.get("TRE_PROXY_HOST", "host.docker.internal")) as (url, token):
+                   *container_route()) as (url, token):
             env = {**os.environ, **dict.fromkeys(KEY_VARS, token), **dict.fromkeys(URL_VARS, url),
                    **dict.fromkeys(BLANK_VARS, ""), "TRE_PROXY_LOG": log}
             return subprocess.run(cmd, env=env, check=False).returncode
