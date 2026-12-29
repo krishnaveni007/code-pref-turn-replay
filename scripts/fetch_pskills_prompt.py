@@ -2,8 +2,8 @@
 
   uv run --with pypdf==7.4.2 python scripts/fetch_pskills_prompt.py [--pdf paper.pdf]
 
-`pskills_skill` uses the published prompt word for word. The paper is under arXiv's non-exclusive licence, so its text
-is not kept in this repo: each runner extracts it locally (cache/ is gitignored). Only the PDF's line wrapping is
+`pskills_skill` uses the published prompt word for word. The builder reads prompts/pskills_refine_2608.10319v3.md when
+it exists; this script is for a checkout without that file (cache/ is gitignored). Only the PDF's line wrapping is
 undone. The builder checks the result's hash (tre.builders.pskills.PROMPT_HASH), so every runner uses the same text.
 """
 

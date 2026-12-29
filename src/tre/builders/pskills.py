@@ -4,8 +4,8 @@ as a Claude Code skill the agent may or may not load (the paper puts the skill i
 1. Bootstrap (deterministic): keyword rules (prompts/pskills_bootstrap_rules.py; the paper's patterns are not published)
    over the developer's earlier messages, plus a few representative messages the developer typed (`example_pool`)
    -> a draft SKILL.md (scope, communication, work style, follow-up handling, validation, commits, examples).
-2. Refine: one aux-model call with the paper's published prompt, word for word (Figure 6; extracted locally by
-   scripts/fetch_pskills_prompt.py because its licence does not allow redistribution) over the draft and the messages
+2. Refine: one aux-model call with the paper's published prompt, word for word (Figure 6; read from prompts/ when it
+   is there, else from the copy scripts/fetch_pskills_prompt.py extracts into cache/) over the draft and the messages
    grouped by session -> the final SKILL.md. As in the paper, the two-session support rule and the sanitizing of
    examples are asked for in the prompt, not checked by code.
 3. Two edits by code: the front matter is reset to ours (same skill name and description for every point, so loading
@@ -34,7 +34,9 @@ from tre.aux import AUX_MODEL, Usage, call_text, prompt_hash
 from tre.builders import ours_label
 from tre.data.models import History, ReplayPoint
 
-PROMPT = config.CACHE / "paper_prompts" / "pskills_refine_2608.10319v3.md"
+_NAME = "pskills_refine_2608.10319v3.md"  # in prompts/, else the local copy made by scripts/fetch_pskills_prompt.py
+PROMPT = next((p for p in (config.REPO / "prompts" / _NAME, config.CACHE / "paper_prompts" / _NAME) if p.exists()),
+              config.CACHE / "paper_prompts" / _NAME)
 PROMPT_HASH = "99bfa28cf031"
 RULES_FILE = config.REPO / "prompts" / "pskills_bootstrap_rules.py"
 CHAR_BUDGET = 400_000  # whole refinement prompt, ~100k tokens
