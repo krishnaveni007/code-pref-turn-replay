@@ -79,6 +79,9 @@ Each runner keeps its own `ledger/ledger.sqlite`; at the end, merge the two and 
 uv run replay report --ledger ledger/merged.sqlite
 ```
 
+The preference-only eval (shared frozen rubrics, pushback score, memory recall and precision) is `replay pref`: see
+[docs/PREF_EVAL.md](docs/PREF_EVAL.md).
+
 ### Other actor models
 
 `--model` switches the model inside Claude Code. The same model also writes the memory and makes the test-time picks

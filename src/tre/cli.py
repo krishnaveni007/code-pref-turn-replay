@@ -9,6 +9,7 @@
   replay ledger update | view [--csv F] | merge A.sqlite B.sqlite --out M.sqlite
   replay report --ledger ledger/merged.sqlite                    combined report after `ledger merge`
   replay ping   --model M                one small Claude Code tool-use turn on the host: checks key and route
+  replay pref build|freeze|pack|unpack|verify|judge|report     preference-only eval (docs/PREF_EVAL.md)
   replay smoke                           2 points x none, 1 attempt (checks a fresh setup end to end)
 
 Every run: tasks are built if missing; memory is built per user in time order (incremental learners); the
@@ -504,12 +505,14 @@ def main(argv: list[str] | None = None) -> None:
     p = sp.add_parser("smoke")
     model(p)
     p.add_argument("--concurrency", type=int, default=2)
+    from tre.prefeval import cli as pref
+    pref.add_parser(sp, model)
     a = ap.parse_args(argv)
     use_actor(getattr(a, "model", actors.DEFAULT))
     if getattr(a, "condition", None):
         a.condition = list(dict.fromkeys(c for x in a.condition for c in (MAIN if x == "all" else (x,))))
     {"run": cmd_run, "resume": cmd_run, "build": cmd_build, "judge": cmd_judge, "status": cmd_status,
-     "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke, "ping": cmd_ping}[a.cmd](a)
+     "report": cmd_report, "ledger": cmd_ledger, "smoke": cmd_smoke, "ping": cmd_ping, "pref": pref.run}[a.cmd](a)
 
 
 if __name__ == "__main__":
