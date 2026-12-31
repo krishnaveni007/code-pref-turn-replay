@@ -35,9 +35,10 @@ def main() -> None:
     for p in load_points():
         s = slug(p)
         ins = TASKS / s / "instruction.md"
-        if not ins.exists() or (want and s not in want) or "[Image #" not in ins.read_text():
+        if not ins.exists() or (want and s not in want) or (not want and "[Image #" not in ins.read_text()):
             continue
         pics, labels = images(p), re.findall(r"\[Image #(\d+)\]", ins.read_text())
+        labels = labels or [str(k + 1) for k in range(len(pics))]  # pasted without a marker in the text
         print(s, "labels", labels, "pictures", len(pics), [len(x["data"]) for x in pics])
         if not want or not pics or "/home/agent/attachments" in ins.read_text():
             continue

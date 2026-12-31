@@ -39,6 +39,7 @@ cp .env.example .env                       # then fill in the paths and the toke
 | `TRE_SWECHAT` | SWE-chat v2 snapshot (parquet tables + `transcripts1/` for OpenCode) | HF `SALT-NLP/SWE-chat`, revision `202b071f` |
 | `TRE_MEMORY_STORES` | Claude Code memory stores (`observations.jsonl`) for `cc_native` | HF `EunsuKim/swe-chat-memory-stores` |
 | `cache/sanitized/` | replay messages of unprompted points (preference sentence removed; model-made in Phase 0) | **copy from Krishnaveni** (private; same files on both sides) |
+| `cache/extra_pool/` | 4 turns added to the pool: corrections replayed one message later as unprompted turns (their ids are in `ids_77.txt`) | **copy from Krishnaveni** (private), with their `cache/sanitized/` files and prebuilt tasks. Rebuilding: `scripts/add_next_step_points.py --tasks` (needs the full pool) |
 | `CLAUDE_CODE_OAUTH_TOKEN` | agent / aux / judge auth (or `TRE_TOKEN_ENV_FILE` = a file holding it) | your own Claude account: `claude setup-token` |
 
 Then build the history caches (one pass over the SWE-chat tables and OpenCode transcripts):
@@ -91,13 +92,16 @@ uv run replay report --ledger ledger/merged.sqlite
 | `gemini-4-hydrogen` | Gemini 4 Hydrogen (Gemini API or Vertex AI) | `GEMINI_API_KEY`, or the Vertex settings in `.env.example` | `jobs/eval_gemini-4-hydrogen/`, `ledger/ledger.gemini-4-hydrogen.sqlite` |
 
 ```bash
-M=gemini-4-hydrogen; IDS=reports/eval/ids_85.txt          # the final 85 turns
+M=gemini-4-hydrogen; IDS=reports/eval/ids_77.txt          # the current 77 turns
 uv run replay ping --model $M                              # key, route and tool use, in one tiny call on the host
-uv run replay run --model $M --condition none --points-file $IDS --concurrency 2
-uv run replay status --model $M --points-file $IDS         # done = judged turns / 85
+uv run replay run --model $M --condition none --points-file $IDS --concurrency 2 --no-judge
+uv run replay status --model $M --points-file $IDS         # done = judged turns / 77
 uv run replay report --model $M --points-file $IDS         # reports/eval/<model>/report.{md,json}
 ```
 
+- `--no-judge` runs the agent only; the trials stay `unjudged` until `replay judge`. Use it while the judge is being
+  validated.
+- GPT and Gemini turns stop at a spending limit of $15 a turn and keep the work done so far (`agent/capped.json`).
 - GPT and Gemini go through a proxy on your machine (`src/tre/proxy/`), started for each trial, that translates Claude
   Code's API calls. The provider key stays on the host; the container gets a one-run token. Each trial's
   `agent/proxy_usage.jsonl` lists every request's tokens and cost. Keys in `.env` win over keys in your shell.

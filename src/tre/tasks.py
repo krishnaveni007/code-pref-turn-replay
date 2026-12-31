@@ -253,7 +253,7 @@ def make_task(p: ReplayPoint, out_root: Path, *, base_image: str = BASE_IMAGE) -
         shutil.rmtree(d)
     env_dir = d / "environment"
     env_dir.mkdir(parents=True)
-    pool, cache = config.pool_dir(), config.CACHE / "repos"
+    pool, cache = config.pool_for(p.point_id), config.CACHE / "repos"
     cache.mkdir(parents=True, exist_ok=True)
     tmp = d / "_materialized"
     r = subprocess.run([sys.executable, str(pool / "tools" / "materialize.py"), p.point_id, str(tmp), "--cache",

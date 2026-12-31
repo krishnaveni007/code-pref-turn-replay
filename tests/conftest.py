@@ -15,7 +15,7 @@ def need_pool():
 def points(need_pool):
     from tre.data import load_points
 
-    return load_points()
+    return load_points(config.pool_dir())  # the pool alone: the Phase 0 counts
 
 
 @pytest.fixture(scope="session")

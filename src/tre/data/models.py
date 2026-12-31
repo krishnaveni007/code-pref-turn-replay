@@ -102,6 +102,8 @@ class ReplayPoint(_M):
     next_user_message: str = ""
     start_commit: str
     head_commit_at_turn: str | None = None
+    start_branch: str | None = None  # checked-out branch, when the transcript format does not record it
+    start_pushed: str | None = None  # commit origin has for start_branch
     context_line_range: tuple[int, int] | None = None  # [start, end), 0-based
     turn_line_range: tuple[int, int]
     original_n_subagent_calls: int = 0
@@ -111,6 +113,7 @@ class ReplayPoint(_M):
     replay_reasons: tuple[str, ...] = ()
     sanitize_status: str | None = None  # unprompted only: ok | flag | missing
     replay_message: str | None = None  # message to send at replay (sanitized for unprompted); None if unavailable
+    preference_text: str | None = None  # unprompted: the removed words, when a word diff of the messages garbles them
     cc_native_covered: bool = False
     in_eval_set: bool = False
     exclude_reasons: tuple[str, ...] = Field(default=())

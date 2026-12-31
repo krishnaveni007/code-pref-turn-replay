@@ -179,7 +179,7 @@ def done_attempts(cond: str, p) -> list[int]:
     return sorted(set(out))
 
 
-def run_one(cond: str, p, cond_dir, attempt: int) -> str:
+def run_one(cond: str, p, cond_dir, attempt: int, judge: bool = True) -> str:
     task = ensure_task(p)
     job = f"{cond}__{slug(p)}__a{attempt}"
     extra = ["--ak", f"condition_dir={cond_dir}"] if cond_dir else []
@@ -204,7 +204,7 @@ def run_one(cond: str, p, cond_dir, attempt: int) -> str:
         limit.hit(msgs[0])
     else:
         print(json.dumps({"job": job, "usage_limit": f"still limited after {limit_retries} pauses"}), flush=True)
-    for t in sorted(p for p in (JOBS / job).glob("*") if (p / "result.json").exists()):
+    for t in sorted(p for p in (JOBS / job).glob("*") if judge and (p / "result.json").exists()):
         try:
             print(json.dumps(judge_trial(t)), flush=True)
         except Exception as ex:  # noqa: BLE001 - the ledger shows it as unjudged; `replay judge` retries
@@ -244,7 +244,7 @@ def cmd_run(a) -> None:
             todo.sort(key=lambda x: rank.get(x[1].point_id, len(rank)))
         print(json.dumps({"condition": cond, "points": len(pts), "trials_to_run": len(todo)}), flush=True)
         with ThreadPoolExecutor(a.concurrency) as ex:
-            for job in ex.map(lambda x: run_one(*x), todo):
+            for job in ex.map(lambda x: run_one(*x, judge=not getattr(a, "no_judge", False)), todo):
                 print(json.dumps({"finished": job}), flush=True)
 
 
@@ -475,6 +475,8 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("--concurrency", type=int, default=2)
         p.add_argument("--order", help="file of point_ids, one per line: trials run in this order (default: user, time)")
         p.add_argument("--build-workers", type=int, default=1, help="users built in parallel (learning)")
+        p.add_argument("--no-judge", action="store_true",
+                       help="run the agent only; trials stay `unjudged` until `replay judge`")
     p = sp.add_parser("build")
     sel(p)
     model(p)

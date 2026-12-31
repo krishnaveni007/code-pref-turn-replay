@@ -15,6 +15,8 @@ Pinned to harbor==0.27.0 (uses ClaudeCode internals: _load, _seed_load_trajector
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import json
 import os
 import re
@@ -22,11 +24,12 @@ import shlex
 import shutil
 from pathlib import Path
 
+from harbor.agents.installed.base import NonZeroAgentExitCodeError
 from harbor.agents.installed.claude_code import ClaudeCode, ClaudeCodeOptions
 from harbor.environments.base import BaseEnvironment
 from harbor.models.agent.context import AgentContext
 
-from tre import actors
+from tre import actors, spend_cap
 from tre.conditions import Artifacts, log_hook_settings, merge_settings
 from tre.replay.broker import counters
 from tre.replay.environment import CLAUDE_FLAGS
@@ -95,10 +98,21 @@ class ReplayClaudeCode(ClaudeCode):
         self._load = (getattr(res, "stdout", "") or "").strip() != "fresh"
         if not self._load:
             await self._apply_condition(environment)
+        cap, marker = None, self.logs_dir / "capped.json"
+        if (log := os.environ.get("TRE_PROXY_LOG")) and (limit := spend_cap.limit_usd()) > 0:
+            cap = asyncio.create_task(spend_cap.watch(
+                Path(log), limit, lambda c: self.exec_as_root(environment, command=c), marker))
         try:
             await super().run(instruction, environment, context)
+        except NonZeroAgentExitCodeError:
+            if not marker.exists():  # stopped at the spending limit: a finished trial, not an error
+                raise
         finally:
             self._load = False
+            if cap:
+                cap.cancel()
+                with contextlib.suppress(asyncio.CancelledError, Exception):
+                    await cap
             if log := os.environ.get("TRE_PROXY_LOG"):
                 shutil.copy(log, self.logs_dir / "proxy_usage.jsonl")
             r = REPLAY_LOGS
@@ -171,6 +185,7 @@ class ReplayClaudeCode(ClaudeCode):
                            "cost_usd": meta.get("aux_cost_usd", 0.0), "model": meta.get("aux_model")},
             "test_time_aux": _test_time_aux(meta, self.logs_dir),
             **({"proxy_usage": usage} if usage else {}),
+            **({"capped": json.loads(c.read_text())} if (c := self.logs_dir / "capped.json").exists() else {}),
         }
 
 

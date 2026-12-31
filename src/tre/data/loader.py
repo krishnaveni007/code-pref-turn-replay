@@ -73,21 +73,29 @@ def _report(name: str) -> pd.DataFrame | None:
     return pd.read_csv(p) if p.exists() else None
 
 
-def _sanitized(point_id: str, statement_id: int) -> tuple[str, str | None]:
-    """(status, message) from cache/sanitized; status 'missing' if there is no record for this statement."""
-    f = config.SANITIZED / (point_id.replace("swechat::", "").replace("::", "__") + ".json")
+def sanitized_file(point_id: str) -> Path:
+    return config.SANITIZED / (point_id.replace("swechat::", "").replace("::", "__") + ".json")
+
+
+def _sanitized(point_id: str, statement_id: int) -> tuple[str, str | None, str | None]:
+    """(status, message, preference text if recorded) from cache/sanitized; status 'missing' if there is no record for
+    this statement."""
+    f = sanitized_file(point_id)
     if not f.exists():
-        return "missing", None
+        return "missing", None, None
     r = json.loads(f.read_text())
     if r.get("statement_id") != statement_id:
-        return "missing", None
+        return "missing", None, None
     msg = (r.get("generation") or {}).get("sanitized_message")
-    return r.get("status", "missing"), (msg if r.get("status") == "ok" else None)
+    return r.get("status", "missing"), (msg if r.get("status") == "ok" else None), r.get("preference_text")
 
 
 @cache
 def load_points(pool: Path | None = None) -> tuple[ReplayPoint, ...]:
-    pool = pool or config.pool_dir()
+    """All points of `pool`; without an argument, the pool's plus the extra pool's (cache/extra_pool, if built)."""
+    if pool is None:
+        extra = (config.EXTRA_POOL / "eval_points.jsonl").exists()
+        return load_points(config.pool_dir()) + (load_points(config.EXTRA_POOL) if extra else ())
     harness = {d["id"]: d for d in _jsonl(pool / "eval_points.jsonl")}
     reach = _report("repo_reachability.csv")
     reachable = dict(zip(reach.repo, reach.reachable_anonymous, strict=True)) if reach is not None else {}
@@ -103,11 +111,11 @@ def load_points(pool: Path | None = None) -> tuple[ReplayPoint, ...]:
             errs.append(f"{p['point_id']}: no harness record")
             continue
         if p["trigger"] == "unprompted":
-            san_status, san_msg = _sanitized(p["point_id"], p["statement_id"])
+            san_status, san_msg, pref_text = _sanitized(p["point_id"], p["statement_id"])
             replay_msg = san_msg
         else:
-            san_status, replay_msg = None, (h.get("slash_expansion") or h["user_message"])
-        cls, reasons = rep_cls.get(p["point_id"], (None, ()))
+            san_status, pref_text, replay_msg = None, None, (h.get("slash_expansion") or h["user_message"])
+        cls, reasons = rep_cls.get(p["point_id"], (h.get("replay_class"), ()))
         fields = dict(
             point_id=p["point_id"], statement_id=p["statement_id"], user_id=p["user_id"], user_pseudonym=h["user"],
             agent=p["agent"], repo_id=p["repo_id"], session_id=p["session_id"], replay_turn=p["replay_turn"],
@@ -118,12 +126,14 @@ def load_points(pool: Path | None = None) -> tuple[ReplayPoint, ...]:
             labels=_labels(p["labels"], p["point_id"]), n_prior_statements=p.get("n_prior_statements") or 0,
             user_message=h["user_message"], slash_expansion=h.get("slash_expansion"),
             next_user_message=h.get("next_user_message") or "", start_commit=h["start_commit"],
-            head_commit_at_turn=h.get("head_commit_at_turn"),
+            head_commit_at_turn=h.get("head_commit_at_turn"), start_branch=h.get("start_branch"),
+            start_pushed=h.get("start_pushed"),
             context_line_range=tuple(h["context_line_range"]) if h.get("context_line_range") else None,
             turn_line_range=tuple(h["turn_line_range"]),
             original_n_subagent_calls=h.get("original_n_subagent_calls") or 0,
             repo_reachable=bool(reachable.get(p["repo_id"], True)), replay_class=cls, replay_reasons=reasons,
-            sanitize_status=san_status, replay_message=replay_msg, cc_native_covered=p["point_id"] in covered)
+            sanitize_status=san_status, replay_message=replay_msg, preference_text=pref_text,
+            cc_native_covered=p["point_id"] in covered or bool(h.get("cc_native_covered")))
         why = exclusion_reasons(fields)
         out.append(ReplayPoint(**fields, in_eval_set=not why, exclude_reasons=tuple(why)))
     _validate(out, harness, errs)

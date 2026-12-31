@@ -48,7 +48,7 @@ def original_turn(point_id: str) -> dict:
     from tre.data import load_points
     from tre.replay import recordings
     p = next(x for x in load_points() if x.point_id == point_id)
-    prose = removed_prose(p.user_message, p.replay_message) if p.trigger == "unprompted" else ""
+    prose = (p.preference_text or removed_prose(p.user_message, p.replay_message)) if p.trigger == "unprompted" else ""
     lines = recordings.read_transcript(config.pool_dir() / "transcripts" / f"{p.session_id}.jsonl")
     lines = [x if isinstance(x, dict) else {} for x in lines]  # a stray non-object JSON line
     s, e = p.turn_line_range

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -28,6 +29,19 @@ def _path(var: str, default: Path) -> Path:
 def pool_dir() -> Path:
     """Reconstruction pool: eval_points.jsonl, transcripts/, tools/, prefs/."""
     return _path("TRE_POOL", Path.home() / "Downloads" / "pref_eval_v5")
+
+
+EXTRA_POOL = CACHE / "extra_pool"  # points added to the pool (scripts/add_next_step_points.py); same layout
+
+
+def pool_for(point_id: str) -> Path:
+    """The pool that holds this point's harness record and state: the extra pool if it lists the point."""
+    f = EXTRA_POOL / "eval_points.jsonl"
+    if f.exists():
+        with open(f, encoding="utf-8") as fh:
+            if any(json.loads(line)["id"] == point_id for line in fh if line.strip()):
+                return EXTRA_POOL
+    return pool_dir()
 
 
 def swechat_dir() -> Path:

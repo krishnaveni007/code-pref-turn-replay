@@ -189,7 +189,8 @@ def _schema(inputs: list[dict]) -> dict:
 
 def build(out_dir: pathlib.Path, *, repo: str, lines: list[dict], context: tuple[int, int], turn: tuple[int, int],
           prep_repo: pathlib.Path, container_cwd: str, cache_clone: pathlib.Path | None,
-          turn_time: str | None = None) -> dict:
+          turn_time: str | None = None, start_branch: str | None = None,
+          start_pushed: str | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     cs, _ = context
     ts, te = turn
@@ -198,7 +199,7 @@ def build(out_dir: pathlib.Path, *, repo: str, lines: list[dict], context: tuple
     m = HOME_RE.match(orig_cwd or "")
     home = m.group(1) if m else None
     branches = [e["gitBranch"] for e in lines[cs:ts + 1] if e.get("gitBranch") and e["gitBranch"] != "HEAD"]
-    branch = branches[-1] if branches else None
+    branch = start_branch or (branches[-1] if branches else None)
     recs = extract(lines, cs, te, ts, home)
 
     # the repo as the original session addressed it (repos get renamed; v1 uses today's name)
@@ -267,6 +268,8 @@ def build(out_dir: pathlib.Path, *, repo: str, lines: list[dict], context: tuple
                                                 else None)
     elif inturn and inturn[0][2]:
         pushed_tip = resolve(inturn[0][2])
+    if start_pushed:
+        pushed_tip = resolve(start_pushed)
     pushed_source = "transcript push" if pushed_tip else None
     # no push in view, but the branch existed on GitHub (e.g. the session worked on `main` while today's default is
     # another branch): seed origin/<branch> at merge-base(HEAD, origin/<branch> as of the turn) [Phase 2]
@@ -409,4 +412,5 @@ def for_point(point, pool: pathlib.Path, repo_dir: pathlib.Path, out_dir: pathli
     clone = cache / point.repo_id.replace("/", "__") if cache else None
     return build(out_dir, repo=point.repo_id, lines=n.lines, context=n.context_range, turn=n.turn_range,
                  prep_repo=repo_dir, container_cwd=container_cwd, cache_clone=clone,
-                 turn_time=point.turn_time.isoformat())
+                 turn_time=point.turn_time.isoformat(), start_branch=point.start_branch,
+                 start_pushed=point.start_pushed)

@@ -69,7 +69,7 @@ def last_commit_before_turn(point) -> str | None:
 
 
 def load_state(point_id: str) -> dict:
-    with open(config.pool_dir() / "eval_states.jsonl", encoding="utf-8") as f:
+    with open(config.pool_for(point_id) / "eval_states.jsonl", encoding="utf-8") as f:
         for line in f:
             if point_id in line[:200]:
                 d = json.loads(line)
