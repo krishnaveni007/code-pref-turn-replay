@@ -93,6 +93,6 @@ Correction and unprompted turns are always reported separately.
 - **Recall.** 1 if a note gives both the `what` and the `when`, 0.5 if only the `what`, 0 if neither. Only preferences the
   developer had stated earlier count, because no method could have stored the others.
 - **Notes.** Every method's memory is split into single-preference notes first (`units.py`), so a long file and a short
-  one are counted the same way. A line that only points to a file is not a note. When nothing was delivered, recall is 0 and precision is
+  one are counted the same way. A note about two needed preferences counts for both in recall, and as one note in precision. A line that only points to a file is not a note. When nothing was delivered, recall is 0 and precision is
   left out (see the "nothing delivered" column).
 - **Intervals** resample developers, not turns.

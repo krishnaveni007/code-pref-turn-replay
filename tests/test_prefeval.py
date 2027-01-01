@@ -36,12 +36,12 @@ def test_preference_scores(v, want, score):
 
 
 def g(group, pid="p1", what=True, when=True):
-    return {"group": group, "preference_id": pid, "what": what, "when": when}
+    return [{"group": group, "preference_id": pid, "what": what, "when": when}]
 
 
 def test_recall_and_precision():
     groups = {"full": g("needed"), "part": g("needed", when=False), "opp": g("opposite"), "app": g("applies", None),
-              "un": {"group": "unrelated"}}
+              "un": []}
     s = judge.side(R, groups, list(groups))
     assert s["recall"] == {"p1": 1.0, "p2": 0.0}
     assert (s["precision"], s["precision_turn"], s["n_opposite"]) == (0.4, 0.6, 1)
@@ -49,6 +49,26 @@ def test_recall_and_precision():
     assert judge.side(R, groups, ["opp"])["recall"]["p1"] == 0.0
     empty = judge.side(R, groups, [])
     assert empty["precision"] is None and empty["recall"]["p1"] == 0.0
+
+
+def test_a_note_about_two_preferences_counts_for_both_but_is_one_note():
+    groups = {"both": g("needed") + g("needed", "p2", when=False), "un": []}
+    s = judge.side(R, groups, list(groups))
+    assert s["recall"] == {"p1": 1.0, "p2": 0.5}
+    assert (s["n_needed"], s["precision"], s["precision_turn"]) == (1, 0.5, 0.5)
+    mixed = judge.side(R, {"x": g("needed") + g("opposite", "p2")}, ["x"])
+    assert (mixed["n_needed"], mixed["n_opposite"], mixed["recall"]["p2"]) == (1, 1, 0.0)
+
+
+def test_notes_are_listed_once_per_preference():
+    def notes(*xs):
+        return {"n_notes": 2, "notes": [{"n": n, "group": gr, "preference_id": p} for n, gr, p in xs]}
+    ids = {"p1", "p2"}
+    judge.check_notes(notes((1, "needed", "p1"), (1, "needed", "p2"), (2, "applies", None)), 2, ids)
+    for bad in (notes((1, "needed", "p1"), (1, "opposite", "p1")), notes((1, "needed", "p1"), (1, "applies", None)),
+                notes((1, "applies", None), (1, "applies", None)), notes((3, "applies", None)), notes((1, "needed", "p9"))):
+        with pytest.raises(ValueError):
+            judge.check_notes(bad, 2, ids)
 
 
 def test_earlier_level():

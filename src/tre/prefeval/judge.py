@@ -25,7 +25,7 @@ _MEM = re.compile(r"/projects/-app/memory|/memory/MEMORY\.md|/skills/developer-p
 
 
 def judge_hashes() -> dict[str, str]:
-    return {f: prompt_hash(PROMPTS / f"{f}.md") for f in ("pref_judge_v1", "pref_memory_v1")}
+    return {f: prompt_hash(PROMPTS / f"{f}.md") for f in ("pref_judge_v1", "pref_memory_v2")}
 
 
 def blind(actions: str) -> str:
@@ -78,27 +78,37 @@ def mean(xs) -> float | None:
     return round(sum(xs) / len(xs), 4) if xs else None
 
 
-def sort_units(r: dict, context: str, texts: list[str], model: str = JUDGE_MODEL) -> tuple[dict[str, dict], float]:
-    """{unit text: {"group", ...}} for every unit, in fixed batches (so the same store is judged once and cached)."""
+def check_notes(d: dict, n: int, ids: set[str]) -> None:
+    """A note may be listed once per preference it is about; an `applies` note is listed once and nowhere else."""
+    if d["n_notes"] != n or any(not 1 <= int(x["n"]) <= n for x in d["notes"]):
+        raise ValueError(f"there are {n} notes")
+    seen: dict[int, list] = {}
+    for x in d["notes"]:
+        if x["group"] not in ("needed", "opposite", "applies") or \
+                (x["group"] != "applies" and x.get("preference_id") not in ids):
+            raise ValueError(f"note {x['n']}: bad group or preference_id")
+        seen.setdefault(int(x["n"]), []).append(None if x["group"] == "applies" else x["preference_id"])
+    for i, ps in seen.items():
+        if len(set(ps)) != len(ps) or (None in ps and len(ps) > 1):
+            raise ValueError(f"note {i}: list it at most once per preference, and an `applies` note only once")
+
+
+def sort_units(r: dict, context: str, texts: list[str], model: str = JUDGE_MODEL) -> tuple[dict[str, list[dict]], float]:
+    """{unit text: its matches} for every unit ([] = unrelated), in fixed batches (so the same store is judged once and
+    cached). A unit about two preferences has two matches."""
     out, cost, ids = {}, 0.0, {p["id"] for p in tested(r)}
     for at in range(0, len(texts), BATCH):
         chunk = texts[at:at + BATCH]
 
         def check(d: dict, n: int = len(chunk)) -> None:  # noqa: B008 - binds this batch
-            ns = [int(x["n"]) for x in d["notes"]]
-            if d["n_notes"] != n or len(set(ns)) != len(ns) or any(not 1 <= i <= n for i in ns):
-                raise ValueError(f"there are {n} notes; list each at most once")
-            for x in d["notes"]:
-                if x["group"] not in ("needed", "opposite", "applies") or \
-                        (x["group"] != "applies" and x.get("preference_id") not in ids):
-                    raise ValueError(f"note {x['n']}: bad group or preference_id")
-        d, c = ask("memory", fill("pref_memory_v1", MESSAGE=r["replay_message"], CONTEXT=rb._ctx(context),
+            check_notes(d, n, ids)
+        d, c = ask("memory", fill("pref_memory_v2", MESSAGE=r["replay_message"], CONTEXT=rb._ctx(context),
                                   PREFERENCES=pref_lines(tested(r)),
                                   UNITS="\n".join(f"{i}. {t[:900]}" for i, t in enumerate(chunk, 1))), model, check)
         cost += c
-        out |= {t: {"group": "unrelated"} for t in chunk}
-        out |= {chunk[int(x["n"]) - 1]: {k: x.get(k) for k in ("group", "preference_id", "what", "when", "why")}
-                for x in d["notes"]}
+        out |= {t: [] for t in chunk}
+        for x in d["notes"]:
+            out[chunk[int(x["n"]) - 1]].append({k: x.get(k) for k in ("group", "preference_id", "what", "when", "why")})
     return out, cost
 
 
@@ -108,10 +118,11 @@ def recall(pref_id: str, got: list[dict]) -> float:
     return 1.0 if any(g.get("when") for g in mine) else 0.5 if mine else 0.0
 
 
-def side(r: dict, groups: dict[str, dict], texts: list[str]) -> dict:
-    got = [groups[t] for t in texts]
-    n = len(got)
-    c = {g: sum(x["group"] == g for x in got) for g in ("needed", "applies", "opposite")}
+def side(r: dict, groups: dict[str, list[dict]], texts: list[str]) -> dict:
+    """Recall looks at every match; the counts behind precision count each unit once per group."""
+    got, n = [m for t in texts for m in groups[t]], len(texts)
+    has = [{m["group"] for m in groups[t]} for t in texts]
+    c = {g: sum(g in h for h in has) for g in ("needed", "applies", "opposite")}
     return {"n_units": n, **{f"n_{k}": v for k, v in c.items()},
             "recall": {p["id"]: recall(p["id"], got) for p in tested(r)},
             "precision": round(c["needed"] / n, 4) if n else None,
@@ -126,7 +137,7 @@ def judge_memory(r: dict, cond: str, cond_dir: Path, trial: Path, context: str) 
     groups |= more
     return {"stored": side(r, groups, st), "delivered": side(r, groups, de["units"]) |
             {"n_pointers": de["n_pointers"], "chars": de["chars"]},
-            "units": [{"text": t, "stored": t in set(st), "delivered": t in set(de["units"]), **g}
+            "units": [{"text": t, "stored": t in set(st), "delivered": t in set(de["units"]), "matches": g}
                       for t, g in groups.items()]}, c1 + c2
 
 
