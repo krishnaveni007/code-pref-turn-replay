@@ -79,6 +79,9 @@ Each runner keeps its own `ledger/ledger.sqlite`; at the end, merge the two and 
 uv run replay report --ledger ledger/merged.sqlite
 ```
 
+StickyPref as an index plus topic notes is `--condition stickypref_memory_note`: see
+[docs/STICKYPREF_MEMORY_NOTE.md](docs/STICKYPREF_MEMORY_NOTE.md).
+
 The preference-only eval (shared frozen rubrics, pushback score, memory recall and precision) is `replay pref`: see
 [docs/PREF_EVAL.md](docs/PREF_EVAL.md).
 

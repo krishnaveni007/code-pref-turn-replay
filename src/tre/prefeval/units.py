@@ -18,12 +18,13 @@ from tre.judge.evidence import delivered_context
 NOTES = ("ours", "ours_pool", "ours_conf")
 INLINE = ("ours_conf_inline", "inline_noconf", "inline_nophase", "inline_plus")
 INLINE_NOTES = ("inline_notes",)  # the same lines, one per topic file, behind an index
+MEMORY_NOTE = ("stickypref_memory_note",)  # topic notes behind an index that only says when to open them
 SKILL = ("pskills_skill",)
 RULES = ("tellonce_select",)
 MEM0 = ("mem0",)
 NATIVE = ("cc_native",)
 SKILL_NAME = "developer-preferences"  # the skill Personalized Skills installs
-SUPPORTED = NOTES + INLINE + INLINE_NOTES + SKILL + RULES + MEM0 + NATIVE
+SUPPORTED = NOTES + INLINE + INLINE_NOTES + MEMORY_NOTE + SKILL + RULES + MEM0 + NATIVE
 _HEAD = re.compile(r"(?:When |At any point).*:\s*$")  # the line under a phase heading that says when it applies
 _BULLET = re.compile(r"^\s*[-*] ")
 _TIER = re.compile(r"\s*\[(?:confidence: )?(high|medium|low|stable|neutral)\]", re.I)
@@ -79,6 +80,30 @@ def inline_units(md: str) -> list[str]:
     return out
 
 
+def memory_note_units(md: str, when: str) -> list[str]:
+    """A StickyPref-memory-note note: one unit per section or project rule. `when` is the note's line in MEMORY.md.
+    How sure the note is and its "Done when" line (our wording, not the developer's) are left out."""
+    topic, out = _front(md, "description"), []
+    parts = re.split(r"^## (.+)$", _body(md), flags=re.M)
+    if len(parts) == 1:
+        return [_one(f"{when}: {b}") for b in re.findall(r"^- (.+)$", md, re.M)]
+    for head, sec in zip(parts[1::2], parts[2::2], strict=True):
+        keep = []
+        for ln in sec.strip().splitlines():
+            if m := re.match(r"\*\*(?:Sometimes: )?(.+?)\*\*", ln):
+                keep.append(m.group(1))
+            elif ln.startswith("- ") or ln == "Their words:":
+                keep.append(re.sub(r"^- (?:[\d-]{10}: )?", "", ln).rstrip(".") + ("" if ln.endswith(":") else "."))
+        out.append(_one(f"{head}: {topic}. " + " ".join(keep)))
+    return out
+
+
+def _index(mem: Path) -> list[tuple[Path, str]]:
+    """(note, when to open it) for each line of a MEMORY_NOTE index."""
+    return [(mem / f, w[0].upper() + w[1:]) for f, w in
+            re.findall(r"^- \[.+?\]\((.+?\.md)\) — (.+)$", (mem / "MEMORY.md").read_text(), re.M)]
+
+
 def skill_units(md: str) -> list[str]:
     out, head = [], ""
     for ln in _body(md).splitlines():
@@ -130,6 +155,8 @@ def stored(cond: str, cond_dir: Path) -> list[str]:
         return inline_units((d / "memory" / "MEMORY.md").read_text())
     if cond in INLINE_NOTES:
         return [u for f in sorted((d / "memory").glob("*.md")) if f.name != "MEMORY.md" for u in inline_units(f.read_text())]
+    if cond in MEMORY_NOTE:
+        return [u for f, w in _index(d / "memory") for u in memory_note_units(f.read_text(), w)]
     if cond in SKILL:
         return [u for f in sorted((d / "skills").glob("*/SKILL.md")) for u in skill_units(f.read_text())]
     if cond in RULES:
@@ -187,6 +214,14 @@ def delivered(cond: str, cond_dir: Path, trial: Path, message: str) -> dict:
                 units += inline_units(md)
             elif u := inline_index_unit(ln, head):
                 units.append(u)
+            else:
+                pointers += 1
+    elif cond in MEMORY_NOTE:
+        for f, w in _index(cond_dir / "memory"):
+            md = f.read_text()
+            front = (f"name: {f.stem}", f"description: {_front(md, 'description')}")  # e.g. `cat a b`
+            if any(f"/{f.name}" in d["source"] or all(x in d["text"] for x in front) for d in opened):
+                units += memory_note_units(md, w)
             else:
                 pointers += 1
     elif cond in SKILL:
