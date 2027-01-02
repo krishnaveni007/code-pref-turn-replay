@@ -1,0 +1,31 @@
+class,confidence,phase,dimension,side,users,pairs
+high,0.950413,,Preparation depth,plan or investigate first,59,260
+high,0.941508,,Delegation,delegate to subagents or a team,43,177
+high,0.928571,,Format convention,follow a fixed convention,14,24
+high,0.878788,,Reuse,reuse existing code or libraries,11,48
+high,0.865385,,Backward compatibility,preserve compatibility,13,30
+high,0.831496,,Named tool or model,"a named tool, skill or library",71,344
+high,0.830952,,Workspace isolation,new branch or worktree,28,101
+high,0.829803,,Verification rigor,thorough,34,185
+high,0.828341,,Amount of detail,concise,32,153
+medium,0.777778,,Error handling,fail fast,6,15
+medium,0.703189,,Ordering,one at a time,27,88
+medium,0.691758,,Design complexity,keep it simple,26,103
+low,0.646803,,Granularity,small separate units,33,125
+low,0.633333,,Error handling,degrade gracefully,6,10
+low,0.623076,,Autonomy,ask or leave it to the developer,49,207
+low,0.618714,,Scope of changes,"minimal, only what was asked",35,135
+low,0.498333,,Ordering,tests before implementation,10,38
+low,0.488095,,Ordering,in parallel,21,69
+low,0.476943,,Autonomy,proceed on its own,39,128
+low,0.467949,,Named tool or model,a named model or reasoning effort,26,65
+low,0.452778,,Design complexity,generalise for extension,20,43
+low,0.416667,,Backward compatibility,allow breaking changes,6,11
+low,0.379039,,Granularity,one consolidated unit,14,54
+low,0.291667,,Verification rigor,light or skipped,8,30
+low,0.288889,,Amount of detail,detailed,15,26
+low,0.237121,,Scope of changes,"inspect only, no changes",11,42
+low,0.179252,,Granularity,stacked or split pull requests,14,28
+low,0.128571,,Workspace isolation,current branch or main,7,12
+low,0.000000,,Preparation depth,start right away,6,6
+low,0.000000,,Scope of changes,go beyond the request,10,15

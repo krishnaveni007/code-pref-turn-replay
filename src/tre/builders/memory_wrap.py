@@ -15,12 +15,14 @@ never read. Both write only memory/MEMORY.md (a single file; Claude Code loads t
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
 
 from tre.builders.base import build_cached
-from tre.builders.memory_format import DIM_DECIDE, PHASE_WHEN, PHASES
+from tre.builders.confidence_format import TABLE_DIM, score, sequence, table_dim
+from tre.builders.memory_format import DIM_DECIDE, PHASE_WHEN, PHASES, _codebook, _slug, dim_trigger
 from tre.builders.ours_conf_inject import OursConfInject
 from tre.builders.pskills import PSkills
 from tre.builders.tellonce import NAMESPACE, TellOnce, _contract, _lib
@@ -80,10 +82,12 @@ class PSkillsMem(_Wrap):
 
 HEADER_INLINE = (
     "# Memory\n\nPreferences of this developer, from their earlier requests, grouped by when they matter. Each line "
-    "gives the decision, the side they prefer, how sure we are, and their own latest words.\n"
-    "[high] = apply it directly, without asking or announcing it. "
-    "[medium] = apply it, and say in one sentence that you did so because they asked before "
-    "(\"As you asked before, …\"), so they can correct it.\n")
+    "gives the decision, what they asked for, how sure we are that it still holds, and their own latest words.\n"
+    "[confidence: high] = apply it directly, without asking or announcing it. "
+    "[confidence: medium] = apply it, and say in one sentence that you did so because they asked before "
+    "(\"As you asked before, …\"), so they can correct it. "
+    "[confidence: low] = this choice often changes: do not follow it by default. Use it as background, let the current request "
+    "and situation decide, and do not ask only because of this line.\n")
 
 
 def _first_sentence(t: str) -> str:
@@ -91,45 +95,152 @@ def _first_sentence(t: str) -> str:
     return t.split(". ")[0].rstrip(".") if t else ""
 
 
+def _rules(recs: list[dict], fallback: str = "") -> str:
+    """Every distinct rule in `recs`, latest first, each with the condition it was stated under."""
+    out: dict[tuple[str, str], str] = {}
+    for r in reversed(recs):
+        rule, cond = (r.get("rule") or fallback or f'"{r["evidence"]}"').rstrip(". "), r["condition"]
+        out.setdefault((rule.lower(), cond.lower()), rule + (f" (when: {cond})" if cond else ""))
+    return "; ".join(out.values())
+
+
 class OursConfInline(_Wrap):
     """ours_conf without topic notes: one line per (phase, dimension) cell inside MEMORY.md (user request 2026-12-17).
-    Same labels, sides and confidence tiers as `ours_conf`; low-confidence cells stay out. Each line keeps the cue
-    (the decision), the chosen side with its tier, the developer's rule sentence or the side's definition, how often
-    and when it was stated, and the latest quote. The tier instruction is stated once in the header, not per note."""
+    Same labels, sides and confidence tiers as `ours_conf`. Each line keeps the cue (the decision), the chosen side
+    with its tier, every distinct rule the developer stated for that side with its condition (or the side's
+    definition), how often and when it was stated, and the latest quote. A low-confidence cell is background: if the
+    developer took several sides, each is listed with its rules and latest quote, and none is named as preferred. The
+    tier instruction is stated once in the header, not per note."""
 
     method = "ours_conf_inline"
-    version = "2"  # 2: no doubled periods
+    version = "3"  # 2: no doubled periods; 3: all rules and conditions of the side, low cells as background
     base = OursConfInject
 
     def render(self, src: Path) -> tuple[str, dict]:
-        import json
+        lines = [(c["phase"], self.line(c)) for c in self.cells(src)]
+        body = "".join(f"\n## {ph}\n{PHASE_WHEN[ph]}:\n" + "\n".join(v) + "\n" for ph in PHASES
+                       if (v := [ln for p, ln in lines if p == ph]))
+        return self.header + (body or "\n(no preferences recorded yet)\n"), {"n_notes": len(lines)}
 
-        from tre.builders.memory_format import _codebook
-        _, sides = _codebook()
-        cells = json.loads((src / "cells.json").read_text())
-        by_phase: dict[str, list[str]] = {ph: [] for ph in PHASES}
-        n = 0
-        for c in cells.values():
-            ph, dim, recs = c["phase"], c["dimension"], c["records"]
-            if c["specific"]:
-                groups: dict[str, dict] = {}
-                for r in recs:
-                    groups[r["evidence"]] = r
-                rules = "; ".join((r.get("rule") or f'"{e}"').rstrip(".") + (f" (when: {r['condition']})" if r["condition"] else "")
-                                  for e, r in groups.items())
-                by_phase[ph].append(f"- **Project rules** [medium] — follow these where they fit: {rules}")
-                n += 1
-                continue
-            sc = c["score"]
-            if sc["tier"] == "low":
-                continue
-            mine = [r for r in recs if r["side"] == sc["side"]]
-            last = mine[-1]
-            what = last.get("rule") or _first_sentence(sides.get(dim, {}).get(sc["side"], ""))
-            objs = "/".join(dict.fromkeys(r["object"] for r in mine))
-            by_phase[ph].append(
-                f"- **{dim}** ({objs}) — {DIM_DECIDE.get(dim, dim).capitalize()}: **{sc['side']}** [{sc['tier']}]. "
-                f"{what.rstrip('. ') + '. ' if what else ''}Said {len(mine)}× (last {last['time'][:10]}): \"{last['evidence']}\"")
-            n += 1
-        body = "".join(f"\n## {ph}\n{PHASE_WHEN[ph]}:\n" + "\n".join(v) + "\n" for ph, v in by_phase.items() if v)
-        return HEADER_INLINE + (body or "\n(no preferences recorded yet)\n"), {"n_notes": n}
+    header = HEADER_INLINE
+
+    def cells(self, src: Path) -> list[dict]:
+        return list(json.loads((src / "cells.json").read_text()).values())
+
+    def line(self, c: dict) -> str:
+        return inline_line(c)
+
+
+def inline_line(c: dict, tiers: bool = True) -> str:
+    """One cell as one line. `tiers=False` (ablation): the latest side, and no confidence anywhere."""
+    _, sides = _codebook()
+    dim, recs = c["dimension"], c["records"]
+
+    def tag(t: str) -> str:
+        return f" [confidence: {t}]" if tiers else ""
+    if c["specific"]:
+        groups: dict[str, dict] = {}
+        for r in recs:
+            groups[r["evidence"]] = r
+        rules = "; ".join((r.get("rule") or f'"{e}"').rstrip(".") + (f" (when: {r['condition']})" if r["condition"] else "")
+                          for e, r in groups.items())
+        return f"- **Project rules**{tag('medium')} — follow these where they fit: {rules}"
+    sc, everything = c["score"], c["all_records"]
+    cue = DIM_DECIDE.get(dim, dim).capitalize()
+
+    def rules_of(side: str) -> str:
+        what = _rules([r for r in everything if r["side"] == side], _first_sentence(sides.get(dim, {}).get(side, "")))
+        return what.rstrip(". ") + ". " if what else ""
+    if tiers and sc["tier"] == "low" and len({r["side"] for r in recs}) > 1:
+        parts = []
+        for side in dict.fromkeys(r["side"] for r in reversed(recs)):  # most recently stated side first
+            mine = [r for r in recs if r["side"] == side]
+            parts.append(f"{side}, said {len(mine)}× (last {mine[-1]['time'][:10]}): {rules_of(side)}"
+                         f"\"{mine[-1]['evidence']}\"")
+        objs = "/".join(dict.fromkeys(r["object"] for r in everything))
+        return f"- **{dim}** ({objs}) — {cue}: **no settled side**{tag('low')}. " + " | ".join(parts)
+    side = sc["side"] if tiers else sc["latest_side"]
+    mine = [r for r in recs if r["side"] == side]
+    objs = "/".join(dict.fromkeys(r["object"] for r in everything if r["side"] == side))
+    return (f"- **{dim}** ({objs}) — {cue}: **{side}**{tag(sc['tier'])}. "
+            f"{rules_of(side)}Said {len(mine)}× (last {mine[-1]['time'][:10]}): \"{mine[-1]['evidence']}\"")
+
+
+class InlineNoConf(OursConfInline):
+    """Ablation: no confidence. Every cell gives the side stated last and is applied directly; nothing says how sure
+    we are, and cells that would be low are not told apart. Phases, rules and delivery as in `ours_conf_inline`."""
+
+    method = "inline_noconf"
+    version = "1"
+    header = ("# Memory\n\nPreferences of this developer, from their earlier requests, grouped by when they matter. "
+              "Each line gives the decision, what they asked for, and their own latest words.\n"
+              "Apply them directly, without asking or announcing it.\n")
+
+    def line(self, c: dict) -> str:
+        return inline_line(c, tiers=False)
+
+
+class InlineNoPhase(OursConfInline):
+    """Ablation: no phases. One cell per dimension over all phases, no phase headings, and a confidence computed the
+    same way from a population table with the phases merged (confidence_table_dim.csv)."""
+
+    method = "inline_nophase"
+    version = "1"
+    header = HEADER_INLINE.replace(", grouped by when they matter", "")
+
+    def key(self, point: ReplayPoint, history: History) -> str:
+        return hashlib.sha256((super().key(point, history) + TABLE_DIM.read_text()).encode()).hexdigest()
+
+    def cells(self, src: Path) -> list[dict]:
+        by_dim: dict[str, list[dict]] = {}
+        for c in super().cells(src):
+            by_dim.setdefault(c["dimension"], []).extend(c["records"] if c["specific"] else c["all_records"])
+        out = []
+        for dim in sorted(by_dim, key=_codebook()[0].index):
+            recs = sorted(by_dim[dim], key=lambda r: (r["time"], r["turn_number"]))
+            if dim == "Specific rule":
+                out.append({"phase": "", "dimension": dim, "specific": True, "records": recs})
+            else:
+                seq = sequence(recs)
+                out.append({"phase": "", "dimension": dim, "specific": False, "records": seq, "all_records": recs,
+                            "score": score("", dim, seq, table_dim())})
+        return out
+
+    def render(self, src: Path) -> tuple[str, dict]:
+        lines = [self.line(c) for c in self.cells(src)]
+        return self.header + ("\n" + "\n".join(lines) + "\n" if lines else "\n(no preferences recorded yet)\n"), \
+            {"n_notes": len(lines)}
+
+
+class InlineNotes(OursConfInline):
+    """Ablation: topic notes. The lines of `ours_conf_inline`, each in its own file; MEMORY.md is an index that gives
+    the decision, the side and the confidence, and the agent opens the note itself (the `ours_conf` layout)."""
+
+    method = "inline_notes"
+    version = "1"
+    header = HEADER_INLINE.replace(
+        "Each line gives the decision, what they asked for, how sure we are that it still holds, and their own latest words.",
+        "Each line gives the decision, what they asked for and how sure we are that it still holds, and links to a note "
+        "with the details and their own latest words. Open a note when it matches what you are about to do.")
+
+    def build(self, point: ReplayPoint, history: History, out: Path) -> dict:
+        meta = super().build(point, history, out)
+        for c in self.cells(Path(meta["source_build"])):
+            cue = f"{PHASE_WHEN[c['phase']]}, {dim_trigger(c['dimension'], c['records'])}"
+            f = self.file(c)
+            (out / "memory" / f).write_text(f"---\nname: {f[:-3]}\ndescription: {cue}\nmetadata:\n  type: feedback\n"
+                                            f"---\n\n{PHASE_WHEN[c['phase']]}:\n{inline_line(c)}\n")
+        return {**meta, "memory_chars": sum(len(f.read_text()) for f in (out / "memory").glob("*.md"))}
+
+    @staticmethod
+    def file(c: dict) -> str:
+        return f"{_slug(c['phase'])}--{_slug(c['dimension'])}.md"
+
+    def line(self, c: dict) -> str:
+        cue = f"- [{c['dimension']}]({self.file(c)}) — {dim_trigger(c['dimension'], c['records'])} · "
+        if c["specific"]:
+            n = len({r["evidence"] for r in c["records"]})
+            return cue + f"{n} rule{'s' * (n != 1)} [confidence: medium]"
+        sc = c["score"]
+        settled = sc["tier"] != "low" or len({r["side"] for r in c["records"]}) == 1
+        return cue + f"{sc['side'] if settled else 'no settled side'} [confidence: {sc['tier']}]"

@@ -50,7 +50,7 @@ JOBS = Path(os.environ["TRE_JOBS_ROOT"]) if os.environ.get("TRE_JOBS_ROOT") else
 ACTOR = actors.ACTORS[actors.DEFAULT]  # set by --model, with JOBS and LEDGER (use_actor)
 LEDGER = ledger.LEDGER
 CONDITIONS = ("none", "cc_native", "ours", "ours_pool", "ours_conf", "ours_conf_inject", "pskills_skill",
-              "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "inline_plus", "oracle_prose", "oracle_codebook", "oracle_note", "oracle_relabel", "oracle_relabel_note", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement", "liveasset", "mem0")
+              "tellonce_select", "tellonce_mem", "pskills_mem", "ours_conf_inline", "inline_noconf", "inline_nophase", "inline_notes", "inline_plus", "oracle_prose", "oracle_codebook", "oracle_note", "oracle_relabel", "oracle_relabel_note", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement", "liveasset", "mem0")
 MAIN = ("none", "cc_native", "ours", "pskills_skill", "tellonce_select", "mem0")  # `--condition all` (liveasset dropped 2026-12-28)
 PILOT_USER = "dspurkayastha"
 
@@ -61,7 +61,14 @@ def _builders():
     from tre.builders.liveasset import LiveAsset
     from tre.builders.mem0 import Mem0
     from tre.builders.mem0 import prepare_trial as mem0_trial
-    from tre.builders.memory_wrap import OursConfInline, PSkillsMem, TellOnceMem
+    from tre.builders.memory_wrap import (
+        InlineNoConf,
+        InlineNoPhase,
+        InlineNotes,
+        OursConfInline,
+        PSkillsMem,
+        TellOnceMem,
+    )
     from tre.builders.oracle import (
         AblateNote,
         AblateStatement,
@@ -86,7 +93,7 @@ def _builders():
     return ({"ours": Ours, "ours_pool": OursPool, "ours_conf": OursConf, "ours_conf_inject": OursConfInject,
              "cc_native": CCNative,
              "pskills_skill": PSkills,
-             "tellonce_select": TellOnce, "tellonce_mem": TellOnceMem, "pskills_mem": PSkillsMem, "ours_conf_inline": OursConfInline, "inline_plus": InlinePlus, "oracle_prose": OracleProse, "oracle_codebook": OracleCodebook, "oracle_note": OracleNote, "oracle_relabel": OracleRelabel, "oracle_relabel_note": OracleRelabelNote, "oracle_retrieval": OracleRetrieval, "oracle_retrieval_gen": OracleRetrievalGen, "oracle_retrieval_exact": OracleRetrievalExact, "oracle_retrieval_exact_gen": OracleRetrievalExactGen, "ablate_note": AblateNote, "ablate_statement": AblateStatement, "liveasset": LiveAsset, "mem0": Mem0},
+             "tellonce_select": TellOnce, "tellonce_mem": TellOnceMem, "pskills_mem": PSkillsMem, "ours_conf_inline": OursConfInline, "inline_noconf": InlineNoConf, "inline_nophase": InlineNoPhase, "inline_notes": InlineNotes, "inline_plus": InlinePlus, "oracle_prose": OracleProse, "oracle_codebook": OracleCodebook, "oracle_note": OracleNote, "oracle_relabel": OracleRelabel, "oracle_relabel_note": OracleRelabelNote, "oracle_retrieval": OracleRetrieval, "oracle_retrieval_gen": OracleRetrievalGen, "oracle_retrieval_exact": OracleRetrievalExact, "oracle_retrieval_exact_gen": OracleRetrievalExactGen, "ablate_note": AblateNote, "ablate_statement": AblateStatement, "liveasset": LiveAsset, "mem0": Mem0},
             {"tellonce_select": tellonce_trial, "mem0": mem0_trial, "ours_conf_inject": inject_trial})
 
 
@@ -140,7 +147,7 @@ def build(cond: str, pts: list, workers: int = 1) -> dict:
     def one_user(user: str, ps: list) -> dict:
         res = {}
         turns = load_turns([user])
-        if cond in ("ours", "ours_conf", "ours_conf_inject", "ours_conf_inline", "inline_plus", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement"):  # label every earlier message once per user (cached)
+        if cond in ("ours", "ours_conf", "ours_conf_inject", "ours_conf_inline", "inline_noconf", "inline_nophase", "inline_notes", "inline_plus", "oracle_retrieval", "oracle_retrieval_gen", "oracle_retrieval_exact", "oracle_retrieval_exact_gen", "ablate_note", "ablate_statement"):  # label every earlier message once per user (cached)
             from tre.builders.ours_label import label, messages
             label(user, messages([t for t in turns if t.timestamp < max(p.turn_time for p in ps)]))
         for p in sorted(ps, key=lambda p: p.turn_time):

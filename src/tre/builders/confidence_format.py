@@ -39,6 +39,7 @@ from tre.builders.memory_format import (
 )
 
 TABLE = Path(__file__).with_name("confidence_table.csv")
+TABLE_DIM = TABLE.with_name("confidence_table_dim.csv")  # phases merged; only the no-phase ablation reads it
 ALPHA = 3.0
 HIGH, MEDIUM = 0.80, 0.65
 LOW = ("Not loaded. This developer's requests on this decision are not consistent enough to apply from memory: "
@@ -49,6 +50,12 @@ LOW = ("Not loaded. This developer's requests on this decision are not consisten
 def table() -> dict[tuple[str, str, str], float]:
     with TABLE.open(newline="") as f:
         return {(r["phase"], r["dimension"], r["side"]): float(r["confidence"]) for r in csv.DictReader(f)}
+
+
+@cache
+def table_dim() -> dict[tuple[str, str, str], float]:
+    with TABLE_DIM.open(newline="") as f:
+        return {("", r["dimension"], r["side"]): float(r["confidence"]) for r in csv.DictReader(f)}
 
 
 def table_hash() -> str:
@@ -73,9 +80,9 @@ def sequence(recs: list[dict]) -> list[dict]:
     return sorted(out, key=lambda r: (r["time"], r.get("turn_number", 0)))  # stable: ties keep the input order
 
 
-def score(phase: str, dim: str, seq: list[dict]) -> dict:
-    """Side, tier and the numbers behind them for one cell. `seq` comes from `sequence`."""
-    conf, n, sides = table(), len(seq), [r["side"] for r in seq]
+def score(phase: str, dim: str, seq: list[dict], conf: dict | None = None) -> dict:
+    """Side, tier and the numbers behind them for one cell. `seq` comes from `sequence`; `conf`: another table."""
+    conf, n, sides = conf or table(), len(seq), [r["side"] for r in seq]
     latest = sides[-1]
     out = {"phase": phase, "dimension": dim, "n": n, "latest_side": latest}
     if (phase, dim, latest) not in conf:

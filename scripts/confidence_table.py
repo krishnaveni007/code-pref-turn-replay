@@ -15,14 +15,18 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).parents[1] / "src/tre/builders/confidence_table.csv"
+OUT_DIM = OUT.with_name("confidence_table_dim.csv")  # `--by-dimension`: phases merged (phase column empty)
 MIN_CELL, MIN_USERS = 20, 5
 
 
-def load_sequences(labels_csv: str, split: str = "train"):
+def load_sequences(labels_csv: str, split: str = "train", phases: bool = True):
     with open(labels_csv, newline="") as f:
         rows = [r for r in csv.DictReader(f)
                 if r["split"] == split and r["dimension"] not in ("Specific rule", "other")
                 and r["side"] not in ("other", "as stated", "")]
+    if not phases:
+        for r in rows:
+            r["stage"] = ""
     rows.sort(key=lambda r: (r["statement_id"], int(r["label_index"])))
     seen, seqs, cell_count = set(), collections.defaultdict(list), collections.Counter()
     for r in rows:
@@ -37,8 +41,8 @@ def load_sequences(labels_csv: str, split: str = "train"):
     return seqs, cell_count
 
 
-def table(labels_csv: str) -> str:
-    seqs, cell_count = load_sequences(labels_csv)
+def table(labels_csv: str, phases: bool = True) -> str:
+    seqs, cell_count = load_sequences(labels_csv, phases=phases)
     per, pairs = collections.defaultdict(list), collections.Counter()
     for (_, stage, dim), q in seqs.items():
         for side in {x[2] for x in q}:
@@ -61,7 +65,9 @@ def table(labels_csv: str) -> str:
 
 
 if __name__ == "__main__":
-    text = table(sys.argv[1])
+    phases = "--by-dimension" not in sys.argv
+    OUT = OUT if phases else OUT_DIM
+    text = table(sys.argv[1], phases)
     if "--check" in sys.argv:
         same = OUT.exists() and OUT.read_text() == text
         print("table matches" if same else f"table differs from {OUT}")

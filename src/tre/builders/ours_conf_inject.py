@@ -50,10 +50,10 @@ class OursConfInject(OursConf):
     """Same memory as `ours_conf` (same labels, same notes); a separate cache entry so the two never mix."""
 
     method = "ours_conf_inject"
-    version = "2"  # 2: cells.json (every earlier statement per cell) for the structured injected note
+    version = "3"  # 2: cells.json (every earlier statement per cell) for the structured injected note; 3: `all_records`
 
     def key(self, point: ReplayPoint, history: History) -> str:
-        return hashlib.sha256(f"inject-v2|{super().key(point, history)}".encode()).hexdigest()
+        return hashlib.sha256(f"inject-v3|{super().key(point, history)}".encode()).hexdigest()
 
     def build(self, point: ReplayPoint, history: History, out: Path) -> dict:
         meta = super().build(point, history, out)
@@ -77,7 +77,7 @@ class OursConfInject(OursConf):
             else:
                 seq = sequence(recs)
                 if seq:
-                    out_cells[fname] = {"phase": ph, "dimension": dim, "specific": False, "records": seq,
+                    out_cells[fname] = {"phase": ph, "dimension": dim, "specific": False, "records": seq, "all_records": recs,
                                         "score": score(ph, dim, seq)}
         (out / "cells.json").write_text(json.dumps(out_cells, ensure_ascii=False))
         return meta

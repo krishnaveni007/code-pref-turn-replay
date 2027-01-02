@@ -16,15 +16,17 @@ from pathlib import Path
 from tre.judge.evidence import delivered_context
 
 NOTES = ("ours", "ours_pool", "ours_conf")
-INLINE = ("ours_conf_inline", "inline_plus")
+INLINE = ("ours_conf_inline", "inline_noconf", "inline_nophase", "inline_plus")
+INLINE_NOTES = ("inline_notes",)  # the same lines, one per topic file, behind an index
 SKILL = ("pskills_skill",)
 RULES = ("tellonce_select",)
 MEM0 = ("mem0",)
 NATIVE = ("cc_native",)
 SKILL_NAME = "developer-preferences"  # the skill Personalized Skills installs
-SUPPORTED = NOTES + INLINE + SKILL + RULES + MEM0 + NATIVE
+SUPPORTED = NOTES + INLINE + INLINE_NOTES + SKILL + RULES + MEM0 + NATIVE
+_HEAD = re.compile(r"(?:When |At any point).*:\s*$")  # the line under a phase heading that says when it applies
 _BULLET = re.compile(r"^\s*[-*] ")
-_TIER = re.compile(r"\s*\[(high|medium|low|stable|neutral)\]", re.I)
+_TIER = re.compile(r"\s*\[(?:confidence: )?(high|medium|low|stable|neutral)\]", re.I)
 
 
 def _one(s: str) -> str:
@@ -57,10 +59,18 @@ def index_line(line: str, heading: str) -> str | None:
     return _one(f"{heading} {m.group(3)}: {m.group(4)}")
 
 
+def inline_index_unit(line: str, heading: str) -> str | None:
+    """What an index line of INLINE_NOTES tells the agent by itself (None: no preference named)."""
+    m = re.match(r"- \[.+?\]\(.+?\) — (.+?) · (.+?) \[confidence: \w+\]$", line)
+    if not m or re.match(r"\d+ rules?$|no settled side$", m.group(2)):
+        return None
+    return _one(f"{heading} {m.group(1)}: {m.group(2)}")
+
+
 def inline_units(md: str) -> list[str]:
     out, head = [], ""
     for ln in md.splitlines():
-        if ln.startswith("When ") and ln.rstrip().endswith(":"):
+        if _HEAD.match(ln):
             head = ln.strip()
         elif ln.startswith("- **"):
             t = re.sub(r"\s*Said \d+× \(last [\d-]+\):", " Their words:", _TIER.sub("", ln[2:]))
@@ -118,6 +128,8 @@ def stored(cond: str, cond_dir: Path) -> list[str]:
         return [u for f in fs for u in note_units(f.read_text())]
     if cond in INLINE:
         return inline_units((d / "memory" / "MEMORY.md").read_text())
+    if cond in INLINE_NOTES:
+        return [u for f in sorted((d / "memory").glob("*.md")) if f.name != "MEMORY.md" for u in inline_units(f.read_text())]
     if cond in SKILL:
         return [u for f in sorted((d / "skills").glob("*/SKILL.md")) for u in skill_units(f.read_text())]
     if cond in RULES:
@@ -149,7 +161,7 @@ def delivered(cond: str, cond_dir: Path, trial: Path, message: str) -> dict:
     if cond in NOTES:
         mem, head = cond_dir / "memory", ""
         for ln in (mem / "MEMORY.md").read_text().splitlines() if (mem / "MEMORY.md").exists() else []:
-            if ln.startswith("When ") and ln.rstrip().endswith(":"):
+            if _HEAD.match(ln):
                 head = ln.strip()
             m = re.match(r"- \[.+?\]\((.+?\.md)\)", ln)
             if not m:
@@ -163,6 +175,20 @@ def delivered(cond: str, cond_dir: Path, trial: Path, message: str) -> dict:
                 pointers += 1
     elif cond in INLINE:
         units = stored(cond, cond_dir)
+    elif cond in INLINE_NOTES:
+        mem, head = cond_dir / "memory", ""
+        for ln in (mem / "MEMORY.md").read_text().splitlines():
+            if _HEAD.match(ln):
+                head = ln.strip()
+            if not (m := re.match(r"- \[.+?\]\((.+?\.md)\)", ln)):
+                continue
+            md = (mem / m.group(1)).read_text()
+            if any(m.group(1) in d["source"] or md.strip().splitlines()[-1][:200] in d["text"] for d in opened):
+                units += inline_units(md)
+            elif u := inline_index_unit(ln, head):
+                units.append(u)
+            else:
+                pointers += 1
     elif cond in SKILL:
         loaded = any(d["route"] == "invoked skill" for d in ctx) or any("SKILL.md" in d["source"] for d in opened)
         units, pointers = (stored(cond, cond_dir), 0) if loaded else ([], 1)
