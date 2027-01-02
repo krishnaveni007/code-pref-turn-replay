@@ -9,7 +9,7 @@ Same labelled history and confidence as `ours_conf_inline`; only the memory text
   memory/<object>-rules.md   the project rules ("Specific rule"), one note per kind of work
   memory/always-rules.md     the project rules stated for any point of the session
 
-The wording tables below are ours and the same for every developer. Format and results: docs/STICKYPREF_MEMORY_NOTE.md
+The wording tables below are ours and the same for every developer. Format and status: docs/STICKYPREF_MEMORY_NOTE.md
 """
 
 from __future__ import annotations

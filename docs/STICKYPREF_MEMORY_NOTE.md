@@ -51,27 +51,15 @@ uv run replay pref judge --condition stickypref_memory_note
 It reuses StickyPref's labels, so `build` makes no model calls where StickyPref was already built. It is not part of
 `--condition all`.
 
-## Results so far (provisional)
+## Status
 
-Sonnet 5.5, one run per turn, preference eval with rubric set `c7da0cb81e39`. Higher is better. Only turns scored for every
-method are counted.
+Not evaluated on the full turn list yet: 32 of the 77 turns have been run. Results will be added once the other 45 are done.
 
-| Turns | Scored | none | StickyPref | pskills | StickyPref-memory-note |
-|---|---|---|---|---|---|
-| 20 random turns (`ids_memory_note_new20.txt`) | 17 | 0.38 | 0.41 | 0.56 | **0.56** |
-| 12 tuning turns (`ids_memory_note_tuned12.txt`) | 12 | 0.27 | 0.13 | 0.52 | **0.42** |
-
-- **Use the 20-turn row.** They were drawn at random from the other 65 turns and run with the notes frozen. The 12 were
-  picked mostly because StickyPref did badly on them, and the wording was written from their failures. The trigger wording
-  was also tuned on half of the developers, and some of the 20 turns are theirs.
-- **The difference is not established.** On the 20 turns it is +0.15 over StickyPref, 95% interval [0.00, 0.38] over
-  developers, and it comes from 3 turns. Against pskills it is 0.00 [-0.13, 0.23].
-- **Cost:** $134.94 for the 20 turns, against $101 for StickyPref on the same turns.
-- **Notes were opened in all 32 runs.** On the 20 turns, the note holding the tested preference was opened and followed
-  in all 8 cases where memory had one. In every miss there, memory had no matching note.
-- These runs were made with a script before this builder existed, under the job name `ours_conf`, and are not in
-  `reports/pref_eval/rows/`. This builder reproduces all 32 memories byte for byte. The other 45 turns have not been run.
+- **12 tuning turns** (`reports/eval/ids_memory_note_tuned12.txt`): the wording was written from these, so report them
+  separately.
+- **20 random turns** (`reports/eval/ids_memory_note_new20.txt`): drawn from the other 65 and run with the notes frozen. The
+  trigger wording was also tuned on half of the developers, and some of these turns are theirs.
+- Those 32 runs were made with a script before this builder existed, under the job name `ours_conf`, and are not in
+  `reports/pref_eval/rows/`. This builder reproduces their memories byte for byte.
 - Four codebook sides did not occur in those memories, so their wording has never been used in a run: start right
   away, write it yourself, stacked or split pull requests, free but meaningful.
-
-Turn lists are in `reports/eval/`.
